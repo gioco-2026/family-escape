@@ -14,7 +14,7 @@ html,body{
     width:100%;
     height:100%;
     overflow:hidden;
-    background:#05070c;
+    background:#040609;
     color:#f8fafc;
     font-family:Arial,sans-serif;
     touch-action:none;
@@ -34,7 +34,7 @@ canvas{display:block;width:100%;height:100%}
     justify-content:center;
     gap:14px;
     padding:24px;
-    background:rgba(4,6,11,.97);
+    background:rgba(3,5,9,.97);
     text-align:center;
 }
 #rotateNotice .phoneIcon{
@@ -69,18 +69,18 @@ canvas{display:block;width:100%;height:100%}
     align-items:center;
     justify-content:center;
     padding:14px;
-    background:radial-gradient(circle at top,#1c2536 0%,#070a10 70%);
+    background:radial-gradient(circle at top,#181f2c 0%,#05070b 72%);
     overflow-y:auto;
 }
 #endScreen{display:none}
 .panel{
     width:min(680px,96vw);
     padding:22px 26px;
-    background:rgba(12,17,28,.96);
+    background:rgba(10,14,23,.97);
     border:1px solid #334155;
     border-radius:18px;
     text-align:center;
-    box-shadow:0 24px 70px rgba(0,0,0,.85);
+    box-shadow:0 24px 70px rgba(0,0,0,.9);
 }
 .panel h1{margin-bottom:8px;color:#fbbf24;font-size:30px;letter-spacing:3px}
 .panel p{color:#cbd5e1;line-height:1.45;font-size:13px}
@@ -88,7 +88,7 @@ canvas{display:block;width:100%;height:100%}
     margin:12px 0;
     padding:10px;
     color:#fbbf24;
-    background:#172033;
+    background:#151d2e;
     border:1px solid #334155;
     border-radius:10px;
     font-weight:900;
@@ -104,7 +104,7 @@ canvas{display:block;width:100%;height:100%}
 .instruction{
     padding:8px 10px;
     color:#cbd5e1;
-    background:#0f1624;
+    background:#0d1320;
     border:1px solid #1e293b;
     border-radius:8px;
     font-size:11px;
@@ -126,12 +126,12 @@ canvas{display:block;width:100%;height:100%}
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
 .box{
     padding:8px 12px;
-    background:rgba(8,12,20,.82);
+    background:rgba(6,10,16,.84);
     border:1px solid #334155;
     border-radius:8px;
     font-size:11px;
 }
-#objective{position:absolute;top:10px;left:12px;max-width:340px}
+#objective{position:absolute;top:10px;left:12px;max-width:350px}
 #objective strong{display:block;margin-bottom:3px;color:#fbbf24;font-size:11px}
 #inventory{
     position:absolute;
@@ -150,13 +150,13 @@ canvas{display:block;width:100%;height:100%}
     display:none;
     padding:8px 18px;
     max-width:84vw;
-    background:rgba(153,27,27,.95);
+    background:rgba(153,27,27,.96);
     border:1px solid #fca5a5;
     border-radius:8px;
     font-weight:900;
     font-size:12px;
     text-align:center;
-    box-shadow:0 8px 24px rgba(153,27,27,.5);
+    box-shadow:0 8px 24px rgba(153,27,27,.6);
 }
 #hiddenBanner{
     position:absolute;
@@ -180,7 +180,7 @@ canvas{display:block;width:100%;height:100%}
     min-width:250px;
     max-width:76vw;
     padding:9px 15px;
-    background:rgba(12,18,30,.95);
+    background:rgba(10,15,25,.95);
     border:1px solid #64748b;
     border-radius:8px;
     text-align:center;
@@ -340,7 +340,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="rotateNotice" class="active">
     <div class="phoneIcon">📱</div>
     <h2>Ruota il telefono in orizzontale</h2>
-    <p>In orizzontale vedi meglio stanze, corridoi e nascondigli della casa.</p>
+    <p>La villa è grande su due piani: in orizzontale vedi meglio stanze, corridoi e nascondigli.</p>
     <button id="rotateSkip" type="button">Continua comunque</button>
 </div>
 
@@ -348,9 +348,9 @@ canvas{display:block;width:100%;height:100%}
     <div class="panel">
         <h1>FAMILY ESCAPE</h1>
         <p>
-            Una villa a due piani piena di stanze, mobili e nascondigli.
-            Recupera i 4 oggetti (chiave, pinza, fusibile, codice), nasconditi negli armadi
-            quando ti sentono o ti vedono e apri la porta d'uscita senza farti catturare.
+            Una grande villa a due piani in stile Granny. I nemici girano per tutta la casa:
+            muoviti con cautela, nasconditi negli armadi quando ti sentono o ti vedono,
+            trova i 4 oggetti (chiave, pinza, fusibile, codice) e sblocca l'uscita.
         </p>
 
         <div class="character-info">
@@ -358,13 +358,13 @@ canvas{display:block;width:100%;height:100%}
         </div>
 
         <div class="instructions">
-            <div class="instruction"><strong>Attenzione ai Nemici</strong><br>Ogni personaggio ha il suo avviso quando ti vede: scappa o nasconditi!</div>
-            <div class="instruction"><strong>Una Cattura = Sconfitta</strong><br>Se ti prendono perdi la partita e devi ricominciare.</div>
-            <div class="instruction"><strong>Nascondigli</strong><br>Avvicinati agli armadi e tocca USA per nasconderti al buio.</div>
-            <div class="instruction"><strong>2 Piani &amp; Scala</strong><br>Esplora piano terra e primo piano per trovare i 4 oggetti.</div>
+            <div class="instruction"><strong>Girano per la Casa</strong><br>I nemici pattugliano stanze e corridoi e cercano quando fanno rumore.</div>
+            <div class="instruction"><strong>Avvisi &amp; Cattura</strong><br>Ogni personaggio ha il suo avviso quando ti vede; se ti prendono perdi subito.</div>
+            <div class="instruction"><strong>Villa 5x Più Grande</strong><br>Più stanze, corridoi larghi e 12 armadi dove nasconderti.</div>
+            <div class="instruction"><strong>2 Piani &amp; Scala</strong><br>Sali la scala a sinistra per cercare al primo piano.</div>
         </div>
 
-        <button id="startButton" class="primary">ENTRA NELLA CASA</button>
+        <button id="startButton" class="primary">ENTRA NELLA VILLA</button>
         <br>
         <a href="index.html" class="secondary">← Cambia personaggio</a>
     </div>
@@ -384,7 +384,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="hud">
     <div id="objective" class="box">
         <strong>OBIETTIVO</strong>
-        Trova chiave, pinza, fusibile e codice sui 2 piani e apri la porta d'uscita.
+        Trova chiave, pinza, fusibile e codice nella villa a 2 piani e apri la porta d'uscita.
     </div>
 
     <div id="inventory" class="box">
@@ -441,7 +441,7 @@ document.getElementById('fsButton').addEventListener('touchstart', e => {
     tryFullscreenLandscape();
 }, { passive: false });
 
-/* AUDIO ATMOSFERICO */
+/* AUDIO STILE GRANNY */
 
 let audioCtx = null;
 
@@ -474,24 +474,24 @@ function playTone(freq, duration, type = 'sine', volume = 0.07, slideTo = null) 
 }
 
 function playFootstep(running) {
-    playTone(running ? 105 : 82, 0.06, 'triangle', running ? 0.06 : 0.03, 44);
+    playTone(running ? 98 : 76, 0.065, 'triangle', running ? 0.065 : 0.032, 40);
 }
 
 function playPickupSound() {
-    playTone(540, 0.12, 'sine', 0.09, 780);
-    setTimeout(() => playTone(780, 0.18, 'sine', 0.09, 1020), 90);
+    playTone(520, 0.12, 'sine', 0.09, 760);
+    setTimeout(() => playTone(760, 0.18, 'sine', 0.09, 980), 90);
 }
 
 function playAlertSound() {
-    playTone(185, 0.34, 'sawtooth', 0.085, 95);
+    playTone(170, 0.36, 'sawtooth', 0.09, 82);
 }
 
 function playCaughtSound() {
-    playTone(140, 0.48, 'sawtooth', 0.11, 48);
+    playTone(130, 0.5, 'sawtooth', 0.12, 44);
 }
 
 function playDoorSound() {
-    playTone(145, 0.22, 'triangle', 0.08, 80);
+    playTone(135, 0.24, 'triangle', 0.08, 72);
 }
 
 /* CONFIGURAZIONE PERSONAGGIO */
@@ -503,26 +503,26 @@ document.getElementById('characterName').textContent = selectedCharacter;
 const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
 
 const playerConfigurations = {
-    Ale: { walk: 5.0, run: 8.2, height: 1.48, staminaUse: 14, recovery: 18, noise: .72 },
-    Salvina: { walk: 4.3, run: 6.7, height: 1.72, staminaUse: 15, recovery: 16, noise: .92 },
-    Giovanni: { walk: 3.5, run: 5.5, height: 1.75, staminaUse: 20, recovery: 14, noise: 1.3 },
-    "La sorella": { walk: 4.4, run: 6.9, height: 1.66, staminaUse: 16, recovery: 15, noise: 1.2 },
-    Luna: { walk: 5.7, run: 9.0, height: .84, staminaUse: 11, recovery: 22, noise: .5 }
+    Ale: { walk: 5.4, run: 8.8, height: 1.48, staminaUse: 13, recovery: 19, noise: .7 },
+    Salvina: { walk: 4.6, run: 7.2, height: 1.72, staminaUse: 14, recovery: 17, noise: .9 },
+    Giovanni: { walk: 3.8, run: 5.9, height: 1.75, staminaUse: 19, recovery: 15, noise: 1.25 },
+    "La sorella": { walk: 4.7, run: 7.4, height: 1.66, staminaUse: 15, recovery: 16, noise: 1.15 },
+    Luna: { walk: 6.1, run: 9.6, height: .86, staminaUse: 10, recovery: 23, noise: .48 }
 };
 
 const playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
 
-/* DIMENSIONI CASA (36 x 38) A 2 PIANI */
+/* VILLA GRANDE (80 x 85 = 5x SUPERFICIE) A 2 PIANI */
 
-const HALF_W = 18;
-const HALF_D = 19;
-const FLOOR2_Y = 4.6;
-const WALL_H = 4.6;
+const HALF_W = 40;
+const HALF_D = 42.5;
+const FLOOR2_Y = 4.8;
+const WALL_H = 4.8;
 
-const STAIR_MIN_X = -15.8;
-const STAIR_MAX_X = -11.2;
-const STAIR_MIN_Z = -4.8;
-const STAIR_MAX_Z = 4.8;
+const STAIR_MIN_X = -35.5;
+const STAIR_MAX_X = -26.5;
+const STAIR_MIN_Z = -9.5;
+const STAIR_MAX_Z = 9.5;
 
 /* HUD */
 
@@ -540,13 +540,13 @@ const pliersState = document.getElementById('pliersState');
 const fuseState = document.getElementById('fuseState');
 const codeState = document.getElementById('codeState');
 
-/* SCENA E RENDERER */
+/* SCENA E TORCIA STILE GRANNY */
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0c121d);
-scene.fog = new THREE.FogExp2(0x0c121d, .016);
+scene.background = new THREE.Color(0x070a11);
+scene.fog = new THREE.FogExp2(0x070a11, .014);
 
-const camera = new THREE.PerspectiveCamera(78, innerWidth / innerHeight, .1, 160);
+const camera = new THREE.PerspectiveCamera(78, innerWidth / innerHeight, .1, 240);
 
 const yawObject = new THREE.Object3D();
 const pitchObject = new THREE.Object3D();
@@ -554,7 +554,7 @@ yawObject.add(pitchObject);
 pitchObject.add(camera);
 scene.add(yawObject);
 
-const spawnPosition = new THREE.Vector3(0, playerConfig.height, 15.5);
+const spawnPosition = new THREE.Vector3(0, playerConfig.height, 36.0);
 yawObject.position.copy(spawnPosition);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -563,7 +563,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.18;
+renderer.toneMappingExposure = 1.15;
 document.body.prepend(renderer.domElement);
 
 /* TEXTURE PROCEDURALI */
@@ -583,55 +583,56 @@ function makeCanvasTexture(drawFn, repeatX = 1, repeatY = 1) {
 }
 
 const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#5c3820';
+    ctx.fillStyle = '#4f301b';
     ctx.fillRect(0, 0, w, h);
     const planks = 8;
     const pw = w / planks;
     for (let i = 0; i < planks; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#52311b' : '#663f24';
+        ctx.fillStyle = i % 2 === 0 ? '#452916' : '#593720';
         ctx.fillRect(i * pw, 0, pw - 2, h);
-        ctx.strokeStyle = 'rgba(20,10,4,0.35)';
+        ctx.strokeStyle = 'rgba(15,8,3,0.42)';
         ctx.beginPath();
         ctx.moveTo(i * pw, 0);
         ctx.lineTo(i * pw, h);
         ctx.stroke();
     }
-}, 10, 10);
+}, 22, 22);
 
 const wallpaperTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#8b8376';
+    ctx.fillStyle = '#6d6559';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(55,48,38,0.28)';
+    ctx.fillStyle = 'rgba(35,30,24,0.34)';
     for (let x = 0; x < w; x += 24) {
         ctx.fillRect(x, 0, 8, h);
     }
-    ctx.fillStyle = '#3d291a';
+    ctx.fillStyle = '#2c1c11';
     ctx.fillRect(0, h - 22, w, 22);
-}, 8, 1);
+}, 14, 1);
 
 const tileTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#64748b';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#475569';
     ctx.fillRect(0, 0, w / 2, h / 2);
     ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
-}, 6, 6);
+}, 10, 10);
 
-/* ILLUMINAZIONE REALISTICA CON LAMPADARI E TORCIA */
+/* LUCI DI ATMOSFERA + TORCIA CONE IN MANO */
 
-scene.add(new THREE.HemisphereLight(0xd8e2f3, 0x292524, 1.35));
+scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x1c1917, 1.05));
 
-const moonLight = new THREE.DirectionalLight(0xa5b4fc, 0.65);
-moonLight.position.set(12, 22, 14);
-moonLight.castShadow = true;
-scene.add(moonLight);
+const flashLight = new THREE.SpotLight(0xfff1cc, 26, 26, Math.PI / 4.2, 0.55, 1.2);
+flashLight.position.set(0, 0, 0);
+flashLight.target.position.set(0, -.1, -12);
+camera.add(flashLight);
+camera.add(flashLight.target);
 
-const playerTorch = new THREE.PointLight(0xffe8b8, 6.5, 12.5);
-camera.add(playerTorch);
+const nearGlow = new THREE.PointLight(0xffe4b5, 3.5, 8);
+camera.add(nearGlow);
 
-function createLamp(x, y, z, intensity = 22) {
+function createLamp(x, y, z, intensity = 20) {
     const shade = new THREE.Mesh(
-        new THREE.ConeGeometry(.42, .3, 18, true),
+        new THREE.ConeGeometry(.44, .3, 18, true),
         new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .5, side: THREE.DoubleSide })
     );
     shade.position.set(x, y, z);
@@ -644,38 +645,42 @@ function createLamp(x, y, z, intensity = 22) {
     bulb.position.set(x, y - .06, z);
     scene.add(bulb);
 
-    const light = new THREE.PointLight(0xffd28a, intensity, 20);
+    const light = new THREE.PointLight(0xffcf87, intensity, 22);
     light.position.set(x, y - .25, z);
     scene.add(light);
 }
 
-createLamp(0, 4.15, 13, 24);
-createLamp(0, 4.15, 0, 22);
-createLamp(-12, 4.15, -12, 20);
-createLamp(12, 4.15, -12, 20);
-createLamp(12, 4.15, 12, 20);
+/* Luci piano terra */
+createLamp(0, 4.35, 28, 22);
+createLamp(0, 4.35, 6, 22);
+createLamp(0, 4.35, -22, 22);
+createLamp(-26, 4.35, -26, 20);
+createLamp(26, 4.35, -26, 20);
+createLamp(26, 4.35, 26, 20);
+createLamp(-26, 4.35, 26, 20);
 
-createLamp(0, 8.75, 12, 22);
-createLamp(0, 8.75, -12, 22);
-createLamp(-12, 8.75, -12, 20);
-createLamp(12, 8.75, -12, 20);
-createLamp(12, 8.75, 12, 20);
+/* Luci primo piano */
+createLamp(0, 9.15, 24, 22);
+createLamp(0, 9.15, -24, 22);
+createLamp(-24, 9.15, -26, 20);
+createLamp(24, 9.15, -26, 20);
+createLamp(24, 9.15, 26, 20);
 
 /* MATERIALI */
 
 const wallMaterial = new THREE.MeshStandardMaterial({ map: wallpaperTex, roughness: .88 });
-const outerWallMaterial = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: .88 });
-const floor1Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, roughness: .75 });
-const floor2Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, color: 0xd6b48e, roughness: .72 });
-const kitchenFloorMaterial = new THREE.MeshStandardMaterial({ map: tileTex, roughness: .55 });
-const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: .9 });
-const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x5c3419, roughness: .72 });
-const darkWoodMaterial = new THREE.MeshStandardMaterial({ color: 0x331c0d, roughness: .75 });
-const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x273c56, roughness: .9 });
-const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: .85 });
-const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .7, roughness: .3 });
+const outerWallMaterial = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .9 });
+const floor1Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, roughness: .76 });
+const floor2Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, color: 0xc9a882, roughness: .74 });
+const kitchenFloorMaterial = new THREE.MeshStandardMaterial({ map: tileTex, roughness: .6 });
+const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: .92 });
+const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x563218, roughness: .75 });
+const darkWoodMaterial = new THREE.MeshStandardMaterial({ color: 0x2c180b, roughness: .78 });
+const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x1e334a, roughness: .9 });
+const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: .86 });
+const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .7, roughness: .32 });
 
-/* GEOMETRIA CASA */
+/* STRUTTURA VILLA 5X (80 x 85) SU 2 PIANI */
 
 const collisionBoxes = [];
 const hidingSpots = [];
@@ -713,121 +718,100 @@ function getFloorHeightAt(x, z, currentFloorY = 0) {
 }
 
 /* Pavimenti */
-createBox(HALF_W * 2, .28, HALF_D * 2, 0, -.14, 0, floor1Material, false);
-createBox(11, .02, 11, 12, .01, 13, kitchenFloorMaterial, false);
+createBox(HALF_W * 2, .3, HALF_D * 2, 0, -.15, 0, floor1Material, false);
+createBox(22, .02, 22, 27, .01, 29, kitchenFloorMaterial, false);
 
 /* Solaio 1° piano con vano scala libero a sinistra */
-createBox(21.0, .28, HALF_D * 2, 7.5, FLOOR2_Y - .14, 0, floor2Material, false);
-createBox(16.0, .28, 14.0, -10.0, FLOOR2_Y - .14, -12.0, floor2Material, false);
-createBox(16.0, .28, 14.0, -10.0, FLOOR2_Y - .14, 12.0, floor2Material, false);
-createBox(2.2, .28, 10.0, -16.9, FLOOR2_Y - .14, 0, floor2Material, false);
-createBox(2.2, .28, 10.0, -10.1, FLOOR2_Y - .14, 0, floor2Material, false);
+createBox(54.0, .3, HALF_D * 2, 13.0, FLOOR2_Y - .15, 0, floor2Material, false);
+createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, -26.0, floor2Material, false);
+createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, 26.0, floor2Material, false);
+createBox(4.6, .3, 19.0, -37.7, FLOOR2_Y - .15, 0, floor2Material, false);
+createBox(4.6, .3, 19.0, -24.2, FLOOR2_Y - .15, 0, floor2Material, false);
 
 /* Tetto */
-createBox(HALF_W * 2, .28, HALF_D * 2, 0, FLOOR2_Y + WALL_H + .14, 0, ceilingMaterial, false);
+createBox(HALF_W * 2, .3, HALF_D * 2, 0, FLOOR2_Y + WALL_H + .15, 0, ceilingMaterial, false);
 
-/* Scala */
-const stepsCount = 20;
+/* Scala lunga e scorrevole */
+const stepsCount = 30;
 for (let i = 0; i < stepsCount; i++) {
     const t = (i + .5) / stepsCount;
     const stepZ = STAIR_MAX_Z - t * (STAIR_MAX_Z - STAIR_MIN_Z);
     const stepTopY = t * FLOOR2_Y;
-    createBox(4.4, .24, .56, -13.5, stepTopY - .12, stepZ, woodMaterial, false);
+    createBox(7.6, .24, .68, -31.0, stepTopY - .12, stepZ, woodMaterial, false);
 }
 
 /* Ringhiera al 1° piano attorno alla scala */
-createBox(.14, 1.05, 9.6, -11.15, FLOOR2_Y + .52, 0, darkWoodMaterial, true);
-createBox(2.4, 1.05, .14, -12.3, FLOOR2_Y + .52, -4.85, darkWoodMaterial, true);
-createBox(2.4, 1.05, .14, -12.3, FLOOR2_Y + .52, 4.85, darkWoodMaterial, true);
+createBox(.16, 1.1, 19.0, -26.4, FLOOR2_Y + .55, 0, darkWoodMaterial, true);
+createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, -9.55, darkWoodMaterial, true);
+createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, 9.55, darkWoodMaterial, true);
 
-/* Pareti esterne */
-createBox(HALF_W * 2, WALL_H * 2, .36, 0, WALL_H, -HALF_D, outerWallMaterial);
-createBox(HALF_W * 2, WALL_H * 2, .36, 0, WALL_H, HALF_D, outerWallMaterial);
-createBox(.36, WALL_H * 2, HALF_D * 2, -HALF_W, WALL_H, 0, outerWallMaterial);
-createBox(.36, WALL_H * 2, HALF_D * 2, HALF_W, WALL_H, 0, outerWallMaterial);
+/* Mura esterne */
+createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, -HALF_D, outerWallMaterial);
+createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, HALF_D, outerWallMaterial);
+createBox(.4, WALL_H * 2, HALF_D * 2, -HALF_W, WALL_H, 0, outerWallMaterial);
+createBox(.4, WALL_H * 2, HALF_D * 2, HALF_W, WALL_H, 0, outerWallMaterial);
 
-/* Finestre notturne */
-function createWindow(x, y, z, rotY = 0) {
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.7, .18), darkWoodMaterial);
-    frame.position.set(x, y, z);
-    frame.rotation.y = rotY;
-    scene.add(frame);
+/* Pareti interne Piano Terra con corridoi e stanze ampie */
+createBox(.35, WALL_H, 23.0, -14.0, WALL_H / 2, -30.5, wallMaterial);
+createBox(.35, WALL_H, 18.0, -14.0, WALL_H / 2, 2.0, wallMaterial);
+createBox(.35, WALL_H, 18.0, -14.0, WALL_H / 2, 33.0, wallMaterial);
 
-    const glass = new THREE.Mesh(
-        new THREE.BoxGeometry(2.3, 1.4, .22),
-        new THREE.MeshBasicMaterial({ color: 0x1e3a8a })
-    );
-    glass.position.set(x, y, z);
-    glass.rotation.y = rotY;
-    scene.add(glass);
-}
-createWindow(-9, 2.5, HALF_D - .15, 0);
-createWindow(9, 2.5, HALF_D - .15, 0);
-createWindow(-9, FLOOR2_Y + 2.5, HALF_D - .15, 0);
-createWindow(9, FLOOR2_Y + 2.5, HALF_D - .15, 0);
-createWindow(HALF_W - .15, FLOOR2_Y + 2.5, -10, Math.PI / 2);
+createBox(.35, WALL_H, 23.0, 14.0, WALL_H / 2, -30.5, wallMaterial);
+createBox(.35, WALL_H, 18.0, 14.0, WALL_H / 2, -2.0, wallMaterial);
+createBox(.35, WALL_H, 21.0, 14.0, WALL_H / 2, 31.5, wallMaterial);
 
-/* Pareti interne Piano Terra */
-createBox(.3, WALL_H, 10.5, -6.5, WALL_H / 2, -13.5, wallMaterial);
-createBox(.3, WALL_H, 8.0, -6.5, WALL_H / 2, 1.5, wallMaterial);
-createBox(.3, WALL_H, 8.0, -6.5, WALL_H / 2, 14.8, wallMaterial);
-
-createBox(.3, WALL_H, 10.5, 6.5, WALL_H / 2, -13.5, wallMaterial);
-createBox(.3, WALL_H, 8.0, 6.5, WALL_H / 2, -1.0, wallMaterial);
-createBox(.3, WALL_H, 9.5, 6.5, WALL_H / 2, 14.0, wallMaterial);
-
-createBox(8.5, WALL_H, .3, -13.5, WALL_H / 2, -7.2, wallMaterial);
-createBox(8.5, WALL_H, .3, -13.5, WALL_H / 2, 7.5, wallMaterial);
-createBox(8.5, WALL_H, .3, 13.5, WALL_H / 2, -7.2, wallMaterial);
-createBox(8.5, WALL_H, .3, 13.5, WALL_H / 2, 7.5, wallMaterial);
+createBox(18.0, WALL_H, .35, -30.5, WALL_H / 2, -15.5, wallMaterial);
+createBox(18.0, WALL_H, .35, -30.5, WALL_H / 2, 16.5, wallMaterial);
+createBox(18.0, WALL_H, .35, 30.5, WALL_H / 2, -15.5, wallMaterial);
+createBox(18.0, WALL_H, .35, 30.5, WALL_H / 2, 16.5, wallMaterial);
 
 /* Pareti interne Primo Piano */
 const y2Mid = FLOOR2_Y + WALL_H / 2;
-createBox(.3, WALL_H, 10.0, -6.0, y2Mid, -13.8, wallMaterial);
-createBox(.3, WALL_H, 9.0, -6.0, y2Mid, 14.2, wallMaterial);
-createBox(.3, WALL_H, 10.0, 6.0, y2Mid, -13.8, wallMaterial);
-createBox(.3, WALL_H, 9.0, 6.0, y2Mid, 14.2, wallMaterial);
-createBox(8.5, WALL_H, .3, 13.5, y2Mid, -3.5, wallMaterial);
-createBox(8.5, WALL_H, .3, 13.5, y2Mid, 4.5, wallMaterial);
+createBox(.35, WALL_H, 22.0, -13.0, y2Mid, -31.0, wallMaterial);
+createBox(.35, WALL_H, 20.0, -13.0, y2Mid, 32.0, wallMaterial);
+createBox(.35, WALL_H, 22.0, 13.0, y2Mid, -31.0, wallMaterial);
+createBox(.35, WALL_H, 20.0, 13.0, y2Mid, 32.0, wallMaterial);
+createBox(18.0, WALL_H, .35, 30.5, y2Mid, -8.0, wallMaterial);
+createBox(18.0, WALL_H, .35, 30.5, y2Mid, 9.5, wallMaterial);
 
-/* ARREDI DETTAGLIATI (TAVOLI CON GAMBE, LETTI CON TESTIERA, ARMADI) */
+/* ARREDI DETTAGLIATI E 12 ARMADI NASCONDIGLIO */
 
 function createTableWithLegs(w, topY, d, x, floorY, z) {
-    createBox(w, .1, d, x, floorY + topY - .05, z, woodMaterial, true);
-    const lx = w / 2 - .16;
-    const lz = d / 2 - .16;
-    const legH = topY - .1;
+    createBox(w, .12, d, x, floorY + topY - .06, z, woodMaterial, true);
+    const lx = w / 2 - .2;
+    const lz = d / 2 - .2;
+    const legH = topY - .12;
     for (const sx of [-1, 1]) {
         for (const sz of [-1, 1]) {
-            createBox(.12, legH, .12, x + sx * lx, floorY + legH / 2, z + sz * lz, darkWoodMaterial, false);
+            createBox(.14, legH, .14, x + sx * lx, floorY + legH / 2, z + sz * lz, darkWoodMaterial, false);
         }
     }
 }
 
 function createBed(w, d, x, floorY, z, mat) {
-    createBox(w, .32, d, x, floorY + .16, z, darkWoodMaterial, true);
-    createBox(w - .24, .22, d - .24, x, floorY + .42, z, mat, false);
-    createBox(.55, .14, .38, x - w * .22, floorY + .58, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: .8 }), false);
-    createBox(.55, .14, .38, x + w * .22, floorY + .58, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: .8 }), false);
-    createBox(w, 1.15, .18, x, floorY + .58, z - d / 2 - .08, darkWoodMaterial, false);
+    createBox(w, .34, d, x, floorY + .17, z, darkWoodMaterial, true);
+    createBox(w - .26, .24, d - .26, x, floorY + .44, z, mat, false);
+    createBox(.65, .15, .42, x - w * .22, floorY + .6, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .85 }), false);
+    createBox(.65, .15, .42, x + w * .22, floorY + .6, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .85 }), false);
+    createBox(w, 1.2, .2, x, floorY + .6, z - d / 2 - .1, darkWoodMaterial, false);
 }
 
 function createWardrobe(x, floorY, z, rotY = 0) {
     const group = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.55, 2.55, .98), darkWoodMaterial);
-    body.position.y = 1.275;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.65, 2.6, 1.05), darkWoodMaterial);
+    body.position.y = 1.3;
     body.castShadow = true;
     body.receiveShadow = true;
 
-    const doorL = new THREE.Mesh(new THREE.BoxGeometry(.72, 2.35, .08), woodMaterial);
-    doorL.position.set(-.37, 1.275, .5);
-    const doorR = new THREE.Mesh(new THREE.BoxGeometry(.72, 2.35, .08), woodMaterial);
-    doorR.position.set(.37, 1.275, .5);
+    const doorL = new THREE.Mesh(new THREE.BoxGeometry(.76, 2.4, .08), woodMaterial);
+    doorL.position.set(-.39, 1.3, .53);
+    const doorR = new THREE.Mesh(new THREE.BoxGeometry(.76, 2.4, .08), woodMaterial);
+    doorR.position.set(.39, 1.3, .53);
 
-    const handleL = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 8), metalMaterial);
-    handleL.position.set(-.08, 1.22, .56);
-    const handleR = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 8), metalMaterial);
-    handleR.position.set(.08, 1.22, .56);
+    const handleL = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), metalMaterial);
+    handleL.position.set(-.08, 1.25, .6);
+    const handleR = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), metalMaterial);
+    handleR.position.set(.08, 1.25, .6);
 
     group.add(body, doorL, doorR, handleL, handleR);
     group.position.set(x, floorY, z);
@@ -837,13 +821,13 @@ function createWardrobe(x, floorY, z, rotY = 0) {
     collisionBoxes.push({
         x,
         z,
-        width: Math.abs(Math.cos(rotY)) > .5 ? 1.55 : .98,
-        depth: Math.abs(Math.cos(rotY)) > .5 ? .98 : 1.55,
+        width: Math.abs(Math.cos(rotY)) > .5 ? 1.65 : 1.05,
+        depth: Math.abs(Math.cos(rotY)) > .5 ? 1.05 : 1.65,
         minY: floorY,
-        maxY: floorY + 2.55
+        maxY: floorY + 2.6
     });
 
-    const exitOffset = new THREE.Vector3(0, 0, 1.45).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    const exitOffset = new THREE.Vector3(0, 0, 1.55).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     hidingSpots.push({
         position: new THREE.Vector3(x, floorY, z),
         exitPosition: new THREE.Vector3(x + exitOffset.x, floorY + playerConfig.height, z + exitOffset.z),
@@ -852,40 +836,45 @@ function createWardrobe(x, floorY, z, rotY = 0) {
     });
 }
 
-/* 8 Armadi nascondiglio */
-createWardrobe(-4.2, 0, 17.8, Math.PI);
-createWardrobe(4.2, 0, 17.8, Math.PI);
-createWardrobe(16.8, 0, 0, -Math.PI / 2);
-createWardrobe(-16.8, 0, -14, Math.PI / 2);
-createWardrobe(-4.2, FLOOR2_Y, -17.8, 0);
-createWardrobe(4.2, FLOOR2_Y, -17.8, 0);
-createWardrobe(16.8, FLOOR2_Y, 0, -Math.PI / 2);
-createWardrobe(-4.2, FLOOR2_Y, 17.8, Math.PI);
+/* 12 armadi nascondiglio */
+createWardrobe(-9.0, 0, 40.5, Math.PI);
+createWardrobe(9.0, 0, 40.5, Math.PI);
+createWardrobe(38.5, 0, 0, -Math.PI / 2);
+createWardrobe(-38.5, 0, 0, Math.PI / 2);
+createWardrobe(-38.5, 0, -34.0, Math.PI / 2);
+createWardrobe(38.5, 0, -34.0, -Math.PI / 2);
+
+createWardrobe(-9.0, FLOOR2_Y, -40.5, 0);
+createWardrobe(9.0, FLOOR2_Y, -40.5, 0);
+createWardrobe(38.5, FLOOR2_Y, 0, -Math.PI / 2);
+createWardrobe(-38.5, FLOOR2_Y, 0, Math.PI / 2);
+createWardrobe(-9.0, FLOOR2_Y, 40.5, Math.PI);
+createWardrobe(9.0, FLOOR2_Y, 40.5, Math.PI);
 
 /* Arredi piano terra */
-createBox(3.8, .55, 1.1, 0, .275, 4.2, fabricMaterial);
-createBox(3.8, .55, .28, 0, .75, 4.65, fabricMaterial);
-createBox(.6, .32, .52, -1.25, .68, 4.15, cushionMaterial);
-createBox(.6, .32, .52, 1.25, .68, 4.15, cushionMaterial);
-createTableWithLegs(2.0, .48, 1.0, 0, 0, 2.0);
-createBox(2.6, .55, .55, 0, .275, -.5, woodMaterial);
-createBox(1.9, 1.05, .12, 0, 1.12, -.5, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: .2 }));
-createBox(5.0, .03, 4.2, 0, .015, 2.2, new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: .95 }), false);
+createBox(4.4, .58, 1.2, 0, .29, 9.0, fabricMaterial);
+createBox(4.4, .58, .3, 0, .78, 9.5, fabricMaterial);
+createBox(.65, .34, .55, -1.45, .7, 8.95, cushionMaterial);
+createBox(.65, .34, .55, 1.45, .7, 8.95, cushionMaterial);
+createTableWithLegs(2.4, .5, 1.2, 0, 0, 5.5);
+createBox(3.2, .58, .65, 0, .29, 1.2, woodMaterial);
+createBox(2.3, 1.15, .14, 0, 1.2, 1.2, new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: .25 }));
+createBox(6.4, .03, 5.4, 0, .015, 5.5, new THREE.MeshStandardMaterial({ color: 0x5c1818, roughness: .95 }), false);
 
-createBox(3.6, .95, 1.4, 12.2, .475, 13.0, woodMaterial);
-createBox(3.7, .08, 1.5, 12.2, .99, 13.0, metalMaterial);
-createBox(1.4, 2.2, 1.2, 16.2, 1.1, 16.0, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .4, metalness: .25 }));
+createBox(4.5, .98, 1.6, 27.0, .49, 29.0, woodMaterial);
+createBox(4.6, .08, 1.7, 27.0, 1.02, 29.0, metalMaterial);
+createBox(1.6, 2.3, 1.4, 37.5, 1.15, 38.0, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: .4, metalness: .3 }));
 
-createTableWithLegs(3.6, .84, 1.4, -12.5, 0, -13.5);
-createTableWithLegs(3.6, .84, 1.4, 12.5, 0, -13.5);
+createTableWithLegs(4.2, .86, 1.6, -28.0, 0, -30.0);
+createTableWithLegs(4.2, .86, 1.6, 28.0, 0, -30.0);
 
 /* Arredi primo piano */
-createBed(2.8, 3.2, -13.0, FLOOR2_Y, -13.5, fabricMaterial);
-createTableWithLegs(3.0, .84, 1.25, 0, FLOOR2_Y, -13.0);
-createBox(2.8, 2.3, .55, 0, FLOOR2_Y + 1.15, -17.2, darkWoodMaterial);
-createBed(2.4, 3.0, 13.0, FLOOR2_Y, -13.5, cushionMaterial);
-createTableWithLegs(3.0, .84, 1.25, 12.2, FLOOR2_Y, 12.5);
-createBox(5.0, .03, 4.2, 0, FLOOR2_Y + .015, 12.0, new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: .95 }), false);
+createBed(3.4, 3.8, -28.0, FLOOR2_Y, -30.0, fabricMaterial);
+createTableWithLegs(3.8, .86, 1.5, 0, FLOOR2_Y, -30.0);
+createBox(3.6, 2.4, .65, 0, FLOOR2_Y + 1.2, -39.5, darkWoodMaterial);
+createBed(3.2, 3.6, 28.0, FLOOR2_Y, -30.0, cushionMaterial);
+createTableWithLegs(3.8, .86, 1.5, 27.0, FLOOR2_Y, 28.0);
+createBox(6.4, .03, 5.4, 0, FLOOR2_Y + .015, 26.0, new THREE.MeshStandardMaterial({ color: 0x172554, roughness: .95 }), false);
 
 /* 4 OGGETTI DA RACCOGLIERE */
 
@@ -903,15 +892,15 @@ function createCollectible(type, label, color, x, y, z) {
     const group = new THREE.Group();
 
     if (type === 'key') {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(.21, .06, 10, 24), material);
-        const stem = new THREE.Mesh(new THREE.BoxGeometry(.58, .09, .09), material);
-        stem.position.x = .36;
-        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.1, .24, .09), material);
-        tooth.position.set(.6, -.09, 0);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.22, .065, 10, 24), material);
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(.62, .09, .09), material);
+        stem.position.x = .38;
+        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.1, .25, .09), material);
+        tooth.position.set(.64, -.09, 0);
         group.add(ring, stem, tooth);
         group.rotation.x = Math.PI / 2;
     } else if (type === 'pliers') {
-        const armA = new THREE.Mesh(new THREE.BoxGeometry(.13, .82, .11), material);
+        const armA = new THREE.Mesh(new THREE.BoxGeometry(.14, .85, .11), material);
         const armB = armA.clone();
         armA.rotation.z = .27;
         armB.rotation.z = -.27;
@@ -919,13 +908,13 @@ function createCollectible(type, label, color, x, y, z) {
         armB.position.x = .1;
         group.add(armA, armB);
     } else if (type === 'fuse') {
-        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .72, 16), material);
+        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .76, 16), material);
         fuse.rotation.z = Math.PI / 2;
         group.add(fuse);
     } else {
-        const card = new THREE.Mesh(new THREE.BoxGeometry(.56, .36, .06), material);
+        const card = new THREE.Mesh(new THREE.BoxGeometry(.58, .38, .06), material);
         const stripe = new THREE.Mesh(
-            new THREE.BoxGeometry(.4, .07, .08),
+            new THREE.BoxGeometry(.42, .07, .08),
             new THREE.MeshBasicMaterial({ color: 0xffffff })
         );
         stripe.position.y = .06;
@@ -941,39 +930,39 @@ function createCollectible(type, label, color, x, y, z) {
     collectibles.push(group);
 }
 
-createCollectible('key', 'chiave', 0xffcc00, -12.5, 1.2, -13.5);
-createCollectible('pliers', 'pinza', 0xff5533, 12.5, 1.2, -13.5);
-createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.2, -13.0);
-createCollectible('code', 'codice', 0xa855f7, 12.2, FLOOR2_Y + 1.2, 12.5);
+createCollectible('key', 'chiave', 0xffcc00, -28.0, 1.25, -30.0);
+createCollectible('pliers', 'pinza', 0xff5533, 28.0, 1.25, -30.0);
+createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.25, -30.0);
+createCollectible('code', 'codice', 0xa855f7, 27.0, FLOOR2_Y + 1.25, 28.0);
 
 /* PORTA D'USCITA CON LUCCHETTI VISIBILI */
 
 const exitGroup = new THREE.Group();
 const doorLeaf = new THREE.Mesh(
-    new THREE.BoxGeometry(3.2, 3.8, .36),
-    new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: .75 })
+    new THREE.BoxGeometry(3.6, 4.0, .38),
+    new THREE.MeshStandardMaterial({ color: 0x331c0e, roughness: .78 })
 );
-doorLeaf.position.set(0, 1.9, 0);
+doorLeaf.position.set(0, 2.0, 0);
 exitGroup.add(doorLeaf);
 
 const lockMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, metalness: .6, roughness: .3 });
 const lockBars = [];
 for (let i = 0; i < 4; i++) {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.35, .12, .44), lockMat.clone());
-    bar.position.set(0, .9 + i * .72, 0);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.75, .13, .46), lockMat.clone());
+    bar.position.set(0, .95 + i * .75, 0);
     exitGroup.add(bar);
     lockBars.push(bar);
 }
 
-exitGroup.position.set(0, 0, -HALF_D + .28);
+exitGroup.position.set(0, 0, -HALF_D + .3);
 scene.add(exitGroup);
 collisionBoxes.push({
     x: 0,
-    z: -HALF_D + .28,
-    width: 3.2,
-    depth: .36,
+    z: -HALF_D + .3,
+    width: 3.6,
+    depth: .38,
     minY: 0,
-    maxY: 3.8
+    maxY: 4.0
 });
 
 function refreshExitLocks() {
@@ -1099,8 +1088,8 @@ function createSalvina() {
     group.userData.name = 'Salvina';
     group.userData.spotText = 'La strega ti ha visto! Scappa prima che ti faccia cadere nella vasca!';
     group.userData.caughtText = 'La strega ti ha preso e ti ha fatto cadere nella vasca!';
-    group.userData.speed = 3.0;
-    group.userData.view = 7.6;
+    group.userData.speed = 3.6;
+    group.userData.view = 11.5;
     return group;
 }
 
@@ -1116,8 +1105,8 @@ function createGiovanni() {
     group.userData.name = 'Giovanni';
     group.userData.spotText = 'Giovanni ti ha visto! Ora ti mangia!';
     group.userData.caughtText = 'Giovanni ti ha acchiappato e ti ha mangiato!';
-    group.userData.speed = 2.45;
-    group.userData.view = 6.8;
+    group.userData.speed = 3.0;
+    group.userData.view = 10.5;
     return group;
 }
 
@@ -1134,8 +1123,8 @@ function createSister() {
     group.userData.name = 'La sorella';
     group.userData.spotText = 'Giada ti ha visto! Ora chiama i genitori!';
     group.userData.caughtText = 'Giada ti ha preso e ha chiamato i genitori!';
-    group.userData.speed = 2.85;
-    group.userData.view = 7.2;
+    group.userData.speed = 3.45;
+    group.userData.view = 11.0;
     return group;
 }
 
@@ -1191,14 +1180,14 @@ function createLuna() {
     group.userData.name = 'Luna';
     group.userData.spotText = 'Luna ti ha visto! Sta abbaiando e chiama tutti!';
     group.userData.caughtText = 'Luna ti ha bloccato e ha fatto arrivare tutti!';
-    group.userData.speed = 3.6;
-    group.userData.view = 6.2;
+    group.userData.speed = 4.2;
+    group.userData.view = 10.0;
     group.userData.tail = tail;
     group.userData.legs = legs;
     return group;
 }
 
-/* NEMICI DISTANZIATI */
+/* NEMICI CHE GIRANO CONTINUAMENTE PER TUTTA LA VILLA */
 
 const enemies = [];
 
@@ -1211,41 +1200,51 @@ function addEnemy(enemy, floorY, waypoints) {
     enemy.position.set(start.x, floorY, start.z);
     enemy.userData.floorY = floorY;
     enemy.userData.waypoints = waypoints.map(p => new THREE.Vector3(p.x, floorY, p.z));
-    enemy.userData.wpIndex = 0;
+    enemy.userData.wpIndex = 1 % waypoints.length;
     enemy.userData.lastSeen = new THREE.Vector3(start.x, floorY, start.z);
     enemy.userData.state = 'patrol';
     enemy.userData.alerted = false;
+    enemy.userData.stuckTimer = 0;
 
     scene.add(enemy);
     enemies.push(enemy);
 }
 
+/* Giri ampi su più zone del piano terra e del primo piano */
 addEnemy(createSalvina(), 0, [
-    { x: -14.0, z: -12.0 },
-    { x: -8.5, z: -12.0 },
-    { x: -8.5, z: 3.0 },
-    { x: -14.0, z: 3.0 }
+    { x: -34.0, z: -32.0 },
+    { x: -20.0, z: -32.0 },
+    { x: -8.0, z: -10.0 },
+    { x: -8.0, z: 24.0 },
+    { x: -22.0, z: 34.0 },
+    { x: -34.0, z: 10.0 }
 ]);
 
 addEnemy(createGiovanni(), 0, [
-    { x: 14.0, z: 12.0 },
-    { x: 8.5, z: 12.0 },
-    { x: 8.5, z: -3.0 },
-    { x: 14.0, z: -3.0 }
+    { x: 34.0, z: 32.0 },
+    { x: 20.0, z: 32.0 },
+    { x: 8.0, z: 12.0 },
+    { x: 8.0, z: -22.0 },
+    { x: 22.0, z: -34.0 },
+    { x: 34.0, z: -10.0 }
 ]);
 
 addEnemy(createSister(), FLOOR2_Y, [
-    { x: -3.5, z: -12.0 },
-    { x: 3.5, z: -12.0 },
-    { x: 3.5, z: 11.0 },
-    { x: -3.5, z: 11.0 }
+    { x: -8.0, z: -32.0 },
+    { x: 8.0, z: -32.0 },
+    { x: 8.0, z: 0.0 },
+    { x: 8.0, z: 32.0 },
+    { x: -8.0, z: 32.0 },
+    { x: -8.0, z: 0.0 }
 ]);
 
 addEnemy(createLuna(), FLOOR2_Y, [
-    { x: 14.0, z: 11.0 },
-    { x: 8.5, z: 11.0 },
-    { x: 8.5, z: -11.0 },
-    { x: 14.0, z: -11.0 }
+    { x: 34.0, z: 30.0 },
+    { x: 19.0, z: 30.0 },
+    { x: 19.0, z: 0.0 },
+    { x: 19.0, z: -30.0 },
+    { x: 34.0, z: -30.0 },
+    { x: 34.0, z: 0.0 }
 ]);
 
 /* STATO PARTITA */
@@ -1286,24 +1285,24 @@ const clock = new THREE.Clock();
 /* COLLISIONI */
 
 function collides(x, z, footY = 0) {
-    const radius = selectedCharacter === 'Luna' ? .26 : .38;
+    const radius = selectedCharacter === 'Luna' ? .28 : .4;
 
-    if (x < -HALF_W + .65 || x > HALF_W - .65 || z < -HALF_D + .65 || z > HALF_D - .65) {
+    if (x < -HALF_W + .7 || x > HALF_W - .7 || z < -HALF_D + .7 || z > HALF_D - .7) {
         return true;
     }
 
     const onStair =
-        x >= STAIR_MIN_X - .45
-        && x <= STAIR_MAX_X + .45
-        && z >= STAIR_MIN_Z - .45
-        && z <= STAIR_MAX_Z + .45;
+        x >= STAIR_MIN_X - .5
+        && x <= STAIR_MAX_X + .5
+        && z >= STAIR_MIN_Z - .5
+        && z <= STAIR_MAX_Z + .5;
 
     for (const obstacle of collisionBoxes) {
         if (onStair && obstacle.maxY <= FLOOR2_Y + .25 && obstacle.minY >= FLOOR2_Y - .5) {
             continue;
         }
 
-        const withinHeight = footY + .6 >= obstacle.minY && footY <= obstacle.maxY - .05;
+        const withinHeight = footY + .65 >= obstacle.minY && footY <= obstacle.maxY - .05;
         if (!withinHeight) {
             continue;
         }
@@ -1324,7 +1323,7 @@ function collides(x, z, footY = 0) {
 /* LINEA DI VISTA */
 
 function hasLineOfSight(fromPos, toPos, floorY) {
-    const steps = 12;
+    const steps = 14;
     for (let i = 1; i < steps; i++) {
         const t = i / steps;
         const sx = fromPos.x + (toPos.x - fromPos.x) * t;
@@ -1686,7 +1685,7 @@ function updatePlayer(delta) {
     stepTimer -= delta;
     if (stepTimer <= 0) {
         playFootstep(running);
-        stepTimer = running ? .33 : .5;
+        stepTimer = running ? .32 : .48;
     }
 }
 
@@ -1707,7 +1706,7 @@ function updateInteractions() {
     interactionObject = null;
 
     for (const object of collectibles) {
-        if (object.visible && yawObject.position.distanceTo(object.position) < 2.2) {
+        if (object.visible && yawObject.position.distanceTo(object.position) < 2.3) {
             interactionTarget = 'collectible';
             interactionObject = object;
             interactionBox.textContent = 'E - Raccogli ' + object.userData.label;
@@ -1717,7 +1716,7 @@ function updateInteractions() {
 
     if (!interactionTarget) {
         for (const spot of hidingSpots) {
-            if (yawObject.position.distanceTo(spot.insidePosition) < 2.2) {
+            if (yawObject.position.distanceTo(spot.insidePosition) < 2.3) {
                 interactionTarget = 'wardrobe';
                 interactionObject = spot;
                 interactionBox.textContent = 'E - Nasconditi nell\'armadio';
@@ -1727,7 +1726,7 @@ function updateInteractions() {
         }
     }
 
-    if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.5) {
+    if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.6) {
         interactionTarget = 'exit';
         interactionObject = exitGroup;
         interactionBox.textContent = 'E - Apri la porta';
@@ -1743,9 +1742,9 @@ function updateInteractions() {
     useButton.style.transform = interactionTarget ? 'scale(1.06)' : 'scale(1)';
 }
 
-/* IA NEMICI */
+/* IA NEMICI: GIRANO SEMPRE PER LA CASA + ASCOLTANO I PASSI + AVVISO SPECIFICO */
 
-function updateEnemies(delta, playerRunning) {
+function updateEnemies(delta, playerRunning, playerMoving) {
     if (!gameStarted || gameEnded) {
         dangerBox.style.display = 'none';
         return;
@@ -1756,16 +1755,18 @@ function updateEnemies(delta, playerRunning) {
 
     enemies.forEach(enemy => {
         const floorY = enemy.userData.floorY;
-        const sameFloor = Math.abs(floorY - playerFootY) < 1.8;
+        const sameFloor = Math.abs(floorY - playerFootY) < 1.9;
         const distance = enemy.position.distanceTo(yawObject.position);
 
-        const hearingMultiplier = playerRunning ? 1.35 * playerConfig.noise : .9 * playerConfig.noise;
-        const detectionRange = enemy.userData.view * hearingMultiplier;
+        const soundRange = playerMoving
+            ? (playerRunning ? 15.5 : 8.5) * playerConfig.noise
+            : 2.5 * playerConfig.noise;
 
+        const canHear = !isHidden && sameFloor && distance < soundRange;
         const canSee =
             !isHidden
             && sameFloor
-            && distance < detectionRange
+            && distance < enemy.userData.view
             && hasLineOfSight(enemy.position, yawObject.position, floorY);
 
         if (canSee) {
@@ -1783,6 +1784,10 @@ function updateEnemies(delta, playerRunning) {
                 enemy.userData.state = 'search';
             }
             enemy.userData.alerted = false;
+            if (canHear && enemy.userData.state === 'patrol') {
+                enemy.userData.state = 'search';
+                enemy.userData.lastSeen.copy(yawObject.position);
+            }
         }
 
         let target;
@@ -1793,16 +1798,16 @@ function updateEnemies(delta, playerRunning) {
             speed = enemy.userData.speed;
         } else if (enemy.userData.state === 'search') {
             target = enemy.userData.lastSeen.clone();
-            speed = enemy.userData.speed * .72;
-            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < .85) {
+            speed = enemy.userData.speed * .82;
+            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < 1.1) {
                 enemy.userData.state = 'patrol';
             }
         } else {
             const wps = enemy.userData.waypoints;
             target = wps[enemy.userData.wpIndex];
-            speed = enemy.userData.speed * .5;
+            speed = enemy.userData.speed * .78;
 
-            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < .7) {
+            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < 1.2) {
                 enemy.userData.wpIndex = (enemy.userData.wpIndex + 1) % wps.length;
                 target = wps[enemy.userData.wpIndex];
             }
@@ -1816,17 +1821,31 @@ function updateEnemies(delta, playerRunning) {
             const nextX = enemy.position.x + step.x;
             const nextZ = enemy.position.z + step.z;
 
+            let moved = false;
             if (!collides(nextX, enemy.position.z, floorY)) {
                 enemy.position.x = nextX;
+                moved = true;
             }
             if (!collides(enemy.position.x, nextZ, floorY)) {
                 enemy.position.z = nextZ;
+                moved = true;
             }
+
+            if (!moved) {
+                enemy.userData.stuckTimer += delta;
+                if (enemy.userData.stuckTimer > .45 && enemy.userData.state === 'patrol') {
+                    enemy.userData.wpIndex = (enemy.userData.wpIndex + 1) % enemy.userData.waypoints.length;
+                    enemy.userData.stuckTimer = 0;
+                }
+            } else {
+                enemy.userData.stuckTimer = 0;
+            }
+
             enemy.position.y = floorY;
             enemy.lookAt(target.x, floorY + 1.2, target.z);
         }
 
-        if (!isHidden && sameFloor && distance < 1.0) {
+        if (!isHidden && sameFloor && distance < 1.05) {
             capturePlayer(enemy);
         }
     });
@@ -1843,22 +1862,22 @@ function updateEnemies(delta, playerRunning) {
 
 function animateCharacterModels(time) {
     enemies.forEach((enemy, index) => {
-        const swing = Math.sin(time * (enemy.userData.state === 'chase' ? 11 : 6) + index) * .45;
+        const swing = Math.sin(time * (enemy.userData.state === 'chase' ? 12 : 7.5) + index) * .5;
 
         if (enemy.userData.leftLeg && enemy.userData.rightLeg) {
             enemy.userData.leftLeg.rotation.x = swing;
             enemy.userData.rightLeg.rotation.x = -swing;
         }
         if (enemy.userData.leftArm && enemy.userData.rightArm) {
-            enemy.userData.leftArm.rotation.x = -swing * .7;
-            enemy.userData.rightArm.rotation.x = swing * .7;
+            enemy.userData.leftArm.rotation.x = -swing * .75;
+            enemy.userData.rightArm.rotation.x = swing * .75;
         }
         if (enemy.userData.tail) {
             enemy.userData.tail.rotation.z = Math.sin(time * 15 + index) * .45;
         }
         if (enemy.userData.legs) {
             enemy.userData.legs.forEach((leg, i) => {
-                leg.rotation.x = Math.sin(time * 10 + i * 1.5) * .35;
+                leg.rotation.x = Math.sin(time * 11 + i * 1.5) * .4;
             });
         }
     });
@@ -1870,11 +1889,19 @@ function animate() {
     requestAnimationFrame(animate);
 
     const delta = Math.min(clock.getDelta(), .05);
-    const running = pressedKeys.ShiftLeft || pressedKeys.ShiftRight || mobileRunning;
+    const moving =
+        pressedKeys.KeyW || pressedKeys.KeyA || pressedKeys.KeyS || pressedKeys.KeyD
+        || pressedKeys.ArrowUp || pressedKeys.ArrowDown || pressedKeys.ArrowLeft || pressedKeys.ArrowRight
+        || (isTouch && (Math.abs(mobileX) > .05 || Math.abs(mobileY) > .05));
+
+    const running =
+        moving
+        && (pressedKeys.ShiftLeft || pressedKeys.ShiftRight || mobileRunning)
+        && stamina > 0;
 
     updatePlayer(delta);
     updateInteractions();
-    updateEnemies(delta, running);
+    updateEnemies(delta, running, moving);
 
     const elapsed = performance.now() * .001;
     animateCharacterModels(elapsed);
