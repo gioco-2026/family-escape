@@ -384,7 +384,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="rotateNotice" class="active">
     <div class="phoneIcon">📱</div>
     <h2>Ruota il telefono in orizzontale</h2>
-    <p>La villa è grande su due piani: in orizzontale vedi meglio stanze, mobili e nascondigli.</p>
+    <p>La casa ha stanze con vere porte e due piani: in orizzontale vedi meglio ambienti e nascondigli.</p>
     <button id="rotateSkip" type="button">Continua comunque</button>
 </div>
 
@@ -392,8 +392,8 @@ canvas{display:block;width:100%;height:100%}
     <div class="panel">
         <h1>FAMILY ESCAPE</h1>
         <p>
-            Scegli con chi vuoi giocare, poi cerca tutti i <strong>7 oggetti</strong> nella villa a 2 piani
-            e apri la porta d'uscita. Se un nemico ti prende fuori dall'armadio, perdi subito!
+            Una casa realistica a due piani con stanze delimitate, stipiti, porte apribili e mobili.
+            Trova i <strong>7 oggetti</strong>, evita i personaggi che girano per la casa e non farti mai prendere!
         </p>
 
         <div class="char-section-title">Scegli il tuo personaggio</div>
@@ -430,13 +430,13 @@ canvas{display:block;width:100%;height:100%}
         </div>
 
         <div class="instructions">
+            <div class="instruction"><strong>Stanze con Porte</strong><br>Muri completi con stipiti, architravi e porte interne che puoi aprire o chiudere.</div>
             <div class="instruction"><strong>7 Oggetti da Trovare</strong><br>Chiave, Pinza, Fusibile, Codice, Martello, Cacciavite e Carta Rossa.</div>
             <div class="instruction"><strong>Cattura = Sconfitta</strong><br>Se un nemico ti prende mentre non sei nell'armadio perdi subito.</div>
             <div class="instruction"><strong>Casa Piena di Mobili</strong><br>Cerca tra tavoli, letti, scaffali, casse e stanze su 2 piani.</div>
-            <div class="instruction"><strong>Nascondigli</strong><br>Entra negli armadi quando un nemico è vicino o ti ha visto.</div>
         </div>
 
-        <button id="startButton" class="primary">ENTRA NELLA VILLA</button>
+        <button id="startButton" class="primary">ENTRA NELLA CASA</button>
     </div>
 </div>
 
@@ -453,7 +453,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="hud">
     <div id="objective" class="box">
         <strong>OBIETTIVO (<span id="foundCount">0</span>/7)</strong>
-        Cerca i 7 oggetti nei 2 piani e apri la porta d'uscita.
+        Cerca i 7 oggetti nelle stanze sui 2 piani e apri la porta d'uscita.
     </div>
 
     <div id="inventory" class="box">
@@ -562,8 +562,8 @@ function playCaughtSound() {
     playTone(125, 0.55, 'sawtooth', 0.14, 42);
 }
 
-function playDoorSound() {
-    playTone(135, 0.24, 'triangle', 0.08, 72);
+function playDoorSound(open = true) {
+    playTone(open ? 140 : 115, 0.18, 'triangle', 0.08, open ? 190 : 75);
 }
 
 /* CONFIGURAZIONE PERSONAGGI */
@@ -602,12 +602,14 @@ applyCharacterSelection(selectedCharacter);
 const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
 let playerConfig = playerConfigurations[selectedCharacter];
 
-/* VILLA GRANDE (80 x 85) A 2 PIANI */
+/* CASA REALISTICA (80 x 85) A 2 PIANI CON STANZE E PORTE */
 
 const HALF_W = 40;
 const HALF_D = 42.5;
 const FLOOR2_Y = 4.8;
 const WALL_H = 4.8;
+const DOOR_W = 2.6;
+const DOOR_H = 2.85;
 
 const STAIR_MIN_X = -35.5;
 const STAIR_MAX_X = -26.5;
@@ -679,14 +681,14 @@ function makeCanvasTexture(drawFn, repeatX = 1, repeatY = 1) {
 }
 
 const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#4f301b';
+    ctx.fillStyle = '#52321c';
     ctx.fillRect(0, 0, w, h);
     const planks = 8;
     const pw = w / planks;
     for (let i = 0; i < planks; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#452916' : '#593720';
+        ctx.fillStyle = i % 2 === 0 ? '#472b17' : '#5b3921';
         ctx.fillRect(i * pw, 0, pw - 2, h);
-        ctx.strokeStyle = 'rgba(15,8,3,0.42)';
+        ctx.strokeStyle = 'rgba(15,8,3,0.45)';
         ctx.beginPath();
         ctx.moveTo(i * pw, 0);
         ctx.lineTo(i * pw, h);
@@ -694,15 +696,15 @@ const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
     }
 }, 22, 22);
 
-const wallpaperTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#6d6559';
+const plasterWallTex = makeCanvasTexture((ctx, w, h) => {
+    ctx.fillStyle = '#786e61';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(35,30,24,0.34)';
-    for (let x = 0; x < w; x += 24) {
-        ctx.fillRect(x, 0, 8, h);
+    ctx.fillStyle = 'rgba(42,36,28,0.25)';
+    for (let x = 0; x < w; x += 32) {
+        ctx.fillRect(x, 0, 6, h);
     }
-    ctx.fillStyle = '#2c1c11';
-    ctx.fillRect(0, h - 22, w, 22);
+    ctx.fillStyle = '#2d1c10';
+    ctx.fillRect(0, h - 18, w, 18);
 }, 14, 1);
 
 const tileTex = makeCanvasTexture((ctx, w, h) => {
@@ -727,6 +729,13 @@ const nearGlow = new THREE.PointLight(0xffe4b5, 3.5, 8);
 camera.add(nearGlow);
 
 function createLamp(x, y, z, intensity = 20) {
+    const cord = new THREE.Mesh(
+        new THREE.CylinderGeometry(.02, .02, .45, 8),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: .7 })
+    );
+    cord.position.set(x, y + .2, z);
+    scene.add(cord);
+
     const shade = new THREE.Mesh(
         new THREE.ConeGeometry(.44, .3, 18, true),
         new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .5, side: THREE.DoubleSide })
@@ -762,7 +771,7 @@ createLamp(24, 9.15, 26, 20);
 
 /* MATERIALI */
 
-const wallMaterial = new THREE.MeshStandardMaterial({ map: wallpaperTex, roughness: .88 });
+const wallMaterial = new THREE.MeshStandardMaterial({ map: plasterWallTex, roughness: .88 });
 const outerWallMaterial = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .9 });
 const floor1Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, roughness: .76 });
 const floor2Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, color: 0xc9a882, roughness: .74 });
@@ -770,14 +779,16 @@ const kitchenFloorMaterial = new THREE.MeshStandardMaterial({ map: tileTex, roug
 const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: .92 });
 const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x563218, roughness: .75 });
 const darkWoodMaterial = new THREE.MeshStandardMaterial({ color: 0x2c180b, roughness: .78 });
+const doorLeafMaterial = new THREE.MeshStandardMaterial({ color: 0x452410, roughness: .72 });
 const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x1e334a, roughness: .9 });
 const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: .86 });
 const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .7, roughness: .32 });
 
-/* STRUTTURA VILLA (80 x 85) A 2 PIANI */
+/* STRUTTURA CASA (80 x 85) A 2 PIANI */
 
 const collisionBoxes = [];
 const hidingSpots = [];
+const interiorDoors = [];
 
 function createBox(width, height, depth, x, y, z, material, collision = true) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
@@ -799,6 +810,154 @@ function createBox(width, height, depth, x, y, z, material, collision = true) {
     return mesh;
 }
 
+/* Muro verticale lungo Z (da zStart a zEnd) con porta apribile a zDoor */
+function buildWallZ(x, floorY, zStart, zEnd, zDoor, thickness = .36, hasDoor = true) {
+    const centerY = floorY + WALL_H / 2;
+    if (!hasDoor || zDoor === null) {
+        const len = Math.abs(zEnd - zStart);
+        const midZ = (zStart + zEnd) / 2;
+        createBox(thickness, WALL_H, len, x, centerY, midZ, wallMaterial, true);
+        return;
+    }
+
+    const doorMinZ = zDoor - DOOR_W / 2;
+    const doorMaxZ = zDoor + DOOR_W / 2;
+
+    if (doorMinZ > zStart) {
+        const len1 = doorMinZ - zStart;
+        createBox(thickness, WALL_H, len1, x, centerY, zStart + len1 / 2, wallMaterial, true);
+    }
+    if (zEnd > doorMaxZ) {
+        const len2 = zEnd - doorMaxZ;
+        createBox(thickness, WALL_H, len2, x, centerY, doorMaxZ + len2 / 2, wallMaterial, true);
+    }
+
+    // Architrave sopra la porta
+    const headerH = WALL_H - DOOR_H;
+    createBox(thickness + .04, headerH, DOOR_W, x, floorY + DOOR_H + headerH / 2, zDoor, wallMaterial, true);
+    // Stipiti
+    createBox(thickness + .08, DOOR_H, .12, x, floorY + DOOR_H / 2, doorMinZ, darkWoodMaterial, false);
+    createBox(thickness + .08, DOOR_H, .12, x, floorY + DOOR_H / 2, doorMaxZ, darkWoodMaterial, false);
+
+    createInteriorDoor(x, floorY, zDoor, 'z', true);
+}
+
+/* Muro orizzontale lungo X (da xStart a xEnd) con porta apribile a xDoor */
+function buildWallX(z, floorY, xStart, xEnd, xDoor, thickness = .36, hasDoor = true) {
+    const centerY = floorY + WALL_H / 2;
+    if (!hasDoor || xDoor === null) {
+        const len = Math.abs(xEnd - xStart);
+        const midX = (xStart + xEnd) / 2;
+        createBox(len, WALL_H, thickness, midX, centerY, z, wallMaterial, true);
+        return;
+    }
+
+    const doorMinX = xDoor - DOOR_W / 2;
+    const doorMaxX = xDoor + DOOR_W / 2;
+
+    if (doorMinX > xStart) {
+        const len1 = doorMinX - xStart;
+        createBox(len1, WALL_H, thickness, xStart + len1 / 2, centerY, z, wallMaterial, true);
+    }
+    if (xEnd > doorMaxX) {
+        const len2 = xEnd - doorMaxX;
+        createBox(len2, WALL_H, thickness, doorMaxX + len2 / 2, centerY, z, wallMaterial, true);
+    }
+
+    const headerH = WALL_H - DOOR_H;
+    createBox(DOOR_W, headerH, thickness + .04, xDoor, floorY + DOOR_H + headerH / 2, z, wallMaterial, true);
+    createBox(.12, DOOR_H, thickness + .08, doorMinX, floorY + DOOR_H / 2, z, darkWoodMaterial, false);
+    createBox(.12, DOOR_H, thickness + .08, doorMaxX, floorY + DOOR_H / 2, z, darkWoodMaterial, false);
+
+    createInteriorDoor(xDoor, floorY, z, 'x', true);
+}
+
+function createInteriorDoor(x, floorY, z, axis, startOpen = true) {
+    const pivot = new THREE.Group();
+    const hingeOffset = -DOOR_W / 2 + .08;
+
+    const leaf = new THREE.Mesh(
+        new THREE.BoxGeometry(DOOR_W - .14, DOOR_H - .06, .11),
+        doorLeafMaterial
+    );
+    leaf.position.set(DOOR_W / 2 - .07, (DOOR_H - .06) / 2, 0);
+    leaf.castShadow = true;
+    leaf.receiveShadow = true;
+
+    const panel = new THREE.Mesh(
+        new THREE.BoxGeometry(DOOR_W - .56, DOOR_H - .85, .14),
+        woodMaterial
+    );
+    panel.position.set(DOOR_W / 2 - .07, (DOOR_H - .06) / 2, 0);
+
+    const handleFront = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 8), metalMaterial);
+    handleFront.position.set(DOOR_W - .34, 1.15, .09);
+    const handleBack = handleFront.clone();
+    handleBack.position.z = -.09;
+
+    pivot.add(leaf, panel, handleFront, handleBack);
+
+    if (axis === 'z') {
+        pivot.position.set(x, floorY, z + hingeOffset);
+        pivot.rotation.y = Math.PI / 2;
+    } else {
+        pivot.position.set(x + hingeOffset, floorY, z);
+        pivot.rotation.y = 0;
+    }
+
+    scene.add(pivot);
+
+    const boxEntry = {
+        x,
+        z,
+        width: axis === 'z' ? .28 : DOOR_W,
+        depth: axis === 'z' ? DOOR_W : .28,
+        minY: floorY,
+        maxY: floorY + DOOR_H
+    };
+    collisionBoxes.push(boxEntry);
+
+    const doorObj = {
+        pivot,
+        axis,
+        floorY,
+        x,
+        z,
+        isOpen: startOpen,
+        boxEntry,
+        interactPos: new THREE.Vector3(x, floorY + 1.2, z)
+    };
+
+    setDoorState(doorObj, startOpen);
+    interiorDoors.push(doorObj);
+    return doorObj;
+}
+
+function setDoorState(doorObj, open) {
+    doorObj.isOpen = open;
+    const baseYaw = doorObj.axis === 'z' ? Math.PI / 2 : 0;
+    doorObj.pivot.rotation.y = baseYaw + (open ? Math.PI * .46 : 0);
+
+    if (open) {
+        if (doorObj.axis === 'z') {
+            doorObj.boxEntry.x = doorObj.x + (DOOR_W * .42);
+            doorObj.boxEntry.z = doorObj.z - DOOR_W * .35;
+            doorObj.boxEntry.width = DOOR_W * .85;
+            doorObj.boxEntry.depth = .26;
+        } else {
+            doorObj.boxEntry.x = doorObj.x - DOOR_W * .35;
+            doorObj.boxEntry.z = doorObj.z + (DOOR_W * .42);
+            doorObj.boxEntry.width = .26;
+            doorObj.boxEntry.depth = DOOR_W * .85;
+        }
+    } else {
+        doorObj.boxEntry.x = doorObj.x;
+        doorObj.boxEntry.z = doorObj.z;
+        doorObj.boxEntry.width = doorObj.axis === 'z' ? .26 : DOOR_W;
+        doorObj.boxEntry.depth = doorObj.axis === 'z' ? DOOR_W : .26;
+    }
+}
+
 function getFloorHeightAt(x, z, currentFloorY = 0) {
     if (x >= STAIR_MIN_X && x <= STAIR_MAX_X && z >= STAIR_MIN_Z && z <= STAIR_MAX_Z) {
         const progress = THREE.MathUtils.clamp(
@@ -811,17 +970,21 @@ function getFloorHeightAt(x, z, currentFloorY = 0) {
     return currentFloorY > FLOOR2_Y * .5 ? FLOOR2_Y : 0;
 }
 
+/* Pavimenti */
 createBox(HALF_W * 2, .3, HALF_D * 2, 0, -.15, 0, floor1Material, false);
-createBox(22, .02, 22, 27, .01, 29, kitchenFloorMaterial, false);
+createBox(25.5, .02, 25.5, 27.0, .01, 29.5, kitchenFloorMaterial, false);
 
+/* Solaio 1° piano con vano scala libero a sinistra */
 createBox(54.0, .3, HALF_D * 2, 13.0, FLOOR2_Y - .15, 0, floor2Material, false);
 createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, -26.0, floor2Material, false);
 createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, 26.0, floor2Material, false);
 createBox(4.6, .3, 19.0, -37.7, FLOOR2_Y - .15, 0, floor2Material, false);
 createBox(4.6, .3, 19.0, -24.2, FLOOR2_Y - .15, 0, floor2Material, false);
 
+/* Tetto */
 createBox(HALF_W * 2, .3, HALF_D * 2, 0, FLOOR2_Y + WALL_H + .15, 0, ceilingMaterial, false);
 
+/* Scala */
 const stepsCount = 30;
 for (let i = 0; i < stepsCount; i++) {
     const t = (i + .5) / stepsCount;
@@ -830,35 +993,40 @@ for (let i = 0; i < stepsCount; i++) {
     createBox(7.6, .24, .68, -31.0, stepTopY - .12, stepZ, woodMaterial, false);
 }
 
+/* Ringhiera al 1° piano */
 createBox(.16, 1.1, 19.0, -26.4, FLOOR2_Y + .55, 0, darkWoodMaterial, true);
 createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, -9.55, darkWoodMaterial, true);
 createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, 9.55, darkWoodMaterial, true);
 
+/* Mura perimetrali esterne */
 createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, -HALF_D, outerWallMaterial);
 createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, HALF_D, outerWallMaterial);
 createBox(.4, WALL_H * 2, HALF_D * 2, -HALF_W, WALL_H, 0, outerWallMaterial);
 createBox(.4, WALL_H * 2, HALF_D * 2, HALF_W, WALL_H, 0, outerWallMaterial);
 
-createBox(.35, WALL_H, 23.0, -14.0, WALL_H / 2, -30.5, wallMaterial);
-createBox(.35, WALL_H, 18.0, -14.0, WALL_H / 2, 2.0, wallMaterial);
-createBox(.35, WALL_H, 18.0, -14.0, WALL_H / 2, 33.0, wallMaterial);
+/* PARETI CON VERE PORTE PIANO TERRA */
+buildWallZ(-14.0, 0, -42.3, -18.5, -24.5, .36, true);
+buildWallZ(-14.0, 0, -11.5, 13.5, 2.0, .36, true);
+buildWallZ(-14.0, 0, 20.5, 42.3, 33.0, .36, true);
 
-createBox(.35, WALL_H, 23.0, 14.0, WALL_H / 2, -30.5, wallMaterial);
-createBox(.35, WALL_H, 18.0, 14.0, WALL_H / 2, -2.0, wallMaterial);
-createBox(.35, WALL_H, 21.0, 14.0, WALL_H / 2, 31.5, wallMaterial);
+buildWallZ(14.0, 0, -42.3, -18.5, -25.0, .36, true);
+buildWallZ(14.0, 0, -11.5, 13.5, -1.5, .36, true);
+buildWallZ(14.0, 0, 20.5, 42.3, 31.0, .36, true);
 
-createBox(18.0, WALL_H, .35, -30.5, WALL_H / 2, -15.5, wallMaterial);
-createBox(18.0, WALL_H, .35, -30.5, WALL_H / 2, 16.5, wallMaterial);
-createBox(18.0, WALL_H, .35, 30.5, WALL_H / 2, -15.5, wallMaterial);
-createBox(18.0, WALL_H, .35, 30.5, WALL_H / 2, 16.5, wallMaterial);
+buildWallX(-15.5, 0, -39.8, -21.0, -30.5, .36, true);
+buildWallX(16.5, 0, -39.8, -21.0, -30.5, .36, true);
+buildWallX(-15.5, 0, 21.0, 39.8, 30.5, .36, true);
+buildWallX(16.5, 0, 21.0, 39.8, 30.5, .36, true);
 
-const y2Mid = FLOOR2_Y + WALL_H / 2;
-createBox(.35, WALL_H, 22.0, -13.0, y2Mid, -31.0, wallMaterial);
-createBox(.35, WALL_H, 20.0, -13.0, y2Mid, 32.0, wallMaterial);
-createBox(.35, WALL_H, 22.0, 13.0, y2Mid, -31.0, wallMaterial);
-createBox(.35, WALL_H, 20.0, 13.0, y2Mid, 32.0, wallMaterial);
-createBox(18.0, WALL_H, .35, 30.5, y2Mid, -8.0, wallMaterial);
-createBox(18.0, WALL_H, .35, 30.5, y2Mid, 9.5, wallMaterial);
+/* PARETI CON VERE PORTE PRIMO PIANO */
+buildWallZ(-13.0, FLOOR2_Y, -42.3, -18.5, -28.0, .36, true);
+buildWallZ(-13.0, FLOOR2_Y, 18.5, 42.3, 28.0, .36, true);
+
+buildWallZ(13.0, FLOOR2_Y, -42.3, -18.5, -28.0, .36, true);
+buildWallZ(13.0, FLOOR2_Y, 18.5, 42.3, 28.0, .36, true);
+
+buildWallX(-8.0, FLOOR2_Y, 21.0, 39.8, 29.0, .36, true);
+buildWallX(9.5, FLOOR2_Y, 21.0, 39.8, 29.0, .36, true);
 
 /* ARREDI, SCAFFALI, CASSE E 12 ARMADI */
 
@@ -975,7 +1143,7 @@ createShelf(3.4, 2.2, .75, 22.0, FLOOR2_Y, 22.0);
 createBox(6.4, .03, 5.4, 0, FLOOR2_Y + .015, 26.0, new THREE.MeshStandardMaterial({ color: 0x172554, roughness: .95 }), false);
 createTableWithLegs(2.6, .86, 1.2, 0, FLOOR2_Y, 24.0);
 
-/* 7 OGGETTI NELLA VILLA */
+/* 7 OGGETTI NELLA CASA */
 
 const collectibles = [];
 const collected = {
@@ -1645,7 +1813,7 @@ function interact() {
         isHidden = false;
         yawObject.position.copy(currentHidingSpot.exitPosition);
         hiddenBanner.style.display = 'none';
-        playDoorSound();
+        playDoorSound(false);
         showMessage('Sei uscito dall\'armadio.');
         currentHidingSpot = null;
         return;
@@ -1658,8 +1826,16 @@ function interact() {
         yawAngle = interactionObject.yaw;
         pitchAngle = 0;
         hiddenBanner.style.display = 'block';
-        playDoorSound();
+        playDoorSound(false);
         showMessage('Sei nascosto! I nemici non possono prenderti.');
+        return;
+    }
+
+    if (interactionTarget === 'door' && interactionObject) {
+        const nextOpen = !interactionObject.isOpen;
+        setDoorState(interactionObject, nextOpen);
+        playDoorSound(nextOpen);
+        showMessage(nextOpen ? 'Porta aperta.' : 'Porta chiusa.');
         return;
     }
 
@@ -1691,7 +1867,7 @@ function interact() {
             const missing = Object.keys(collected)
                 .filter(k => !collected[k])
                 .map(k => labels[k]);
-            playDoorSound();
+            playDoorSound(false);
             showMessage('Porta bloccata (' + getFoundCount() + '/7)! Mancano: ' + missing.join(', ') + '.');
         }
     }
@@ -1843,6 +2019,18 @@ function updateInteractions() {
         }
     }
 
+    if (!interactionTarget) {
+        for (const door of interiorDoors) {
+            if (yawObject.position.distanceTo(door.interactPos) < 2.35) {
+                interactionTarget = 'door';
+                interactionObject = door;
+                interactionBox.textContent = door.isOpen ? 'E - Chiudi porta' : 'E - Apri porta';
+                useButton.textContent = door.isOpen ? 'CHIUDI' : 'APRI';
+                break;
+            }
+        }
+    }
+
     if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.7) {
         interactionTarget = 'exit';
         interactionObject = exitGroup;
@@ -1950,6 +2138,16 @@ function updateEnemies(delta, playerRunning, playerMoving) {
             if (!collides(enemy.position.x, nextZ, floorY)) {
                 enemy.position.z = nextZ;
                 moved = true;
+            }
+
+            if (!moved) {
+                for (const door of interiorDoors) {
+                    if (!door.isOpen && Math.abs(door.floorY - floorY) < 1.5 && door.interactPos.distanceTo(enemy.position) < 2.2) {
+                        setDoorState(door, true);
+                        moved = true;
+                        break;
+                    }
+                }
             }
 
             if (!moved) {
