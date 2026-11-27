@@ -14,8 +14,8 @@ html,body{
     width:100%;
     height:100%;
     overflow:hidden;
-    background:#090d14;
-    color:#fff;
+    background:#05070c;
+    color:#f8fafc;
     font-family:Arial,sans-serif;
     touch-action:none;
     user-select:none;
@@ -23,7 +23,7 @@ html,body{
 }
 canvas{display:block;width:100%;height:100%}
 
-/* AVVISO ROTAZIONE ORIZZONTALE SU TELEFONO */
+/* AVVISO ROTAZIONE ORIZZONTALE */
 #rotateNotice{
     position:fixed;
     inset:0;
@@ -32,35 +32,35 @@ canvas{display:block;width:100%;height:100%}
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:16px;
+    gap:14px;
     padding:24px;
-    background:rgba(6,10,18,.97);
+    background:rgba(4,6,11,.97);
     text-align:center;
 }
 #rotateNotice .phoneIcon{
-    font-size:56px;
-    animation:tiltPhone 1.6s ease-in-out infinite alternate;
+    font-size:52px;
+    animation:tiltPhone 1.5s ease-in-out infinite alternate;
 }
 @keyframes tiltPhone{
     from{transform:rotate(0deg)}
     to{transform:rotate(-90deg)}
 }
-#rotateNotice h2{color:#fbbf24;font-size:22px}
-#rotateNotice p{color:#cbd5e1;font-size:14px;max-width:320px;line-height:1.5}
+#rotateNotice h2{color:#fbbf24;font-size:21px}
+#rotateNotice p{color:#cbd5e1;font-size:13px;max-width:320px;line-height:1.5}
 #rotateSkip{
-    margin-top:8px;
+    margin-top:6px;
     padding:10px 18px;
     background:#1e293b;
-    color:#94a3b8;
+    color:#cbd5e1;
     border:1px solid #475569;
     border-radius:8px;
     font-size:12px;
 }
-
 @media (pointer:coarse) and (orientation:portrait){
     #rotateNotice.active{display:flex}
 }
 
+/* SCHERMATE INIZIO E FINE */
 .overlay{
     position:fixed;
     inset:0;
@@ -69,18 +69,18 @@ canvas{display:block;width:100%;height:100%}
     align-items:center;
     justify-content:center;
     padding:14px;
-    background:radial-gradient(circle,#243147,#060911);
+    background:radial-gradient(circle at top,#1c2536 0%,#070a10 70%);
     overflow-y:auto;
 }
 #endScreen{display:none}
 .panel{
     width:min(680px,96vw);
     padding:22px 26px;
-    background:rgba(15,23,42,.97);
-    border:1px solid #475569;
+    background:rgba(12,17,28,.96);
+    border:1px solid #334155;
     border-radius:18px;
     text-align:center;
-    box-shadow:0 20px 60px rgba(0,0,0,.75);
+    box-shadow:0 24px 70px rgba(0,0,0,.85);
 }
 .panel h1{margin-bottom:8px;color:#fbbf24;font-size:30px;letter-spacing:3px}
 .panel p{color:#cbd5e1;line-height:1.45;font-size:13px}
@@ -88,7 +88,8 @@ canvas{display:block;width:100%;height:100%}
     margin:12px 0;
     padding:10px;
     color:#fbbf24;
-    background:#1e293b;
+    background:#172033;
+    border:1px solid #334155;
     border-radius:10px;
     font-weight:900;
     font-size:14px;
@@ -103,7 +104,8 @@ canvas{display:block;width:100%;height:100%}
 .instruction{
     padding:8px 10px;
     color:#cbd5e1;
-    background:#111827;
+    background:#0f1624;
+    border:1px solid #1e293b;
     border-radius:8px;
     font-size:11px;
     line-height:1.4;
@@ -112,7 +114,7 @@ canvas{display:block;width:100%;height:100%}
     padding:12px 26px;
     border:0;
     border-radius:10px;
-    color:#172033;
+    color:#111827;
     background:#fbbf24;
     font-weight:900;
     font-size:14px;
@@ -124,12 +126,12 @@ canvas{display:block;width:100%;height:100%}
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
 .box{
     padding:8px 12px;
-    background:rgba(10,15,26,.82);
-    border:1px solid #475569;
+    background:rgba(8,12,20,.82);
+    border:1px solid #334155;
     border-radius:8px;
     font-size:11px;
 }
-#objective{position:absolute;top:10px;left:12px;max-width:350px}
+#objective{position:absolute;top:10px;left:12px;max-width:340px}
 #objective strong{display:block;margin-bottom:3px;color:#fbbf24;font-size:11px}
 #inventory{
     position:absolute;
@@ -147,15 +149,14 @@ canvas{display:block;width:100%;height:100%}
     transform:translateX(-50%);
     display:none;
     padding:8px 18px;
-    max-width:82vw;
-    background:#b91c1c;
+    max-width:84vw;
+    background:rgba(153,27,27,.95);
     border:1px solid #fca5a5;
     border-radius:8px;
     font-weight:900;
     font-size:12px;
     text-align:center;
-    letter-spacing:.5px;
-    box-shadow:0 6px 24px rgba(185,28,28,.55);
+    box-shadow:0 8px 24px rgba(153,27,27,.5);
 }
 #hiddenBanner{
     position:absolute;
@@ -164,7 +165,7 @@ canvas{display:block;width:100%;height:100%}
     transform:translateX(-50%);
     display:none;
     padding:7px 16px;
-    background:#1d4ed8;
+    background:rgba(30,64,175,.92);
     border:1px solid #93c5fd;
     border-radius:8px;
     font-weight:900;
@@ -173,14 +174,14 @@ canvas{display:block;width:100%;height:100%}
 #message{
     position:absolute;
     left:50%;
-    bottom:72px;
+    bottom:74px;
     transform:translateX(-50%);
     display:none;
     min-width:250px;
-    max-width:75vw;
+    max-width:76vw;
     padding:9px 15px;
-    background:rgba(15,23,42,.95);
-    border:1px solid #94a3b8;
+    background:rgba(12,18,30,.95);
+    border:1px solid #64748b;
     border-radius:8px;
     text-align:center;
     font-size:12px;
@@ -192,7 +193,7 @@ canvas{display:block;width:100%;height:100%}
     transform:translateX(-50%);
     display:none;
     padding:8px 14px;
-    color:#172033;
+    color:#111827;
     background:#fbbf24;
     border-radius:8px;
     font-size:12px;
@@ -206,7 +207,7 @@ canvas{display:block;width:100%;height:100%}
     height:14px;
     transform:translate(-50%,-50%);
 }
-#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.85)}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.8)}
 #crosshair:before{left:6.5px;width:1px;height:14px}
 #crosshair:after{top:6.5px;width:14px;height:1px}
 
@@ -223,17 +224,17 @@ canvas{display:block;width:100%;height:100%}
     height:8px;
     margin-top:3px;
     overflow:hidden;
-    background:#111827;
-    border:1px solid #64748b;
+    background:#0f172a;
+    border:1px solid #475569;
     border-radius:99px;
 }
 #staminaFill{
     width:100%;
     height:100%;
-    background:linear-gradient(90deg,#22c55e,#a3e635);
+    background:linear-gradient(90deg,#16a34a,#a3e635);
 }
 
-/* CONTROLLI MOBILE OTTIMIZZATI PER ORIZZONTALE */
+/* CONTROLLI MOBILE IN ORIZZONTALE */
 #mobile{position:fixed;inset:0;z-index:50;display:none;pointer-events:none;touch-action:none}
 #moveZone{
     position:absolute;
@@ -252,9 +253,9 @@ canvas{display:block;width:100%;height:100%}
     top:37px;
     width:50px;
     height:50px;
-    border:2px solid rgba(255,255,255,.8);
+    border:2px solid rgba(255,255,255,.85);
     border-radius:50%;
-    background:rgba(251,191,36,.85);
+    background:rgba(251,191,36,.88);
 }
 #lookZone{
     position:absolute;
@@ -282,8 +283,8 @@ canvas{display:block;width:100%;height:100%}
     bottom:22px;
     width:72px;
     height:72px;
-    background:rgba(217,119,6,.9);
-    font-size:13px;
+    background:rgba(217,119,6,.92);
+    font-size:12px;
 }
 #runButton{
     right:108px;
@@ -313,9 +314,9 @@ canvas{display:block;width:100%;height:100%}
 
 @media(pointer:coarse),(max-width:950px){
     #mobile{display:block}
-    #objective{max-width:240px;font-size:9px;padding:6px 9px}
+    #objective{max-width:230px;font-size:9px;padding:6px 9px}
     #inventory{right:60px;font-size:10px;padding:6px 9px;gap:7px}
-    #staminaArea{width:130px;top:10px}
+    #staminaArea{width:125px;top:10px}
     #interaction{display:none!important}
     #message{bottom:24px;font-size:11px}
     .panel{padding:16px 18px}
@@ -339,7 +340,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="rotateNotice" class="active">
     <div class="phoneIcon">📱</div>
     <h2>Ruota il telefono in orizzontale</h2>
-    <p>In orizzontale vedi meglio le stanze grandi e hai spazio per nasconderti e scappare.</p>
+    <p>In orizzontale vedi meglio stanze, corridoi e nascondigli della casa.</p>
     <button id="rotateSkip" type="button">Continua comunque</button>
 </div>
 
@@ -347,9 +348,9 @@ canvas{display:block;width:100%;height:100%}
     <div class="panel">
         <h1>FAMILY ESCAPE</h1>
         <p>
-            Esplora la casa grande a 2 piani, nasconditi negli armadi quando ti notano,
-            trova i 4 oggetti (chiave, pinza, fusibile, codice) e scappa dal cancello.
-            Attenzione: se ti prendono, la partita finisce subito!
+            Una villa a due piani piena di stanze, mobili e nascondigli.
+            Recupera i 4 oggetti (chiave, pinza, fusibile, codice), nasconditi negli armadi
+            quando ti sentono o ti vedono e apri la porta d'uscita senza farti catturare.
         </p>
 
         <div class="character-info">
@@ -357,10 +358,10 @@ canvas{display:block;width:100%;height:100%}
         </div>
 
         <div class="instructions">
-            <div class="instruction"><strong>Allarme Personaggi</strong><br>Ogni personaggio ha il suo avviso quando ti vede: scappa e nasconditi!</div>
-            <div class="instruction"><strong>Una Cattura = Fine</strong><br>Se ti prendono perdi la partita e devi ricominciare.</div>
-            <div class="instruction"><strong>Casa Grande + 8 Armadi</strong><br>Più stanze e corridoi per seminarli e infilarti negli armadi.</div>
-            <div class="instruction"><strong>2 Piani &amp; 4 Oggetti</strong><br>Sali la scala a sinistra, recupera i 4 oggetti e apri il cancello.</div>
+            <div class="instruction"><strong>Attenzione ai Nemici</strong><br>Ogni personaggio ha il suo avviso quando ti vede: scappa o nasconditi!</div>
+            <div class="instruction"><strong>Una Cattura = Sconfitta</strong><br>Se ti prendono perdi la partita e devi ricominciare.</div>
+            <div class="instruction"><strong>Nascondigli</strong><br>Avvicinati agli armadi e tocca USA per nasconderti al buio.</div>
+            <div class="instruction"><strong>2 Piani &amp; Scala</strong><br>Esplora piano terra e primo piano per trovare i 4 oggetti.</div>
         </div>
 
         <button id="startButton" class="primary">ENTRA NELLA CASA</button>
@@ -383,7 +384,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="hud">
     <div id="objective" class="box">
         <strong>OBIETTIVO</strong>
-        Trova i 4 oggetti sui 2 piani e apri il cancello verde senza farti prendere.
+        Trova chiave, pinza, fusibile e codice sui 2 piani e apri la porta d'uscita.
     </div>
 
     <div id="inventory" class="box">
@@ -418,7 +419,7 @@ canvas{display:block;width:100%;height:100%}
 
 import * as THREE from 'three';
 
-/* AVVISO ROTAZIONE E SCHERMO INTERO */
+/* ROTAZIONE E SCHERMO INTERO */
 
 const rotateNotice = document.getElementById('rotateNotice');
 document.getElementById('rotateSkip').addEventListener('click', () => {
@@ -440,7 +441,7 @@ document.getElementById('fsButton').addEventListener('touchstart', e => {
     tryFullscreenLandscape();
 }, { passive: false });
 
-/* AUDIO PROCEDURALE */
+/* AUDIO ATMOSFERICO */
 
 let audioCtx = null;
 
@@ -454,7 +455,7 @@ function initAudio() {
     }
 }
 
-function playTone(freq, duration, type = 'sine', volume = 0.08, slideTo = null) {
+function playTone(freq, duration, type = 'sine', volume = 0.07, slideTo = null) {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
@@ -473,24 +474,24 @@ function playTone(freq, duration, type = 'sine', volume = 0.08, slideTo = null) 
 }
 
 function playFootstep(running) {
-    playTone(running ? 115 : 90, 0.06, 'triangle', running ? 0.065 : 0.035, 48);
+    playTone(running ? 105 : 82, 0.06, 'triangle', running ? 0.06 : 0.03, 44);
 }
 
 function playPickupSound() {
-    playTone(520, 0.12, 'sine', 0.1, 780);
-    setTimeout(() => playTone(780, 0.18, 'sine', 0.1, 1040), 90);
+    playTone(540, 0.12, 'sine', 0.09, 780);
+    setTimeout(() => playTone(780, 0.18, 'sine', 0.09, 1020), 90);
 }
 
 function playAlertSound() {
-    playTone(210, 0.32, 'sawtooth', 0.085, 115);
+    playTone(185, 0.34, 'sawtooth', 0.085, 95);
 }
 
 function playCaughtSound() {
-    playTone(150, 0.45, 'sawtooth', 0.11, 55);
+    playTone(140, 0.48, 'sawtooth', 0.11, 48);
 }
 
 function playDoorSound() {
-    playTone(150, 0.22, 'triangle', 0.08, 85);
+    playTone(145, 0.22, 'triangle', 0.08, 80);
 }
 
 /* CONFIGURAZIONE PERSONAGGIO */
@@ -502,16 +503,16 @@ document.getElementById('characterName').textContent = selectedCharacter;
 const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
 
 const playerConfigurations = {
-    Ale: { walk: 5.1, run: 8.3, height: 1.48, staminaUse: 14, recovery: 18, noise: .72 },
+    Ale: { walk: 5.0, run: 8.2, height: 1.48, staminaUse: 14, recovery: 18, noise: .72 },
     Salvina: { walk: 4.3, run: 6.7, height: 1.72, staminaUse: 15, recovery: 16, noise: .92 },
     Giovanni: { walk: 3.5, run: 5.5, height: 1.75, staminaUse: 20, recovery: 14, noise: 1.3 },
     "La sorella": { walk: 4.4, run: 6.9, height: 1.66, staminaUse: 16, recovery: 15, noise: 1.2 },
-    Luna: { walk: 5.8, run: 9.1, height: .84, staminaUse: 11, recovery: 22, noise: .5 }
+    Luna: { walk: 5.7, run: 9.0, height: .84, staminaUse: 11, recovery: 22, noise: .5 }
 };
 
 const playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
 
-/* DIMENSIONI CASA GRANDE (36 x 38) A 2 PIANI */
+/* DIMENSIONI CASA (36 x 38) A 2 PIANI */
 
 const HALF_W = 18;
 const HALF_D = 19;
@@ -523,7 +524,7 @@ const STAIR_MAX_X = -11.2;
 const STAIR_MIN_Z = -4.8;
 const STAIR_MAX_Z = 4.8;
 
-/* ELEMENTI HUD */
+/* HUD */
 
 const startScreen = document.getElementById('startScreen');
 const endScreen = document.getElementById('endScreen');
@@ -542,10 +543,10 @@ const codeState = document.getElementById('codeState');
 /* SCENA E RENDERER */
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x182336);
-scene.fog = new THREE.FogExp2(0x182336, .0095);
+scene.background = new THREE.Color(0x0c121d);
+scene.fog = new THREE.FogExp2(0x0c121d, .016);
 
-const camera = new THREE.PerspectiveCamera(80, innerWidth / innerHeight, .1, 170);
+const camera = new THREE.PerspectiveCamera(78, innerWidth / innerHeight, .1, 160);
 
 const yawObject = new THREE.Object3D();
 const pitchObject = new THREE.Object3D();
@@ -562,10 +563,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
+renderer.toneMappingExposure = 1.18;
 document.body.prepend(renderer.domElement);
 
-/* TEXTURE PROCEDURALI REALISTICHE */
+/* TEXTURE PROCEDURALI */
 
 function makeCanvasTexture(drawFn, repeatX = 1, repeatY = 1) {
     const canvas = document.createElement('canvas');
@@ -582,14 +583,14 @@ function makeCanvasTexture(drawFn, repeatX = 1, repeatY = 1) {
 }
 
 const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#7c4d2c';
+    ctx.fillStyle = '#5c3820';
     ctx.fillRect(0, 0, w, h);
     const planks = 8;
     const pw = w / planks;
     for (let i = 0; i < planks; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#714324' : '#885633';
+        ctx.fillStyle = i % 2 === 0 ? '#52311b' : '#663f24';
         ctx.fillRect(i * pw, 0, pw - 2, h);
-        ctx.strokeStyle = 'rgba(30,15,5,0.28)';
+        ctx.strokeStyle = 'rgba(20,10,4,0.35)';
         ctx.beginPath();
         ctx.moveTo(i * pw, 0);
         ctx.lineTo(i * pw, h);
@@ -598,85 +599,83 @@ const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
 }, 10, 10);
 
 const wallpaperTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#cfc9bc';
+    ctx.fillStyle = '#8b8376';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(130,120,104,0.25)';
+    ctx.fillStyle = 'rgba(55,48,38,0.28)';
     for (let x = 0; x < w; x += 24) {
         ctx.fillRect(x, 0, 8, h);
     }
-    ctx.fillStyle = '#5c4028';
+    ctx.fillStyle = '#3d291a';
     ctx.fillRect(0, h - 22, w, 22);
 }, 8, 1);
 
 const tileTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#64748b';
     ctx.fillRect(0, 0, w / 2, h / 2);
     ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
 }, 6, 6);
 
-/* LUCI ACCESE SU ENTRAMBI I PIANI */
+/* ILLUMINAZIONE REALISTICA CON LAMPADARI E TORCIA */
 
-scene.add(new THREE.HemisphereLight(0xfff5db, 0x475569, 2.0));
+scene.add(new THREE.HemisphereLight(0xd8e2f3, 0x292524, 1.35));
 
-const sunLight = new THREE.DirectionalLight(0xfff1d0, 1.15);
-sunLight.position.set(14, 22, 16);
-sunLight.castShadow = true;
-scene.add(sunLight);
+const moonLight = new THREE.DirectionalLight(0xa5b4fc, 0.65);
+moonLight.position.set(12, 22, 14);
+moonLight.castShadow = true;
+scene.add(moonLight);
 
-const playerTorch = new THREE.PointLight(0xfff3d1, 5.5, 11.5);
+const playerTorch = new THREE.PointLight(0xffe8b8, 6.5, 12.5);
 camera.add(playerTorch);
 
-function createLamp(x, y, z, intensity = 30) {
+function createLamp(x, y, z, intensity = 22) {
     const shade = new THREE.Mesh(
-        new THREE.ConeGeometry(.44, .32, 18, true),
-        new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: .4, side: THREE.DoubleSide })
+        new THREE.ConeGeometry(.42, .3, 18, true),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .5, side: THREE.DoubleSide })
     );
     shade.position.set(x, y, z);
     scene.add(shade);
 
     const bulb = new THREE.Mesh(
-        new THREE.SphereGeometry(.12, 10, 10),
-        new THREE.MeshBasicMaterial({ color: 0xfffbeb })
+        new THREE.SphereGeometry(.11, 10, 10),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
     );
     bulb.position.set(x, y - .06, z);
     scene.add(bulb);
 
-    const light = new THREE.PointLight(0xffe6ad, intensity, 25);
+    const light = new THREE.PointLight(0xffd28a, intensity, 20);
     light.position.set(x, y - .25, z);
     scene.add(light);
 }
 
-/* Luci Piano Terra */
-createLamp(0, 4.15, 13, 32);
-createLamp(0, 4.15, 0, 32);
-createLamp(-12, 4.15, -12, 30);
-createLamp(12, 4.15, -12, 30);
-createLamp(12, 4.15, 12, 30);
+createLamp(0, 4.15, 13, 24);
+createLamp(0, 4.15, 0, 22);
+createLamp(-12, 4.15, -12, 20);
+createLamp(12, 4.15, -12, 20);
+createLamp(12, 4.15, 12, 20);
 
-/* Luci Primo Piano */
-createLamp(0, 8.75, 12, 32);
-createLamp(0, 8.75, -12, 32);
-createLamp(-12, 8.75, -12, 30);
-createLamp(12, 8.75, -12, 30);
-createLamp(12, 8.75, 12, 30);
+createLamp(0, 8.75, 12, 22);
+createLamp(0, 8.75, -12, 22);
+createLamp(-12, 8.75, -12, 20);
+createLamp(12, 8.75, -12, 20);
+createLamp(12, 8.75, 12, 20);
 
 /* MATERIALI */
 
-const wallMaterial = new THREE.MeshStandardMaterial({ map: wallpaperTex, roughness: .85 });
-const outerWallMaterial = new THREE.MeshStandardMaterial({ color: 0x9aa5b4, roughness: .85 });
-const floor1Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, roughness: .72 });
-const floor2Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, color: 0xe6ccb2, roughness: .7 });
-const kitchenFloorMaterial = new THREE.MeshStandardMaterial({ map: tileTex, roughness: .5 });
-const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: .9 });
-const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x6b3e21, roughness: .7 });
-const darkWoodMaterial = new THREE.MeshStandardMaterial({ color: 0x3f2312, roughness: .72 });
-const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x334e68, roughness: .9 });
-const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: .85 });
-const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .65, roughness: .3 });
+const wallMaterial = new THREE.MeshStandardMaterial({ map: wallpaperTex, roughness: .88 });
+const outerWallMaterial = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: .88 });
+const floor1Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, roughness: .75 });
+const floor2Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, color: 0xd6b48e, roughness: .72 });
+const kitchenFloorMaterial = new THREE.MeshStandardMaterial({ map: tileTex, roughness: .55 });
+const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: .9 });
+const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x5c3419, roughness: .72 });
+const darkWoodMaterial = new THREE.MeshStandardMaterial({ color: 0x331c0d, roughness: .75 });
+const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x273c56, roughness: .9 });
+const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: .85 });
+const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .7, roughness: .3 });
 
-/* GEOMETRIA CASA GRANDE A 2 PIANI */
+/* GEOMETRIA CASA */
 
 const collisionBoxes = [];
 const hidingSpots = [];
@@ -727,7 +726,7 @@ createBox(2.2, .28, 10.0, -10.1, FLOOR2_Y - .14, 0, floor2Material, false);
 /* Tetto */
 createBox(HALF_W * 2, .28, HALF_D * 2, 0, FLOOR2_Y + WALL_H + .14, 0, ceilingMaterial, false);
 
-/* Scala ampia tra piano terra e 1° piano */
+/* Scala */
 const stepsCount = 20;
 for (let i = 0; i < stepsCount; i++) {
     const t = (i + .5) / stepsCount;
@@ -747,14 +746,17 @@ createBox(HALF_W * 2, WALL_H * 2, .36, 0, WALL_H, HALF_D, outerWallMaterial);
 createBox(.36, WALL_H * 2, HALF_D * 2, -HALF_W, WALL_H, 0, outerWallMaterial);
 createBox(.36, WALL_H * 2, HALF_D * 2, HALF_W, WALL_H, 0, outerWallMaterial);
 
-/* Finestre decorative */
+/* Finestre notturne */
 function createWindow(x, y, z, rotY = 0) {
     const frame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.7, .18), darkWoodMaterial);
     frame.position.set(x, y, z);
     frame.rotation.y = rotY;
     scene.add(frame);
 
-    const glass = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.4, .22), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    const glass = new THREE.Mesh(
+        new THREE.BoxGeometry(2.3, 1.4, .22),
+        new THREE.MeshBasicMaterial({ color: 0x1e3a8a })
+    );
     glass.position.set(x, y, z);
     glass.rotation.y = rotY;
     scene.add(glass);
@@ -765,7 +767,7 @@ createWindow(-9, FLOOR2_Y + 2.5, HALF_D - .15, 0);
 createWindow(9, FLOOR2_Y + 2.5, HALF_D - .15, 0);
 createWindow(HALF_W - .15, FLOOR2_Y + 2.5, -10, Math.PI / 2);
 
-/* Pareti interne Piano Terra (ampi corridoi e più stanze) */
+/* Pareti interne Piano Terra */
 createBox(.3, WALL_H, 10.5, -6.5, WALL_H / 2, -13.5, wallMaterial);
 createBox(.3, WALL_H, 8.0, -6.5, WALL_H / 2, 1.5, wallMaterial);
 createBox(.3, WALL_H, 8.0, -6.5, WALL_H / 2, 14.8, wallMaterial);
@@ -788,7 +790,27 @@ createBox(.3, WALL_H, 9.0, 6.0, y2Mid, 14.2, wallMaterial);
 createBox(8.5, WALL_H, .3, 13.5, y2Mid, -3.5, wallMaterial);
 createBox(8.5, WALL_H, .3, 13.5, y2Mid, 4.5, wallMaterial);
 
-/* 8 ARMADI NASCONDIGLIO (4 AL PIANO TERRA, 4 AL PRIMO PIANO) */
+/* ARREDI DETTAGLIATI (TAVOLI CON GAMBE, LETTI CON TESTIERA, ARMADI) */
+
+function createTableWithLegs(w, topY, d, x, floorY, z) {
+    createBox(w, .1, d, x, floorY + topY - .05, z, woodMaterial, true);
+    const lx = w / 2 - .16;
+    const lz = d / 2 - .16;
+    const legH = topY - .1;
+    for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+            createBox(.12, legH, .12, x + sx * lx, floorY + legH / 2, z + sz * lz, darkWoodMaterial, false);
+        }
+    }
+}
+
+function createBed(w, d, x, floorY, z, mat) {
+    createBox(w, .32, d, x, floorY + .16, z, darkWoodMaterial, true);
+    createBox(w - .24, .22, d - .24, x, floorY + .42, z, mat, false);
+    createBox(.55, .14, .38, x - w * .22, floorY + .58, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: .8 }), false);
+    createBox(.55, .14, .38, x + w * .22, floorY + .58, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: .8 }), false);
+    createBox(w, 1.15, .18, x, floorY + .58, z - d / 2 - .08, darkWoodMaterial, false);
+}
 
 function createWardrobe(x, floorY, z, rotY = 0) {
     const group = new THREE.Group();
@@ -830,46 +852,39 @@ function createWardrobe(x, floorY, z, rotY = 0) {
     });
 }
 
-/* Piano terra */
+/* 8 Armadi nascondiglio */
 createWardrobe(-4.2, 0, 17.8, Math.PI);
 createWardrobe(4.2, 0, 17.8, Math.PI);
 createWardrobe(16.8, 0, 0, -Math.PI / 2);
 createWardrobe(-16.8, 0, -14, Math.PI / 2);
-
-/* Primo piano */
 createWardrobe(-4.2, FLOOR2_Y, -17.8, 0);
 createWardrobe(4.2, FLOOR2_Y, -17.8, 0);
 createWardrobe(16.8, FLOOR2_Y, 0, -Math.PI / 2);
 createWardrobe(-4.2, FLOOR2_Y, 17.8, Math.PI);
 
-/* ARREDI REALISTICI */
-
-/* Salotto centrale piano terra */
+/* Arredi piano terra */
 createBox(3.8, .55, 1.1, 0, .275, 4.2, fabricMaterial);
 createBox(3.8, .55, .28, 0, .75, 4.65, fabricMaterial);
 createBox(.6, .32, .52, -1.25, .68, 4.15, cushionMaterial);
 createBox(.6, .32, .52, 1.25, .68, 4.15, cushionMaterial);
-createBox(2.0, .45, 1.0, 0, .225, 2.0, darkWoodMaterial);
+createTableWithLegs(2.0, .48, 1.0, 0, 0, 2.0);
 createBox(2.6, .55, .55, 0, .275, -.5, woodMaterial);
 createBox(1.9, 1.05, .12, 0, 1.12, -.5, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: .2 }));
 createBox(5.0, .03, 4.2, 0, .015, 2.2, new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: .95 }), false);
 
-/* Cucina piano terra */
 createBox(3.6, .95, 1.4, 12.2, .475, 13.0, woodMaterial);
 createBox(3.7, .08, 1.5, 12.2, .99, 13.0, metalMaterial);
-createBox(1.4, 2.2, 1.2, 16.2, 1.1, 16.0, new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: .35, metalness: .25 }));
+createBox(1.4, 2.2, 1.2, 16.2, 1.1, 16.0, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .4, metalness: .25 }));
 
-/* Stanze nord piano terra */
-createBox(3.6, .82, 1.4, -12.5, .41, -13.5, woodMaterial);
-createBox(3.6, .82, 1.4, 12.5, .41, -13.5, woodMaterial);
+createTableWithLegs(3.6, .84, 1.4, -12.5, 0, -13.5);
+createTableWithLegs(3.6, .84, 1.4, 12.5, 0, -13.5);
 
-/* Primo piano */
-createBox(2.8, .55, 3.2, -13.0, FLOOR2_Y + .275, -13.5, fabricMaterial);
-createBox(2.9, 1.3, .25, -13.0, FLOOR2_Y + .65, -15.2, darkWoodMaterial);
-createBox(3.0, .82, 1.25, 0, FLOOR2_Y + .41, -13.0, woodMaterial);
+/* Arredi primo piano */
+createBed(2.8, 3.2, -13.0, FLOOR2_Y, -13.5, fabricMaterial);
+createTableWithLegs(3.0, .84, 1.25, 0, FLOOR2_Y, -13.0);
 createBox(2.8, 2.3, .55, 0, FLOOR2_Y + 1.15, -17.2, darkWoodMaterial);
-createBox(2.4, .55, 3.0, 13.0, FLOOR2_Y + .275, -13.5, cushionMaterial);
-createBox(3.0, .82, 1.25, 12.2, FLOOR2_Y + .41, 12.5, woodMaterial);
+createBed(2.4, 3.0, 13.0, FLOOR2_Y, -13.5, cushionMaterial);
+createTableWithLegs(3.0, .84, 1.25, 12.2, FLOOR2_Y, 12.5);
 createBox(5.0, .03, 4.2, 0, FLOOR2_Y + .015, 12.0, new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: .95 }), false);
 
 /* 4 OGGETTI DA RACCOGLIERE */
@@ -931,22 +946,43 @@ createCollectible('pliers', 'pinza', 0xff5533, 12.5, 1.2, -13.5);
 createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.2, -13.0);
 createCollectible('code', 'codice', 0xa855f7, 12.2, FLOOR2_Y + 1.2, 12.5);
 
-/* CANCELLO DI FUGA */
+/* PORTA D'USCITA CON LUCCHETTI VISIBILI */
 
-const exitDoor = createBox(
-    3.2,
-    3.8,
-    .36,
-    0,
-    1.9,
-    -HALF_D + .28,
-    new THREE.MeshStandardMaterial({
-        color: 0x16a34a,
-        emissive: 0x14532d,
-        roughness: .35
-    }),
-    true
+const exitGroup = new THREE.Group();
+const doorLeaf = new THREE.Mesh(
+    new THREE.BoxGeometry(3.2, 3.8, .36),
+    new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: .75 })
 );
+doorLeaf.position.set(0, 1.9, 0);
+exitGroup.add(doorLeaf);
+
+const lockMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, metalness: .6, roughness: .3 });
+const lockBars = [];
+for (let i = 0; i < 4; i++) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.35, .12, .44), lockMat.clone());
+    bar.position.set(0, .9 + i * .72, 0);
+    exitGroup.add(bar);
+    lockBars.push(bar);
+}
+
+exitGroup.position.set(0, 0, -HALF_D + .28);
+scene.add(exitGroup);
+collisionBoxes.push({
+    x: 0,
+    z: -HALF_D + .28,
+    width: 3.2,
+    depth: .36,
+    minY: 0,
+    maxY: 3.8
+});
+
+function refreshExitLocks() {
+    const states = [hasKey, hasPliers, hasFuse, hasCode];
+    states.forEach((unlocked, idx) => {
+        lockBars[idx].material.color.setHex(unlocked ? 0x22c55e : 0xef4444);
+        lockBars[idx].material.emissive.setHex(unlocked ? 0x14532d : 0x7f1d1d);
+    });
+}
 
 /* PERSONAGGI 3D REALISTICI */
 
@@ -1162,7 +1198,7 @@ function createLuna() {
     return group;
 }
 
-/* NEMICI DISTANZIATI SU PATTUGLIE SEPARATE */
+/* NEMICI DISTANZIATI */
 
 const enemies = [];
 
@@ -1285,7 +1321,7 @@ function collides(x, z, footY = 0) {
     return false;
 }
 
-/* CONTROLLO LINEA DI VISTA TRA NEMICO E GIOCATORE */
+/* LINEA DI VISTA */
 
 function hasLineOfSight(fromPos, toPos, floorY) {
     const steps = 12;
@@ -1328,6 +1364,7 @@ function updateInventory() {
     pliersState.textContent = hasPliers ? 'Sì' : 'No';
     fuseState.textContent = hasFuse ? 'Sì' : 'No';
     codeState.textContent = hasCode ? 'Sì' : 'No';
+    refreshExitLocks();
 }
 
 /* AVVIO E INPUT */
@@ -1483,7 +1520,7 @@ document.getElementById('quitButton').addEventListener('touchstart', e => {
     location.href = 'index.html';
 }, { passive: false });
 
-/* INTERAZIONE: OGGETTI, ARMADI, CANCELLO */
+/* INTERAZIONE */
 
 function interact() {
     if (isHidden && currentHidingSpot) {
@@ -1532,7 +1569,7 @@ function interact() {
     if (interactionTarget === 'exit') {
         if (hasKey && hasPliers && hasFuse && hasCode) {
             playPickupSound();
-            finishGame(true, 'Hai raccolto tutti i 4 oggetti, aperto il cancello e completato la fuga!');
+            finishGame(true, 'Hai raccolto tutti i 4 oggetti, aperto la porta e completato la fuga!');
         } else {
             const missing = [];
             if (!hasKey) missing.push('chiave');
@@ -1540,12 +1577,12 @@ function interact() {
             if (!hasFuse) missing.push('fusibile');
             if (!hasCode) missing.push('codice');
             playDoorSound();
-            showMessage('Cancello bloccato! Mancano: ' + missing.join(', ') + '.');
+            showMessage('Porta bloccata! Mancano: ' + missing.join(', ') + '.');
         }
     }
 }
 
-/* FINE E CATTURA IMMEDIATA (UNA CATTURA = PERDI) */
+/* FINE E CATTURA IMMEDIATA */
 
 function finishGame(win, text) {
     gameEnded = true;
@@ -1564,7 +1601,7 @@ function capturePlayer(enemy) {
     finishGame(false, enemy.userData.caughtText);
 }
 
-/* MOVIMENTO GIOCATORE + HEAD-BOB */
+/* MOVIMENTO GIOCATORE */
 
 function updatePlayer(delta) {
     if (!gameStarted || gameEnded) return;
@@ -1690,10 +1727,10 @@ function updateInteractions() {
         }
     }
 
-    if (!interactionTarget && yawObject.position.distanceTo(exitDoor.position) < 2.5) {
+    if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.5) {
         interactionTarget = 'exit';
-        interactionObject = exitDoor;
-        interactionBox.textContent = 'E - Apri il cancello';
+        interactionObject = exitGroup;
+        interactionBox.textContent = 'E - Apri la porta';
         useButton.textContent = 'APRI';
     }
 
@@ -1706,7 +1743,7 @@ function updateInteractions() {
     useButton.style.transform = interactionTarget ? 'scale(1.06)' : 'scale(1)';
 }
 
-/* IA NEMICI: NON TI VEDONO TUTTI INSIEME + AVVISO SPECIFICO PER PERSONAGGIO */
+/* IA NEMICI */
 
 function updateEnemies(delta, playerRunning) {
     if (!gameStarted || gameEnded) {
