@@ -74,7 +74,7 @@ canvas{display:block;width:100%;height:100%}
 }
 #endScreen{display:none}
 .panel{
-    width:min(680px,96vw);
+    width:min(700px,96vw);
     padding:22px 26px;
     background:rgba(10,14,23,.97);
     border:1px solid #334155;
@@ -125,26 +125,28 @@ canvas{display:block;width:100%;height:100%}
 /* HUD */
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
 .box{
-    padding:8px 12px;
-    background:rgba(6,10,16,.84);
+    padding:7px 11px;
+    background:rgba(6,10,16,.86);
     border:1px solid #334155;
     border-radius:8px;
-    font-size:11px;
+    font-size:10px;
 }
-#objective{position:absolute;top:10px;left:12px;max-width:350px}
-#objective strong{display:block;margin-bottom:3px;color:#fbbf24;font-size:11px}
+#objective{position:absolute;top:10px;left:12px;max-width:300px}
+#objective strong{display:block;margin-bottom:2px;color:#fbbf24;font-size:11px}
 #inventory{
     position:absolute;
     top:10px;
     right:64px;
     display:flex;
-    gap:10px;
+    flex-wrap:wrap;
+    gap:7px;
+    max-width:360px;
     align-items:center;
-    font-size:11px;
+    font-size:10px;
 }
 #danger{
     position:absolute;
-    top:54px;
+    top:58px;
     left:50%;
     transform:translateX(-50%);
     display:none;
@@ -160,7 +162,7 @@ canvas{display:block;width:100%;height:100%}
 }
 #hiddenBanner{
     position:absolute;
-    top:54px;
+    top:58px;
     left:50%;
     transform:translateX(-50%);
     display:none;
@@ -216,7 +218,7 @@ canvas{display:block;width:100%;height:100%}
     left:50%;
     top:12px;
     transform:translateX(-50%);
-    width:170px;
+    width:150px;
     text-align:center;
 }
 #staminaArea span{font-size:9px;font-weight:900;letter-spacing:1px;color:#cbd5e1}
@@ -314,9 +316,9 @@ canvas{display:block;width:100%;height:100%}
 
 @media(pointer:coarse),(max-width:950px){
     #mobile{display:block}
-    #objective{max-width:230px;font-size:9px;padding:6px 9px}
-    #inventory{right:60px;font-size:10px;padding:6px 9px;gap:7px}
-    #staminaArea{width:125px;top:10px}
+    #objective{max-width:185px;font-size:8.5px;padding:5px 8px}
+    #inventory{right:58px;max-width:255px;font-size:8.5px;padding:5px 8px;gap:5px}
+    #staminaArea{width:110px;top:10px}
     #interaction{display:none!important}
     #message{bottom:24px;font-size:11px}
     .panel{padding:16px 18px}
@@ -340,7 +342,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="rotateNotice" class="active">
     <div class="phoneIcon">📱</div>
     <h2>Ruota il telefono in orizzontale</h2>
-    <p>La villa è grande su due piani: in orizzontale vedi meglio stanze, corridoi e nascondigli.</p>
+    <p>La villa è grande su due piani: in orizzontale vedi meglio stanze, mobili e nascondigli.</p>
     <button id="rotateSkip" type="button">Continua comunque</button>
 </div>
 
@@ -348,9 +350,9 @@ canvas{display:block;width:100%;height:100%}
     <div class="panel">
         <h1>FAMILY ESCAPE</h1>
         <p>
-            Una grande villa a due piani in stile Granny. I nemici girano per tutta la casa:
-            muoviti con cautela, nasconditi negli armadi quando ti sentono o ti vedono,
-            trova i 4 oggetti (chiave, pinza, fusibile, codice) e sblocca l'uscita.
+            Una grande villa piena di stanze, mobili e passaggi. Trova tutti i <strong>7 oggetti</strong>
+            nascosti nei 2 piani, evita i personaggi che girano per la casa e non farti mai prendere:
+            se ti catturano perdi subito!
         </p>
 
         <div class="character-info">
@@ -358,10 +360,10 @@ canvas{display:block;width:100%;height:100%}
         </div>
 
         <div class="instructions">
-            <div class="instruction"><strong>Girano per la Casa</strong><br>I nemici pattugliano stanze e corridoi e cercano quando fanno rumore.</div>
-            <div class="instruction"><strong>Avvisi &amp; Cattura</strong><br>Ogni personaggio ha il suo avviso quando ti vede; se ti prendono perdi subito.</div>
-            <div class="instruction"><strong>Villa 5x Più Grande</strong><br>Più stanze, corridoi larghi e 12 armadi dove nasconderti.</div>
-            <div class="instruction"><strong>2 Piani &amp; Scala</strong><br>Sali la scala a sinistra per cercare al primo piano.</div>
+            <div class="instruction"><strong>7 Oggetti da Trovare</strong><br>Chiave, Pinza, Fusibile, Codice, Martello, Cacciavite e Carta Rossa.</div>
+            <div class="instruction"><strong>Cattura = Sconfitta</strong><br>Se un nemico ti prende mentre non sei nell'armadio perdi subito.</div>
+            <div class="instruction"><strong>Casa Piena di Mobili</strong><br>Cerca tra tavoli, letti, scaffali, casse e stanze su 2 piani.</div>
+            <div class="instruction"><strong>Nascondigli</strong><br>Entra negli armadi quando un nemico è vicino o ti ha visto.</div>
         </div>
 
         <button id="startButton" class="primary">ENTRA NELLA VILLA</button>
@@ -383,15 +385,18 @@ canvas{display:block;width:100%;height:100%}
 
 <div id="hud">
     <div id="objective" class="box">
-        <strong>OBIETTIVO</strong>
-        Trova chiave, pinza, fusibile e codice nella villa a 2 piani e apri la porta d'uscita.
+        <strong>OBIETTIVO (<span id="foundCount">0</span>/7)</strong>
+        Cerca i 7 oggetti nei 2 piani e apri la porta d'uscita.
     </div>
 
     <div id="inventory" class="box">
-        <span>🔑 <strong id="keyState">No</strong></span>
-        <span>✂️ <strong id="pliersState">No</strong></span>
-        <span>⚡ <strong id="fuseState">No</strong></span>
-        <span>🔢 <strong id="codeState">No</strong></span>
+        <span>🔑<strong id="st_key">No</strong></span>
+        <span>✂️<strong id="st_pliers">No</strong></span>
+        <span>⚡<strong id="st_fuse">No</strong></span>
+        <span>🔢<strong id="st_code">No</strong></span>
+        <span>🔨<strong id="st_hammer">No</strong></span>
+        <span>🪛<strong id="st_screw">No</strong></span>
+        <span>🟥<strong id="st_card">No</strong></span>
     </div>
 
     <div id="danger"></div>
@@ -487,7 +492,7 @@ function playAlertSound() {
 }
 
 function playCaughtSound() {
-    playTone(130, 0.5, 'sawtooth', 0.12, 44);
+    playTone(125, 0.55, 'sawtooth', 0.14, 42);
 }
 
 function playDoorSound() {
@@ -512,7 +517,7 @@ const playerConfigurations = {
 
 const playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
 
-/* VILLA GRANDE (80 x 85 = 5x SUPERFICIE) A 2 PIANI */
+/* VILLA GRANDE (80 x 85) A 2 PIANI */
 
 const HALF_W = 40;
 const HALF_D = 42.5;
@@ -534,13 +539,19 @@ const hiddenBanner = document.getElementById('hiddenBanner');
 const interactionBox = document.getElementById('interaction');
 const staminaFill = document.getElementById('staminaFill');
 const useButton = document.getElementById('useButton');
+const foundCountEl = document.getElementById('foundCount');
 
-const keyState = document.getElementById('keyState');
-const pliersState = document.getElementById('pliersState');
-const fuseState = document.getElementById('fuseState');
-const codeState = document.getElementById('codeState');
+const statusEls = {
+    key: document.getElementById('st_key'),
+    pliers: document.getElementById('st_pliers'),
+    fuse: document.getElementById('st_fuse'),
+    code: document.getElementById('st_code'),
+    hammer: document.getElementById('st_hammer'),
+    screw: document.getElementById('st_screw'),
+    card: document.getElementById('st_card')
+};
 
-/* SCENA E TORCIA STILE GRANNY */
+/* SCENA E TORCIA */
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070a11);
@@ -617,7 +628,7 @@ const tileTex = makeCanvasTexture((ctx, w, h) => {
     ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
 }, 10, 10);
 
-/* LUCI DI ATMOSFERA + TORCIA CONE IN MANO */
+/* LUCI DI ATMOSFERA + TORCIA */
 
 scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x1c1917, 1.05));
 
@@ -650,7 +661,6 @@ function createLamp(x, y, z, intensity = 20) {
     scene.add(light);
 }
 
-/* Luci piano terra */
 createLamp(0, 4.35, 28, 22);
 createLamp(0, 4.35, 6, 22);
 createLamp(0, 4.35, -22, 22);
@@ -659,7 +669,6 @@ createLamp(26, 4.35, -26, 20);
 createLamp(26, 4.35, 26, 20);
 createLamp(-26, 4.35, 26, 20);
 
-/* Luci primo piano */
 createLamp(0, 9.15, 24, 22);
 createLamp(0, 9.15, -24, 22);
 createLamp(-24, 9.15, -26, 20);
@@ -680,7 +689,7 @@ const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x1e334a, roughne
 const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: .86 });
 const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .7, roughness: .32 });
 
-/* STRUTTURA VILLA 5X (80 x 85) SU 2 PIANI */
+/* STRUTTURA VILLA (80 x 85) A 2 PIANI */
 
 const collisionBoxes = [];
 const hidingSpots = [];
@@ -717,21 +726,17 @@ function getFloorHeightAt(x, z, currentFloorY = 0) {
     return currentFloorY > FLOOR2_Y * .5 ? FLOOR2_Y : 0;
 }
 
-/* Pavimenti */
 createBox(HALF_W * 2, .3, HALF_D * 2, 0, -.15, 0, floor1Material, false);
 createBox(22, .02, 22, 27, .01, 29, kitchenFloorMaterial, false);
 
-/* Solaio 1° piano con vano scala libero a sinistra */
 createBox(54.0, .3, HALF_D * 2, 13.0, FLOOR2_Y - .15, 0, floor2Material, false);
 createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, -26.0, floor2Material, false);
 createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, 26.0, floor2Material, false);
 createBox(4.6, .3, 19.0, -37.7, FLOOR2_Y - .15, 0, floor2Material, false);
 createBox(4.6, .3, 19.0, -24.2, FLOOR2_Y - .15, 0, floor2Material, false);
 
-/* Tetto */
 createBox(HALF_W * 2, .3, HALF_D * 2, 0, FLOOR2_Y + WALL_H + .15, 0, ceilingMaterial, false);
 
-/* Scala lunga e scorrevole */
 const stepsCount = 30;
 for (let i = 0; i < stepsCount; i++) {
     const t = (i + .5) / stepsCount;
@@ -740,18 +745,15 @@ for (let i = 0; i < stepsCount; i++) {
     createBox(7.6, .24, .68, -31.0, stepTopY - .12, stepZ, woodMaterial, false);
 }
 
-/* Ringhiera al 1° piano attorno alla scala */
 createBox(.16, 1.1, 19.0, -26.4, FLOOR2_Y + .55, 0, darkWoodMaterial, true);
 createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, -9.55, darkWoodMaterial, true);
 createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, 9.55, darkWoodMaterial, true);
 
-/* Mura esterne */
 createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, -HALF_D, outerWallMaterial);
 createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, HALF_D, outerWallMaterial);
 createBox(.4, WALL_H * 2, HALF_D * 2, -HALF_W, WALL_H, 0, outerWallMaterial);
 createBox(.4, WALL_H * 2, HALF_D * 2, HALF_W, WALL_H, 0, outerWallMaterial);
 
-/* Pareti interne Piano Terra con corridoi e stanze ampie */
 createBox(.35, WALL_H, 23.0, -14.0, WALL_H / 2, -30.5, wallMaterial);
 createBox(.35, WALL_H, 18.0, -14.0, WALL_H / 2, 2.0, wallMaterial);
 createBox(.35, WALL_H, 18.0, -14.0, WALL_H / 2, 33.0, wallMaterial);
@@ -765,7 +767,6 @@ createBox(18.0, WALL_H, .35, -30.5, WALL_H / 2, 16.5, wallMaterial);
 createBox(18.0, WALL_H, .35, 30.5, WALL_H / 2, -15.5, wallMaterial);
 createBox(18.0, WALL_H, .35, 30.5, WALL_H / 2, 16.5, wallMaterial);
 
-/* Pareti interne Primo Piano */
 const y2Mid = FLOOR2_Y + WALL_H / 2;
 createBox(.35, WALL_H, 22.0, -13.0, y2Mid, -31.0, wallMaterial);
 createBox(.35, WALL_H, 20.0, -13.0, y2Mid, 32.0, wallMaterial);
@@ -774,7 +775,7 @@ createBox(.35, WALL_H, 20.0, 13.0, y2Mid, 32.0, wallMaterial);
 createBox(18.0, WALL_H, .35, 30.5, y2Mid, -8.0, wallMaterial);
 createBox(18.0, WALL_H, .35, 30.5, y2Mid, 9.5, wallMaterial);
 
-/* ARREDI DETTAGLIATI E 12 ARMADI NASCONDIGLIO */
+/* ARREDI, SCAFFALI, CASSE E 12 ARMADI */
 
 function createTableWithLegs(w, topY, d, x, floorY, z) {
     createBox(w, .12, d, x, floorY + topY - .06, z, woodMaterial, true);
@@ -794,6 +795,12 @@ function createBed(w, d, x, floorY, z, mat) {
     createBox(.65, .15, .42, x - w * .22, floorY + .6, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .85 }), false);
     createBox(.65, .15, .42, x + w * .22, floorY + .6, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .85 }), false);
     createBox(w, 1.2, .2, x, floorY + .6, z - d / 2 - .1, darkWoodMaterial, false);
+}
+
+function createShelf(w, h, d, x, floorY, z) {
+    createBox(w, h, d, x, floorY + h / 2, z, woodMaterial, true);
+    createBox(w - .16, .08, d + .04, x, floorY + h * .35, z, darkWoodMaterial, false);
+    createBox(w - .16, .08, d + .04, x, floorY + h * .68, z, darkWoodMaterial, false);
 }
 
 function createWardrobe(x, floorY, z, rotY = 0) {
@@ -836,7 +843,6 @@ function createWardrobe(x, floorY, z, rotY = 0) {
     });
 }
 
-/* 12 armadi nascondiglio */
 createWardrobe(-9.0, 0, 40.5, Math.PI);
 createWardrobe(9.0, 0, 40.5, Math.PI);
 createWardrobe(38.5, 0, 0, -Math.PI / 2);
@@ -851,7 +857,7 @@ createWardrobe(-38.5, FLOOR2_Y, 0, Math.PI / 2);
 createWardrobe(-9.0, FLOOR2_Y, 40.5, Math.PI);
 createWardrobe(9.0, FLOOR2_Y, 40.5, Math.PI);
 
-/* Arredi piano terra */
+/* Arredi densi piano terra */
 createBox(4.4, .58, 1.2, 0, .29, 9.0, fabricMaterial);
 createBox(4.4, .58, .3, 0, .78, 9.5, fabricMaterial);
 createBox(.65, .34, .55, -1.45, .7, 8.95, cushionMaterial);
@@ -864,43 +870,62 @@ createBox(6.4, .03, 5.4, 0, .015, 5.5, new THREE.MeshStandardMaterial({ color: 0
 createBox(4.5, .98, 1.6, 27.0, .49, 29.0, woodMaterial);
 createBox(4.6, .08, 1.7, 27.0, 1.02, 29.0, metalMaterial);
 createBox(1.6, 2.3, 1.4, 37.5, 1.15, 38.0, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: .4, metalness: .3 }));
+createTableWithLegs(2.2, .86, 1.2, 22.0, 0, 24.0);
+createShelf(3.2, 2.2, .75, 36.0, 0, 22.0);
 
 createTableWithLegs(4.2, .86, 1.6, -28.0, 0, -30.0);
 createTableWithLegs(4.2, .86, 1.6, 28.0, 0, -30.0);
+createShelf(3.6, 2.3, .8, -22.0, 0, -37.5);
+createShelf(3.6, 2.3, .8, 22.0, 0, -37.5);
+createBox(1.5, 1.2, 1.5, -35.0, .6, -22.0, darkWoodMaterial);
+createBox(1.5, 1.2, 1.5, 35.0, .6, -22.0, darkWoodMaterial);
 
-/* Arredi primo piano */
+/* Arredi densi primo piano */
 createBed(3.4, 3.8, -28.0, FLOOR2_Y, -30.0, fabricMaterial);
 createTableWithLegs(3.8, .86, 1.5, 0, FLOOR2_Y, -30.0);
 createBox(3.6, 2.4, .65, 0, FLOOR2_Y + 1.2, -39.5, darkWoodMaterial);
+createShelf(3.4, 2.2, .75, -22.0, FLOOR2_Y, -22.0);
+
 createBed(3.2, 3.6, 28.0, FLOOR2_Y, -30.0, cushionMaterial);
 createTableWithLegs(3.8, .86, 1.5, 27.0, FLOOR2_Y, 28.0);
+createShelf(3.4, 2.2, .75, 22.0, FLOOR2_Y, 22.0);
 createBox(6.4, .03, 5.4, 0, FLOOR2_Y + .015, 26.0, new THREE.MeshStandardMaterial({ color: 0x172554, roughness: .95 }), false);
+createTableWithLegs(2.6, .86, 1.2, 0, FLOOR2_Y, 24.0);
 
-/* 4 OGGETTI DA RACCOGLIERE */
+/* 7 OGGETTI SPARSINEL VILLA (PIÙ DIFFICILI DA TROVARE) */
 
 const collectibles = [];
+const collected = {
+    key: false,
+    pliers: false,
+    fuse: false,
+    code: false,
+    hammer: false,
+    screw: false,
+    card: false
+};
 
 function createCollectible(type, label, color, x, y, z) {
     const material = new THREE.MeshStandardMaterial({
         color,
         emissive: color,
-        emissiveIntensity: .45,
+        emissiveIntensity: .42,
         metalness: .5,
-        roughness: .25
+        roughness: .28
     });
 
     const group = new THREE.Group();
 
     if (type === 'key') {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(.22, .065, 10, 24), material);
-        const stem = new THREE.Mesh(new THREE.BoxGeometry(.62, .09, .09), material);
-        stem.position.x = .38;
-        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.1, .25, .09), material);
-        tooth.position.set(.64, -.09, 0);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.2, .06, 10, 24), material);
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(.58, .085, .085), material);
+        stem.position.x = .35;
+        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.095, .23, .085), material);
+        tooth.position.set(.6, -.085, 0);
         group.add(ring, stem, tooth);
         group.rotation.x = Math.PI / 2;
     } else if (type === 'pliers') {
-        const armA = new THREE.Mesh(new THREE.BoxGeometry(.14, .85, .11), material);
+        const armA = new THREE.Mesh(new THREE.BoxGeometry(.13, .8, .1), material);
         const armB = armA.clone();
         armA.rotation.z = .27;
         armB.rotation.z = -.27;
@@ -908,17 +933,30 @@ function createCollectible(type, label, color, x, y, z) {
         armB.position.x = .1;
         group.add(armA, armB);
     } else if (type === 'fuse') {
-        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .76, 16), material);
+        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .7, 16), material);
         fuse.rotation.z = Math.PI / 2;
         group.add(fuse);
-    } else {
-        const card = new THREE.Mesh(new THREE.BoxGeometry(.58, .38, .06), material);
+    } else if (type === 'code') {
+        const card = new THREE.Mesh(new THREE.BoxGeometry(.55, .36, .06), material);
         const stripe = new THREE.Mesh(
-            new THREE.BoxGeometry(.42, .07, .08),
+            new THREE.BoxGeometry(.4, .07, .08),
             new THREE.MeshBasicMaterial({ color: 0xffffff })
         );
         stripe.position.y = .06;
         group.add(card, stripe);
+    } else if (type === 'hammer') {
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(.045, .055, .72, 10), darkWoodMaterial);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(.36, .16, .16), material);
+        head.position.set(0, .34, 0);
+        group.add(handle, head);
+    } else if (type === 'screw') {
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .52, 10), material);
+        const grip = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .28, 12), material);
+        grip.position.y = -.34;
+        group.add(shaft, grip);
+    } else {
+        const badge = new THREE.Mesh(new THREE.BoxGeometry(.54, .34, .05), material);
+        group.add(badge);
     }
 
     group.position.set(x, y, z);
@@ -934,8 +972,11 @@ createCollectible('key', 'chiave', 0xffcc00, -28.0, 1.25, -30.0);
 createCollectible('pliers', 'pinza', 0xff5533, 28.0, 1.25, -30.0);
 createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.25, -30.0);
 createCollectible('code', 'codice', 0xa855f7, 27.0, FLOOR2_Y + 1.25, 28.0);
+createCollectible('hammer', 'martello', 0xf97316, -35.0, 1.55, -22.0);
+createCollectible('screw', 'cacciavite', 0x22d3ee, 22.0, 1.25, 24.0);
+createCollectible('card', 'carta rossa', 0xf43f5e, 0, FLOOR2_Y + 1.25, 24.0);
 
-/* PORTA D'USCITA CON LUCCHETTI VISIBILI */
+/* PORTA D'USCITA */
 
 const exitGroup = new THREE.Group();
 const doorLeaf = new THREE.Mesh(
@@ -965,15 +1006,25 @@ collisionBoxes.push({
     maxY: 4.0
 });
 
-function refreshExitLocks() {
-    const states = [hasKey, hasPliers, hasFuse, hasCode];
-    states.forEach((unlocked, idx) => {
-        lockBars[idx].material.color.setHex(unlocked ? 0x22c55e : 0xef4444);
-        lockBars[idx].material.emissive.setHex(unlocked ? 0x14532d : 0x7f1d1d);
-    });
+function hasAllItems() {
+    return Object.values(collected).every(Boolean);
 }
 
-/* PERSONAGGI 3D REALISTICI */
+function getFoundCount() {
+    return Object.values(collected).filter(Boolean).length;
+}
+
+function refreshExitLocks() {
+    const count = getFoundCount();
+    const unlockedCount = Math.floor((count / 7) * 4);
+    for (let i = 0; i < 4; i++) {
+        const open = i < unlockedCount;
+        lockBars[i].material.color.setHex(open ? 0x22c55e : 0xef4444);
+        lockBars[i].material.emissive.setHex(open ? 0x14532d : 0x7f1d1d);
+    }
+}
+
+/* PERSONAGGI 3D */
 
 function limbMaterial(color) {
     return new THREE.MeshStandardMaterial({ color, roughness: .75 });
@@ -1087,9 +1138,9 @@ function createSalvina() {
     });
     group.userData.name = 'Salvina';
     group.userData.spotText = 'La strega ti ha visto! Scappa prima che ti faccia cadere nella vasca!';
-    group.userData.caughtText = 'La strega ti ha preso e ti ha fatto cadere nella vasca!';
-    group.userData.speed = 3.6;
-    group.userData.view = 11.5;
+    group.userData.caughtText = 'La strega ti ha preso e ti ha fatto cadere nella vasca! Hai perso.';
+    group.userData.speed = 3.85;
+    group.userData.view = 12.0;
     return group;
 }
 
@@ -1104,9 +1155,9 @@ function createGiovanni() {
     });
     group.userData.name = 'Giovanni';
     group.userData.spotText = 'Giovanni ti ha visto! Ora ti mangia!';
-    group.userData.caughtText = 'Giovanni ti ha acchiappato e ti ha mangiato!';
-    group.userData.speed = 3.0;
-    group.userData.view = 10.5;
+    group.userData.caughtText = 'Giovanni ti ha acchiappato e ti ha mangiato! Hai perso.';
+    group.userData.speed = 3.25;
+    group.userData.view = 11.0;
     return group;
 }
 
@@ -1122,9 +1173,9 @@ function createSister() {
     });
     group.userData.name = 'La sorella';
     group.userData.spotText = 'Giada ti ha visto! Ora chiama i genitori!';
-    group.userData.caughtText = 'Giada ti ha preso e ha chiamato i genitori!';
-    group.userData.speed = 3.45;
-    group.userData.view = 11.0;
+    group.userData.caughtText = 'Giada ti ha preso e ha chiamato i genitori! Hai perso.';
+    group.userData.speed = 3.65;
+    group.userData.view = 11.5;
     return group;
 }
 
@@ -1179,15 +1230,13 @@ function createLuna() {
 
     group.userData.name = 'Luna';
     group.userData.spotText = 'Luna ti ha visto! Sta abbaiando e chiama tutti!';
-    group.userData.caughtText = 'Luna ti ha bloccato e ha fatto arrivare tutti!';
-    group.userData.speed = 4.2;
-    group.userData.view = 10.0;
+    group.userData.caughtText = 'Luna ti ha bloccato e ha fatto arrivare tutti! Hai perso.';
+    group.userData.speed = 4.4;
+    group.userData.view = 10.5;
     group.userData.tail = tail;
     group.userData.legs = legs;
     return group;
 }
-
-/* NEMICI CHE GIRANO CONTINUAMENTE PER TUTTA LA VILLA */
 
 const enemies = [];
 
@@ -1210,7 +1259,6 @@ function addEnemy(enemy, floorY, waypoints) {
     enemies.push(enemy);
 }
 
-/* Giri ampi su più zone del piano terra e del primo piano */
 addEnemy(createSalvina(), 0, [
     { x: -34.0, z: -32.0 },
     { x: -20.0, z: -32.0 },
@@ -1259,11 +1307,6 @@ let currentHidingSpot = null;
 let stamina = 100;
 let interactionTarget = null;
 let interactionObject = null;
-
-let hasKey = false;
-let hasPliers = false;
-let hasFuse = false;
-let hasCode = false;
 
 let yawAngle = 0;
 let pitchAngle = 0;
@@ -1359,10 +1402,10 @@ function showMessage(text) {
 }
 
 function updateInventory() {
-    keyState.textContent = hasKey ? 'Sì' : 'No';
-    pliersState.textContent = hasPliers ? 'Sì' : 'No';
-    fuseState.textContent = hasFuse ? 'Sì' : 'No';
-    codeState.textContent = hasCode ? 'Sì' : 'No';
+    Object.keys(collected).forEach(type => {
+        statusEls[type].textContent = collected[type] ? 'Sì' : 'No';
+    });
+    foundCountEl.textContent = String(getFoundCount());
     refreshExitLocks();
 }
 
@@ -1546,44 +1589,42 @@ function interact() {
 
     if (interactionTarget === 'collectible' && interactionObject) {
         const type = interactionObject.userData.type;
-        if (type === 'key') {
-            hasKey = true;
-            showMessage('Hai raccolto la chiave!');
-        } else if (type === 'pliers') {
-            hasPliers = true;
-            showMessage('Hai raccolto la pinza!');
-        } else if (type === 'fuse') {
-            hasFuse = true;
-            showMessage('Hai raccolto il fusibile!');
-        } else if (type === 'code') {
-            hasCode = true;
-            showMessage('Hai raccolto il codice!');
-        }
+        const label = interactionObject.userData.label;
+        collected[type] = true;
         interactionObject.visible = false;
         playPickupSound();
         updateInventory();
+        showMessage('Hai trovato: ' + label + ' (' + getFoundCount() + '/7).');
         return;
     }
 
     if (interactionTarget === 'exit') {
-        if (hasKey && hasPliers && hasFuse && hasCode) {
+        if (hasAllItems()) {
             playPickupSound();
-            finishGame(true, 'Hai raccolto tutti i 4 oggetti, aperto la porta e completato la fuga!');
+            finishGame(true, 'Hai raccolto tutti i 7 oggetti, sbloccato la porta e completato la fuga!');
         } else {
-            const missing = [];
-            if (!hasKey) missing.push('chiave');
-            if (!hasPliers) missing.push('pinza');
-            if (!hasFuse) missing.push('fusibile');
-            if (!hasCode) missing.push('codice');
+            const labels = {
+                key: 'chiave',
+                pliers: 'pinza',
+                fuse: 'fusibile',
+                code: 'codice',
+                hammer: 'martello',
+                screw: 'cacciavite',
+                card: 'carta rossa'
+            };
+            const missing = Object.keys(collected)
+                .filter(k => !collected[k])
+                .map(k => labels[k]);
             playDoorSound();
-            showMessage('Porta bloccata! Mancano: ' + missing.join(', ') + '.');
+            showMessage('Porta bloccata (' + getFoundCount() + '/7)! Mancano: ' + missing.join(', ') + '.');
         }
     }
 }
 
-/* FINE E CATTURA IMMEDIATA */
+/* SCONFITTA / VITTORIA */
 
 function finishGame(win, text) {
+    if (gameEnded) return;
     gameEnded = true;
     dangerBox.style.display = 'none';
     if (document.pointerLockElement) {
@@ -1595,7 +1636,7 @@ function finishGame(win, text) {
 }
 
 function capturePlayer(enemy) {
-    if (isHidden || gameEnded) return;
+    if (!gameStarted || gameEnded || isHidden) return;
     playCaughtSound();
     finishGame(false, enemy.userData.caughtText);
 }
@@ -1706,7 +1747,7 @@ function updateInteractions() {
     interactionObject = null;
 
     for (const object of collectibles) {
-        if (object.visible && yawObject.position.distanceTo(object.position) < 2.3) {
+        if (object.visible && yawObject.position.distanceTo(object.position) < 2.35) {
             interactionTarget = 'collectible';
             interactionObject = object;
             interactionBox.textContent = 'E - Raccogli ' + object.userData.label;
@@ -1716,7 +1757,7 @@ function updateInteractions() {
 
     if (!interactionTarget) {
         for (const spot of hidingSpots) {
-            if (yawObject.position.distanceTo(spot.insidePosition) < 2.3) {
+            if (yawObject.position.distanceTo(spot.insidePosition) < 2.35) {
                 interactionTarget = 'wardrobe';
                 interactionObject = spot;
                 interactionBox.textContent = 'E - Nasconditi nell\'armadio';
@@ -1726,7 +1767,7 @@ function updateInteractions() {
         }
     }
 
-    if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.6) {
+    if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.7) {
         interactionTarget = 'exit';
         interactionObject = exitGroup;
         interactionBox.textContent = 'E - Apri la porta';
@@ -1742,7 +1783,7 @@ function updateInteractions() {
     useButton.style.transform = interactionTarget ? 'scale(1.06)' : 'scale(1)';
 }
 
-/* IA NEMICI: GIRANO SEMPRE PER LA CASA + ASCOLTANO I PASSI + AVVISO SPECIFICO */
+/* IA NEMICI E CATTURA AFFIDABILE */
 
 function updateEnemies(delta, playerRunning, playerMoving) {
     if (!gameStarted || gameEnded) {
@@ -1753,20 +1794,24 @@ function updateEnemies(delta, playerRunning, playerMoving) {
     let activeSpotter = null;
     const playerFootY = yawObject.position.y - playerConfig.height;
 
-    enemies.forEach(enemy => {
+    for (const enemy of enemies) {
         const floorY = enemy.userData.floorY;
-        const sameFloor = Math.abs(floorY - playerFootY) < 1.9;
-        const distance = enemy.position.distanceTo(yawObject.position);
+        const floorDiff = Math.abs(floorY - playerFootY);
+        const sameFloor = floorDiff < 2.1;
+        const horizDist = Math.hypot(
+            enemy.position.x - yawObject.position.x,
+            enemy.position.z - yawObject.position.z
+        );
 
         const soundRange = playerMoving
-            ? (playerRunning ? 15.5 : 8.5) * playerConfig.noise
+            ? (playerRunning ? 16.0 : 9.0) * playerConfig.noise
             : 2.5 * playerConfig.noise;
 
-        const canHear = !isHidden && sameFloor && distance < soundRange;
+        const canHear = !isHidden && sameFloor && horizDist < soundRange;
         const canSee =
             !isHidden
             && sameFloor
-            && distance < enemy.userData.view
+            && horizDist < enemy.userData.view
             && hasLineOfSight(enemy.position, yawObject.position, floorY);
 
         if (canSee) {
@@ -1776,8 +1821,8 @@ function updateEnemies(delta, playerRunning, playerMoving) {
             }
             enemy.userData.state = 'chase';
             enemy.userData.lastSeen.copy(yawObject.position);
-            if (!activeSpotter || distance < activeSpotter.dist) {
-                activeSpotter = { enemy, dist: distance };
+            if (!activeSpotter || horizDist < activeSpotter.dist) {
+                activeSpotter = { enemy, dist: horizDist };
             }
         } else {
             if (enemy.userData.state === 'chase') {
@@ -1798,14 +1843,14 @@ function updateEnemies(delta, playerRunning, playerMoving) {
             speed = enemy.userData.speed;
         } else if (enemy.userData.state === 'search') {
             target = enemy.userData.lastSeen.clone();
-            speed = enemy.userData.speed * .82;
+            speed = enemy.userData.speed * .85;
             if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < 1.1) {
                 enemy.userData.state = 'patrol';
             }
         } else {
             const wps = enemy.userData.waypoints;
             target = wps[enemy.userData.wpIndex];
-            speed = enemy.userData.speed * .78;
+            speed = enemy.userData.speed * .8;
 
             if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < 1.2) {
                 enemy.userData.wpIndex = (enemy.userData.wpIndex + 1) % wps.length;
@@ -1845,10 +1890,16 @@ function updateEnemies(delta, playerRunning, playerMoving) {
             enemy.lookAt(target.x, floorY + 1.2, target.z);
         }
 
-        if (!isHidden && sameFloor && distance < 1.05) {
+        const updatedDist = Math.hypot(
+            enemy.position.x - yawObject.position.x,
+            enemy.position.z - yawObject.position.z
+        );
+
+        if (!isHidden && sameFloor && updatedDist < 1.35) {
             capturePlayer(enemy);
+            return;
         }
-    });
+    }
 
     if (activeSpotter && !isHidden) {
         dangerBox.textContent = activeSpotter.enemy.userData.spotText;
