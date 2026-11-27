@@ -2,2258 +2,3716 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+
 <meta
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
 >
+
 <title>Family Escape 3D</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#040609;
-    color:#f8fafc;
-    font-family:Arial,sans-serif;
-    touch-action:none;
-    user-select:none;
-    -webkit-user-select:none;
-}
-canvas{display:block;width:100%;height:100%}
-
-/* AVVISO ROTAZIONE ORIZZONTALE */
-#rotateNotice{
-    position:fixed;
-    inset:0;
-    z-index:300;
-    display:none;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:14px;
-    padding:24px;
-    background:rgba(3,5,9,.97);
-    text-align:center;
-}
-#rotateNotice .phoneIcon{
-    font-size:52px;
-    animation:tiltPhone 1.5s ease-in-out infinite alternate;
-}
-@keyframes tiltPhone{
-    from{transform:rotate(0deg)}
-    to{transform:rotate(-90deg)}
-}
-#rotateNotice h2{color:#fbbf24;font-size:21px}
-#rotateNotice p{color:#cbd5e1;font-size:13px;max-width:320px;line-height:1.5}
-#rotateSkip{
-    margin-top:6px;
-    padding:10px 18px;
-    background:#1e293b;
-    color:#cbd5e1;
-    border:1px solid #475569;
-    border-radius:8px;
-    font-size:12px;
-}
-@media (pointer:coarse) and (orientation:portrait){
-    #rotateNotice.active{display:flex}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* SCHERMATE INIZIO E FINE */
-.overlay{
-    position:fixed;
-    inset:0;
-    z-index:100;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:14px;
-    background:radial-gradient(circle at top,#181f2c 0%,#05070b 72%);
-    overflow-y:auto;
-}
-#endScreen{display:none}
-.panel{
-    width:min(720px,96vw);
-    padding:20px 24px;
-    background:rgba(10,14,23,.97);
-    border:1px solid #334155;
-    border-radius:18px;
-    text-align:center;
-    box-shadow:0 24px 70px rgba(0,0,0,.9);
-}
-.panel h1{margin-bottom:6px;color:#fbbf24;font-size:28px;letter-spacing:3px}
-.panel p{color:#cbd5e1;line-height:1.42;font-size:12.5px}
-
-/* SELETTORE PERSONAGGI */
-.char-section-title{
-    margin-top:12px;
-    margin-bottom:8px;
-    color:#fbbf24;
-    font-size:12px;
-    font-weight:900;
-    letter-spacing:.8px;
-    text-transform:uppercase;
-}
-.char-grid{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:8px;
-    margin-bottom:10px;
-}
-.char-btn{
-    padding:9px 7px;
-    background:#0d1320;
-    color:#e2e8f0;
-    border:1px solid #334155;
-    border-radius:10px;
-    cursor:pointer;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:3px;
-    transition:all .15s ease;
-}
-.char-btn:hover{border-color:#94a3b8;background:#141e33}
-.char-btn.active{
-    background:#261f0b;
-    border-color:#fbbf24;
-    color:#fbbf24;
-    box-shadow:0 0 0 1px rgba(251,191,36,.35);
-}
-.char-emoji{font-size:20px;line-height:1.1}
-.char-name{font-size:11.5px;font-weight:900}
-.char-tag{font-size:9.5px;color:#94a3b8;line-height:1.2;text-align:center}
-.char-btn.active .char-tag{color:#fde68a}
-
-.character-info{
-    margin:8px 0 12px;
-    padding:8px 12px;
-    color:#fbbf24;
-    background:#151d2e;
-    border:1px solid #334155;
-    border-radius:10px;
-    font-weight:900;
-    font-size:13px;
-}
-.instructions{
-    margin:10px 0 14px;
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:7px;
-    text-align:left;
-}
-.instruction{
-    padding:7px 10px;
-    color:#cbd5e1;
-    background:#0d1320;
-    border:1px solid #1e293b;
-    border-radius:8px;
-    font-size:10.5px;
-    line-height:1.35;
-}
-.primary{
-    padding:12px 26px;
-    border:0;
-    border-radius:10px;
-    color:#111827;
-    background:#fbbf24;
-    font-weight:900;
-    font-size:14px;
-    cursor:pointer;
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05070a;
+    color: white;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-/* HUD */
-#hud{position:fixed;inset:0;z-index:20;pointer-events:none}
-.box{
-    padding:7px 11px;
-    background:rgba(6,10,16,.86);
-    border:1px solid #334155;
-    border-radius:8px;
-    font-size:10px;
-}
-#objective{position:absolute;top:10px;left:12px;max-width:300px}
-#objective strong{display:block;margin-bottom:2px;color:#fbbf24;font-size:11px}
-#inventory{
-    position:absolute;
-    top:10px;
-    right:64px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:7px;
-    max-width:360px;
-    align-items:center;
-    font-size:10px;
-}
-#danger{
-    position:absolute;
-    top:58px;
-    left:50%;
-    transform:translateX(-50%);
-    display:none;
-    padding:8px 18px;
-    max-width:84vw;
-    background:rgba(153,27,27,.96);
-    border:1px solid #fca5a5;
-    border-radius:8px;
-    font-weight:900;
-    font-size:12px;
-    text-align:center;
-    box-shadow:0 8px 24px rgba(153,27,27,.6);
-}
-#hiddenBanner{
-    position:absolute;
-    top:58px;
-    left:50%;
-    transform:translateX(-50%);
-    display:none;
-    padding:7px 16px;
-    background:rgba(30,64,175,.92);
-    border:1px solid #93c5fd;
-    border-radius:8px;
-    font-weight:900;
-    font-size:12px;
-}
-#message{
-    position:absolute;
-    left:50%;
-    bottom:74px;
-    transform:translateX(-50%);
-    display:none;
-    min-width:250px;
-    max-width:76vw;
-    padding:9px 15px;
-    background:rgba(10,15,25,.95);
-    border:1px solid #64748b;
-    border-radius:8px;
-    text-align:center;
-    font-size:12px;
-}
-#interaction{
-    position:absolute;
-    left:50%;
-    bottom:26px;
-    transform:translateX(-50%);
-    display:none;
-    padding:8px 14px;
-    color:#111827;
-    background:#fbbf24;
-    border-radius:8px;
-    font-size:12px;
-    font-weight:900;
-}
-#crosshair{
-    position:absolute;
-    left:50%;
-    top:50%;
-    width:14px;
-    height:14px;
-    transform:translate(-50%,-50%);
-}
-#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.8)}
-#crosshair:before{left:6.5px;width:1px;height:14px}
-#crosshair:after{top:6.5px;width:14px;height:1px}
-
-#staminaArea{
-    position:absolute;
-    left:50%;
-    top:12px;
-    transform:translateX(-50%);
-    width:150px;
-    text-align:center;
-}
-#staminaArea span{font-size:9px;font-weight:900;letter-spacing:1px;color:#cbd5e1}
-#staminaBar{
-    height:8px;
-    margin-top:3px;
-    overflow:hidden;
-    background:#0f172a;
-    border:1px solid #475569;
-    border-radius:99px;
-}
-#staminaFill{
-    width:100%;
-    height:100%;
-    background:linear-gradient(90deg,#16a34a,#a3e635);
+canvas {
+    display: block;
 }
 
-/* CONTROLLI MOBILE IN ORIZZONTALE */
-#mobile{position:fixed;inset:0;z-index:50;display:none;pointer-events:none;touch-action:none}
-#moveZone{
-    position:absolute;
-    left:22px;
-    bottom:20px;
-    width:126px;
-    height:126px;
-    border:2px solid rgba(255,255,255,.35);
-    border-radius:50%;
-    background:rgba(15,23,42,.5);
-    pointer-events:auto;
-}
-#stick{
-    position:absolute;
-    left:37px;
-    top:37px;
-    width:50px;
-    height:50px;
-    border:2px solid rgba(255,255,255,.85);
-    border-radius:50%;
-    background:rgba(251,191,36,.88);
-}
-#lookZone{
-    position:absolute;
-    right:0;
-    top:0;
-    width:62%;
-    height:100%;
-    pointer-events:auto;
-}
-.mobileButton{
-    position:absolute;
-    color:#fff;
-    border:2px solid rgba(255,255,255,.55);
-    border-radius:50%;
-    font-weight:900;
-    font-size:11px;
-    pointer-events:auto;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-}
-#useButton{
-    right:24px;
-    bottom:22px;
-    width:72px;
-    height:72px;
-    background:rgba(217,119,6,.92);
-    font-size:12px;
-}
-#runButton{
-    right:108px;
-    bottom:26px;
-    width:60px;
-    height:60px;
-    background:rgba(37,99,235,.88);
-}
-#fsButton{
-    right:12px;
-    top:54px;
-    width:40px;
-    height:40px;
-    border-radius:10px;
-    background:rgba(30,41,59,.85);
-    font-size:14px;
-}
-#quitButton{
-    right:12px;
-    top:10px;
-    width:40px;
-    height:40px;
-    border-radius:10px;
-    background:rgba(51,65,85,.88);
-    font-size:13px;
+/* =========================
+   SCHERMATE
+========================= */
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background:
+        radial-gradient(
+            circle at top,
+            #25211d,
+            #050608 72%
+        );
 }
 
-@media(pointer:coarse),(max-width:950px){
-    #mobile{display:block}
-    #objective{max-width:185px;font-size:8.5px;padding:5px 8px}
-    #inventory{right:58px;max-width:255px;font-size:8.5px;padding:5px 8px;gap:5px}
-    #staminaArea{width:110px;top:10px}
-    #interaction{display:none!important}
-    #message{bottom:24px;font-size:11px}
-    .panel{padding:14px 16px}
-    .panel h1{font-size:22px}
-    .char-grid{grid-template-columns:repeat(3,1fr);gap:6px}
-    .instructions{margin:8px 0 10px;gap:5px}
-    .instruction{font-size:9.5px;padding:5px 8px}
+.panel {
+    width: min(760px, 96vw);
+    padding: 24px;
+    border: 1px solid #5b4631;
+    border-radius: 18px;
+    background: rgba(9, 11, 14, .97);
+    box-shadow: 0 30px 90px #000;
+    text-align: center;
+}
+
+.panel h1 {
+    color: #d7b574;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.panel p {
+    color: #cbd5e1;
+    line-height: 1.55;
+    font-size: 13px;
+}
+
+.primary {
+    padding: 13px 26px;
+    border: 0;
+    border-radius: 9px;
+    background: #d7b574;
+    color: #111;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* =========================
+   PERSONAGGI
+========================= */
+
+.chars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.char {
+    padding: 10px 5px;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    background: #111827;
+    color: white;
+    cursor: pointer;
+}
+
+.char.active {
+    border-color: #d7b574;
+    color: #f5d894;
+    background: #292012;
+}
+
+.char b,
+.char small {
+    display: block;
+}
+
+.char small {
+    color: #94a3b8;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+#endScreen {
+    display: none;
+}
+
+/* =========================
+   HUD
+========================= */
+
+#hud {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.box {
+    position: absolute;
+    padding: 8px 11px;
+    background: rgba(3, 5, 8, .84);
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+#objective {
+    top: 10px;
+    left: 10px;
+    max-width: 290px;
+}
+
+#objective b {
+    color: #f5d894;
+}
+
+#inventory {
+    top: 10px;
+    right: 58px;
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    max-width: 350px;
+}
+
+#message {
+    left: 50%;
+    bottom: 82px;
+    transform: translateX(-50%);
+    display: none;
+    min-width: 240px;
+    text-align: center;
+}
+
+#danger {
+    left: 50%;
+    top: 58px;
+    transform: translateX(-50%);
+    display: none;
+    background: #7f1d1d;
+    border-color: #fca5a5;
+    font-weight: bold;
+}
+
+#prompt {
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    display: none;
+    background: #d7b574;
+    color: #111;
+    font-weight: bold;
+}
+
+#crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+}
+
+#crosshair:before,
+#crosshair:after {
+    content: "";
+    position: absolute;
+    background: rgba(255,255,255,.7);
+}
+
+#crosshair:before {
+    left: 6px;
+    width: 2px;
+    height: 14px;
+}
+
+#crosshair:after {
+    top: 6px;
+    width: 14px;
+    height: 2px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+#mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    pointer-events: none;
+}
+
+#moveZone {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    width: 124px;
+    height: 124px;
+    border: 2px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    background: rgba(15,23,42,.55);
+    pointer-events: auto;
+}
+
+#stick {
+    position: absolute;
+    left: 36px;
+    top: 36px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(215,181,116,.9);
+    border: 2px solid white;
+}
+
+#lookZone {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 62%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+.mobileButton {
+    position: absolute;
+    border: 2px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    pointer-events: auto;
+}
+
+#useButton {
+    right: 22px;
+    bottom: 20px;
+    width: 74px;
+    height: 74px;
+    background: rgba(161,98,7,.9);
+}
+
+#runButton {
+    right: 108px;
+    bottom: 27px;
+    width: 60px;
+    height: 60px;
+    background: rgba(29,78,216,.9);
+}
+
+#menuButton {
+    right: 12px;
+    top: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    background: rgba(51,65,85,.9);
+}
+
+/* =========================
+   ROTAZIONE
+========================= */
+
+#rotateNotice {
+    display: none;
+    z-index: 200;
+    text-align: center;
+}
+
+#rotateNotice h2 {
+    color: #f5d894;
+    margin: 10px;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+    #rotateNotice.show {
+        display: flex;
+    }
+}
+
+@media (pointer: coarse), (max-width: 950px) {
+
+    #mobile {
+        display: block;
+    }
+
+    .chars {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    #prompt {
+        display: none !important;
+    }
+
+    #objective {
+        max-width: 190px;
+        font-size: 9px;
+    }
+
+    #inventory {
+        max-width: 250px;
+        font-size: 9px;
+    }
 }
 </style>
 
 <script type="importmap">
 {
-  "imports":{
-    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
-  }
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+    }
 }
 </script>
+
 </head>
 
 <body>
 
-<div id="rotateNotice" class="active">
-    <div class="phoneIcon">📱</div>
-    <h2>Ruota il telefono in orizzontale</h2>
-    <p>La casa ha stanze con vere porte e due piani: in orizzontale vedi meglio ambienti e nascondigli.</p>
-    <button id="rotateSkip" type="button">Continua comunque</button>
-</div>
+<!-- ROTAZIONE -->
 
-<div id="startScreen" class="overlay">
-    <div class="panel">
-        <h1>FAMILY ESCAPE</h1>
+<div id="rotateNotice" class="screen show">
+    <div>
+        <div style="font-size:54px">📱</div>
+        <h2>Ruota il telefono</h2>
         <p>
-            Una casa realistica a due piani con stanze delimitate, stipiti, porte apribili e mobili.
-            Trova i <strong>7 oggetti</strong>, evita i personaggi che girano per la casa e non farti mai prendere!
+            Gioca in orizzontale per esplorare meglio la villa.
         </p>
 
-        <div class="char-section-title">Scegli il tuo personaggio</div>
-        <div class="char-grid" id="characterGrid">
-            <button type="button" class="char-btn active" data-char="Ale">
-                <span class="char-emoji">🧑</span>
-                <span class="char-name">Ale</span>
-                <span class="char-tag">Agile e silenzioso</span>
-            </button>
-            <button type="button" class="char-btn" data-char="Salvina">
-                <span class="char-emoji">🧙‍♀️</span>
-                <span class="char-name">Salvina</span>
-                <span class="char-tag">Passo controllato</span>
-            </button>
-            <button type="button" class="char-btn" data-char="Giovanni">
-                <span class="char-emoji">🧔</span>
-                <span class="char-name">Giovanni</span>
-                <span class="char-tag">Robusto, più rumore</span>
-            </button>
-            <button type="button" class="char-btn" data-char="La sorella">
-                <span class="char-emoji">📣</span>
-                <span class="char-name">La sorella</span>
-                <span class="char-tag">Veloce ma rumorosa</span>
-            </button>
-            <button type="button" class="char-btn" data-char="Luna">
-                <span class="char-emoji">🐕</span>
-                <span class="char-name">Luna</span>
-                <span class="char-tag">Molto veloce e furtiva</span>
-            </button>
-        </div>
-
-        <div class="character-info">
-            Personaggio selezionato: <span id="characterName">Ale</span>
-        </div>
-
-        <div class="instructions">
-            <div class="instruction"><strong>Stanze con Porte</strong><br>Muri completi con stipiti, architravi e porte interne che puoi aprire o chiudere.</div>
-            <div class="instruction"><strong>7 Oggetti da Trovare</strong><br>Chiave, Pinza, Fusibile, Codice, Martello, Cacciavite e Carta Rossa.</div>
-            <div class="instruction"><strong>Cattura = Sconfitta</strong><br>Se un nemico ti prende mentre non sei nell'armadio perdi subito.</div>
-            <div class="instruction"><strong>Casa Piena di Mobili</strong><br>Cerca tra tavoli, letti, scaffali, casse e stanze su 2 piani.</div>
-        </div>
-
-        <button id="startButton" class="primary">ENTRA NELLA CASA</button>
+        <button
+            id="rotateSkip"
+            class="primary"
+            style="margin-top:15px"
+        >
+            CONTINUA
+        </button>
     </div>
 </div>
 
-<div id="endScreen" class="overlay">
+<!-- MENU -->
+
+<div id="startScreen" class="screen">
+
     <div class="panel">
-        <h1 id="endTitle">PARTITA FINITA</h1>
-        <p id="endText"></p>
-        <div style="margin-top:18px">
-            <button id="restartButton" class="primary">RICOMINCIA</button>
+
+        <h1>FAMILY ESCAPE</h1>
+
+        <p>
+            Esplora una grande villa oscura a due piani.
+            Apri le porte, entra nelle stanze,
+            trova i 7 oggetti, nasconditi negli armadi
+            e raggiungi il portone senza farti prendere.
+        </p>
+
+        <div class="chars">
+
+            <button class="char active" data-character="Ale">
+                🧑
+                <b>Ale</b>
+                <small>Agile e silenzioso</small>
+            </button>
+
+            <button class="char" data-character="Salvina">
+                🧙‍♀️
+                <b>Salvina</b>
+                <small>Passo controllato</small>
+            </button>
+
+            <button class="char" data-character="Giovanni">
+                🧔
+                <b>Giovanni</b>
+                <small>Robusto</small>
+            </button>
+
+            <button class="char" data-character="Giada">
+                📣
+                <b>Giada</b>
+                <small>Veloce e rumorosa</small>
+            </button>
+
+            <button class="char" data-character="Luna">
+                🐕
+                <b>Luna</b>
+                <small>Veloce e furtiva</small>
+            </button>
+
         </div>
+
+        <p style="margin-bottom:14px">
+            Personaggio:
+            <b id="selectedCharacter" style="color:#f5d894">
+                Ale
+            </b>
+        </p>
+
+        <button id="startButton" class="primary">
+            ENTRA NELLA VILLA
+        </button>
+
     </div>
+
 </div>
+
+<!-- FINE -->
+
+<div id="endScreen" class="screen">
+
+    <div class="panel">
+
+        <h1 id="endTitle"></h1>
+
+        <p id="endText"></p>
+
+        <button
+            id="restartButton"
+            class="primary"
+            style="margin-top:18px"
+        >
+            RICOMINCIA
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HUD -->
 
 <div id="hud">
+
     <div id="objective" class="box">
-        <strong>OBIETTIVO (<span id="foundCount">0</span>/7)</strong>
-        Cerca i 7 oggetti nelle stanze sui 2 piani e apri la porta d'uscita.
+        <b>
+            OBIETTIVO
+            <span id="foundCount">0</span>/7
+        </b>
+        <br>
+        Trova tutti gli oggetti e apri il portone.
     </div>
 
     <div id="inventory" class="box">
-        <span>🔑<strong id="st_key">No</strong></span>
-        <span>✂️<strong id="st_pliers">No</strong></span>
-        <span>⚡<strong id="st_fuse">No</strong></span>
-        <span>🔢<strong id="st_code">No</strong></span>
-        <span>🔨<strong id="st_hammer">No</strong></span>
-        <span>🪛<strong id="st_screw">No</strong></span>
-        <span>🟥<strong id="st_card">No</strong></span>
+        <span>🔑 <b id="item0">No</b></span>
+        <span>✂️ <b id="item1">No</b></span>
+        <span>⚡ <b id="item2">No</b></span>
+        <span>🔢 <b id="item3">No</b></span>
+        <span>🔨 <b id="item4">No</b></span>
+        <span>🪛 <b id="item5">No</b></span>
+        <span>🟥 <b id="item6">No</b></span>
     </div>
 
-    <div id="danger"></div>
-    <div id="hiddenBanner">SEI NASCOSTO NELL'ARMADIO</div>
-    <div id="message"></div>
-    <div id="interaction">Premi E</div>
+    <div id="danger" class="box">
+        TI HANNO VISTO! SCAPPA!
+    </div>
+
+    <div id="message" class="box"></div>
+
+    <div id="prompt" class="box">
+        E - USA
+    </div>
+
     <div id="crosshair"></div>
 
-    <div id="staminaArea">
-        <span>ENERGIA</span>
-        <div id="staminaBar"><div id="staminaFill"></div></div>
-    </div>
 </div>
 
+<!-- MOBILE -->
+
 <div id="mobile">
-    <div id="moveZone"><div id="stick"></div></div>
+
+    <div id="moveZone">
+        <div id="stick"></div>
+    </div>
+
     <div id="lookZone"></div>
-    <button id="runButton" class="mobileButton" type="button">CORRI</button>
-    <button id="useButton" class="mobileButton" type="button">USA</button>
-    <button id="fsButton" class="mobileButton" type="button">⛶</button>
-    <button id="quitButton" class="mobileButton" type="button">MENU</button>
+
+    <button
+        id="runButton"
+        class="mobileButton"
+        type="button"
+    >
+        CORRI
+    </button>
+
+    <button
+        id="useButton"
+        class="mobileButton"
+        type="button"
+    >
+        USA
+    </button>
+
+    <button
+        id="menuButton"
+        class="mobileButton"
+        type="button"
+    >
+        MENU
+    </button>
+
 </div>
 
 <script type="module">
 
-import * as THREE from 'three';
+import * as THREE from "three";
 
-/* ROTAZIONE E SCHERMO INTERO */
+/* =====================================================
+   ELEMENTI HTML
+===================================================== */
 
-const rotateNotice = document.getElementById('rotateNotice');
-document.getElementById('rotateSkip').addEventListener('click', () => {
-    rotateNotice.classList.remove('active');
-});
+const $ = id => document.getElementById(id);
 
-function tryFullscreenLandscape() {
-    const el = document.documentElement;
-    if (el.requestFullscreen) {
-        el.requestFullscreen().catch(() => {});
-    }
-    if (screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock('landscape').catch(() => {});
-    }
-}
+const isTouch =
+    matchMedia("(pointer:coarse)").matches ||
+    innerWidth < 950;
 
-document.getElementById('fsButton').addEventListener('touchstart', e => {
-    e.preventDefault();
-    tryFullscreenLandscape();
-}, { passive: false });
-
-/* AUDIO STILE GRANNY */
-
-let audioCtx = null;
-
-function initAudio() {
-    if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-}
-
-function playTone(freq, duration, type = 'sine', volume = 0.07, slideTo = null) {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if (slideTo) {
-        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-    }
-    gain.gain.setValueAtTime(volume, now);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + duration);
-}
-
-function playFootstep(running) {
-    playTone(running ? 98 : 76, 0.065, 'triangle', running ? 0.065 : 0.032, 40);
-}
-
-function playPickupSound() {
-    playTone(520, 0.12, 'sine', 0.09, 760);
-    setTimeout(() => playTone(760, 0.18, 'sine', 0.09, 980), 90);
-}
-
-function playAlertSound() {
-    playTone(170, 0.36, 'sawtooth', 0.09, 82);
-}
-
-function playCaughtSound() {
-    playTone(125, 0.55, 'sawtooth', 0.14, 42);
-}
-
-function playDoorSound(open = true) {
-    playTone(open ? 140 : 115, 0.18, 'triangle', 0.08, open ? 190 : 75);
-}
-
-/* CONFIGURAZIONE PERSONAGGI */
-
-const playerConfigurations = {
-    Ale: { walk: 5.4, run: 8.8, height: 1.48, staminaUse: 13, recovery: 19, noise: .7 },
-    Salvina: { walk: 4.6, run: 7.2, height: 1.72, staminaUse: 14, recovery: 17, noise: .9 },
-    Giovanni: { walk: 3.8, run: 5.9, height: 1.75, staminaUse: 19, recovery: 15, noise: 1.25 },
-    "La sorella": { walk: 4.7, run: 7.4, height: 1.66, staminaUse: 15, recovery: 16, noise: 1.15 },
-    Luna: { walk: 6.1, run: 9.6, height: .86, staminaUse: 10, recovery: 23, noise: .48 }
+$("rotateSkip").onclick = () => {
+    $("rotateNotice").classList.remove("show");
 };
 
-const params = new URLSearchParams(location.search);
-let selectedCharacter = playerConfigurations[params.get('character')] ? params.get('character') : 'Ale';
+/* =====================================================
+   PERSONAGGI
+===================================================== */
 
-const charNameEl = document.getElementById('characterName');
-const charButtons = Array.from(document.querySelectorAll('.char-btn'));
+let selectedCharacter = "Ale";
 
-function applyCharacterSelection(name) {
-    selectedCharacter = playerConfigurations[name] ? name : 'Ale';
-    charNameEl.textContent = selectedCharacter;
-    charButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.char === selectedCharacter);
-    });
-}
+const playerConfig = {
 
-charButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        initAudio();
-        applyCharacterSelection(btn.dataset.char);
-    });
-});
+    Ale: {
+        walk: 5.2,
+        run: 8.5,
+        height: 1.55
+    },
 
-applyCharacterSelection(selectedCharacter);
+    Salvina: {
+        walk: 4.6,
+        run: 7.2,
+        height: 1.70
+    },
 
-const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
-let playerConfig = playerConfigurations[selectedCharacter];
+    Giovanni: {
+        walk: 4.0,
+        run: 6.2,
+        height: 1.75
+    },
 
-/* CASA REALISTICA (80 x 85) A 2 PIANI CON STANZE E PORTE */
+    Giada: {
+        walk: 4.9,
+        run: 7.7,
+        height: 1.65
+    },
 
-const HALF_W = 40;
-const HALF_D = 42.5;
-const FLOOR2_Y = 4.8;
-const WALL_H = 4.8;
-const DOOR_W = 2.6;
-const DOOR_H = 2.85;
+    Luna: {
+        walk: 6.0,
+        run: 9.3,
+        height: .90
+    }
 
-const STAIR_MIN_X = -35.5;
-const STAIR_MAX_X = -26.5;
-const STAIR_MIN_Z = -9.5;
-const STAIR_MAX_Z = 9.5;
-
-/* HUD */
-
-const startScreen = document.getElementById('startScreen');
-const endScreen = document.getElementById('endScreen');
-const messageBox = document.getElementById('message');
-const dangerBox = document.getElementById('danger');
-const hiddenBanner = document.getElementById('hiddenBanner');
-const interactionBox = document.getElementById('interaction');
-const staminaFill = document.getElementById('staminaFill');
-const useButton = document.getElementById('useButton');
-const foundCountEl = document.getElementById('foundCount');
-
-const statusEls = {
-    key: document.getElementById('st_key'),
-    pliers: document.getElementById('st_pliers'),
-    fuse: document.getElementById('st_fuse'),
-    code: document.getElementById('st_code'),
-    hammer: document.getElementById('st_hammer'),
-    screw: document.getElementById('st_screw'),
-    card: document.getElementById('st_card')
 };
 
-/* SCENA E TORCIA */
+document.querySelectorAll(".char").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".char").forEach(b => {
+            b.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCharacter =
+            button.dataset.character;
+
+        $("selectedCharacter").textContent =
+            selectedCharacter;
+
+    });
+
+});
+
+/* =====================================================
+   THREE.JS
+===================================================== */
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x070a11);
-scene.fog = new THREE.FogExp2(0x070a11, .014);
 
-const camera = new THREE.PerspectiveCamera(78, innerWidth / innerHeight, .1, 240);
+scene.background =
+    new THREE.Color(0x080a0d);
 
-const yawObject = new THREE.Object3D();
-const pitchObject = new THREE.Object3D();
+scene.fog =
+    new THREE.FogExp2(
+        0x080a0d,
+        .018
+    );
+
+const camera =
+    new THREE.PerspectiveCamera(
+        76,
+        innerWidth / innerHeight,
+        .1,
+        180
+    );
+
+const yawObject =
+    new THREE.Object3D();
+
+const pitchObject =
+    new THREE.Object3D();
+
 yawObject.add(pitchObject);
 pitchObject.add(camera);
+
 scene.add(yawObject);
 
-const spawnPosition = new THREE.Vector3(0, playerConfig.height, 36.0);
-yawObject.position.copy(spawnPosition);
+const renderer =
+    new THREE.WebGLRenderer({
+        antialias: true
+    });
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(
+    innerWidth,
+    innerHeight
+);
+
+renderer.setPixelRatio(
+    Math.min(devicePixelRatio, 1.5)
+);
+
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-document.body.prepend(renderer.domElement);
 
-/* TEXTURE PROCEDURALI */
+renderer.shadowMap.type =
+    THREE.PCFSoftShadowMap;
 
-function makeCanvasTexture(drawFn, repeatX = 1, repeatY = 1) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 256;
-    const ctx = canvas.getContext('2d');
-    drawFn(ctx, 256, 256);
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(repeatX, repeatY);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
+renderer.toneMapping =
+    THREE.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure = 1.05;
+
+document.body.prepend(
+    renderer.domElement
+);
+
+/* =====================================================
+   LUCI
+===================================================== */
+
+scene.add(
+    new THREE.HemisphereLight(
+        0x8795a8,
+        0x15100b,
+        .72
+    )
+);
+
+const flashlight =
+    new THREE.SpotLight(
+        0xffe6bd,
+        35,
+        27,
+        Math.PI / 4,
+        .5,
+        1.2
+    );
+
+flashlight.target.position.set(
+    0,
+    -.1,
+    -10
+);
+
+camera.add(flashlight);
+camera.add(flashlight.target);
+
+const cameraGlow =
+    new THREE.PointLight(
+        0xffd7a0,
+        2.4,
+        6
+    );
+
+camera.add(cameraGlow);
+
+/* =====================================================
+   MATERIALI
+===================================================== */
+
+function material(color, roughness = .8) {
+
+    return new THREE.MeshStandardMaterial({
+        color,
+        roughness
+    });
+
 }
 
-const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#52321c';
-    ctx.fillRect(0, 0, w, h);
-    const planks = 8;
-    const pw = w / planks;
-    for (let i = 0; i < planks; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#472b17' : '#5b3921';
-        ctx.fillRect(i * pw, 0, pw - 2, h);
-        ctx.strokeStyle = 'rgba(15,8,3,0.45)';
-        ctx.beginPath();
-        ctx.moveTo(i * pw, 0);
-        ctx.lineTo(i * pw, h);
-        ctx.stroke();
-    }
-}, 22, 22);
+const wallMaterial =
+    material(0x746b5f, .95);
 
-const plasterWallTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#786e61';
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(42,36,28,0.25)';
-    for (let x = 0; x < w; x += 32) {
-        ctx.fillRect(x, 0, 6, h);
-    }
-    ctx.fillStyle = '#2d1c10';
-    ctx.fillRect(0, h - 18, w, 18);
-}, 14, 1);
+const outsideMaterial =
+    material(0x373a3d, .95);
 
-const tileTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#64748b';
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(0, 0, w / 2, h / 2);
-    ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
-}, 10, 10);
+const woodMaterial =
+    material(0x4b2b16, .80);
 
-/* LUCI DI ATMOSFERA + TORCIA */
+const darkWoodMaterial =
+    material(0x241308, .85);
 
-scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x1c1917, 1.05));
+const floorMaterial =
+    material(0x51331f, .78);
 
-const flashLight = new THREE.SpotLight(0xfff1cc, 26, 26, Math.PI / 4.2, 0.55, 1.2);
-flashLight.position.set(0, 0, 0);
-flashLight.target.position.set(0, -.1, -12);
-camera.add(flashLight);
-camera.add(flashLight.target);
+const fabricMaterial =
+    material(0x263850, .95);
 
-const nearGlow = new THREE.PointLight(0xffe4b5, 3.5, 8);
-camera.add(nearGlow);
+const carpetMaterial =
+    material(0x6d1d1d, .90);
 
-function createLamp(x, y, z, intensity = 20) {
-    const cord = new THREE.Mesh(
-        new THREE.CylinderGeometry(.02, .02, .45, 8),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: .7 })
-    );
-    cord.position.set(x, y + .2, z);
-    scene.add(cord);
+const metalMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0xb8a675,
+        metalness: .7,
+        roughness: .3
+    });
 
-    const shade = new THREE.Mesh(
-        new THREE.ConeGeometry(.44, .3, 18, true),
-        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .5, side: THREE.DoubleSide })
-    );
-    shade.position.set(x, y, z);
-    scene.add(shade);
+/* =====================================================
+   DIMENSIONI VILLA
+===================================================== */
 
-    const bulb = new THREE.Mesh(
-        new THREE.SphereGeometry(.11, 10, 10),
-        new THREE.MeshBasicMaterial({ color: 0xfef08a })
-    );
-    bulb.position.set(x, y - .06, z);
-    scene.add(bulb);
+const HOUSE_W = 30;
+const HOUSE_D = 34;
 
-    const light = new THREE.PointLight(0xffcf87, intensity, 22);
-    light.position.set(x, y - .25, z);
-    scene.add(light);
-}
+const WALL_HEIGHT = 4.5;
+const FLOOR2 = 4.5;
 
-createLamp(0, 4.35, 28, 22);
-createLamp(0, 4.35, 6, 22);
-createLamp(0, 4.35, -22, 22);
-createLamp(-26, 4.35, -26, 20);
-createLamp(26, 4.35, -26, 20);
-createLamp(26, 4.35, 26, 20);
-createLamp(-26, 4.35, 26, 20);
-
-createLamp(0, 9.15, 24, 22);
-createLamp(0, 9.15, -24, 22);
-createLamp(-24, 9.15, -26, 20);
-createLamp(24, 9.15, -26, 20);
-createLamp(24, 9.15, 26, 20);
-
-/* MATERIALI */
-
-const wallMaterial = new THREE.MeshStandardMaterial({ map: plasterWallTex, roughness: .88 });
-const outerWallMaterial = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: .9 });
-const floor1Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, roughness: .76 });
-const floor2Material = new THREE.MeshStandardMaterial({ map: woodFloorTex, color: 0xc9a882, roughness: .74 });
-const kitchenFloorMaterial = new THREE.MeshStandardMaterial({ map: tileTex, roughness: .6 });
-const ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: .92 });
-const woodMaterial = new THREE.MeshStandardMaterial({ color: 0x563218, roughness: .75 });
-const darkWoodMaterial = new THREE.MeshStandardMaterial({ color: 0x2c180b, roughness: .78 });
-const doorLeafMaterial = new THREE.MeshStandardMaterial({ color: 0x452410, roughness: .72 });
-const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x1e334a, roughness: .9 });
-const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: .86 });
-const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .7, roughness: .32 });
-
-/* STRUTTURA CASA (80 x 85) A 2 PIANI */
+const DOOR_WIDTH = 2.3;
+const DOOR_HEIGHT = 2.75;
 
 const collisionBoxes = [];
+const doors = [];
 const hidingSpots = [];
-const interiorDoors = [];
+const collectibles = [];
 
-function createBox(width, height, depth, x, y, z, material, collision = true) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
-    mesh.position.set(x, y, z);
+/* =====================================================
+   BOX
+===================================================== */
+
+function createBox(
+    width,
+    height,
+    depth,
+    x,
+    y,
+    z,
+    mat = wallMaterial,
+    collision = true
+) {
+
+    const mesh =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                width,
+                height,
+                depth
+            ),
+            mat
+        );
+
+    mesh.position.set(
+        x,
+        y,
+        z
+    );
+
     mesh.castShadow = true;
     mesh.receiveShadow = true;
+
     scene.add(mesh);
 
     if (collision) {
+
         collisionBoxes.push({
+
             x,
             z,
+
             width,
             depth,
-            minY: y - height / 2,
-            maxY: y + height / 2
+
+            minY:
+                y - height / 2,
+
+            maxY:
+                y + height / 2
+
         });
+
     }
+
     return mesh;
+
 }
 
-/* Muro verticale lungo Z (da zStart a zEnd) con porta apribile a zDoor */
-function buildWallZ(x, floorY, zStart, zEnd, zDoor, thickness = .36, hasDoor = true) {
-    const centerY = floorY + WALL_H / 2;
-    if (!hasDoor || zDoor === null) {
-        const len = Math.abs(zEnd - zStart);
-        const midZ = (zStart + zEnd) / 2;
-        createBox(thickness, WALL_H, len, x, centerY, midZ, wallMaterial, true);
-        return;
-    }
+/* =====================================================
+   PORTE VERE
+===================================================== */
 
-    const doorMinZ = zDoor - DOOR_W / 2;
-    const doorMaxZ = zDoor + DOOR_W / 2;
+function createDoor(
+    x,
+    floorY,
+    z,
+    axis
+) {
 
-    if (doorMinZ > zStart) {
-        const len1 = doorMinZ - zStart;
-        createBox(thickness, WALL_H, len1, x, centerY, zStart + len1 / 2, wallMaterial, true);
-    }
-    if (zEnd > doorMaxZ) {
-        const len2 = zEnd - doorMaxZ;
-        createBox(thickness, WALL_H, len2, x, centerY, doorMaxZ + len2 / 2, wallMaterial, true);
-    }
+    const pivot =
+        new THREE.Group();
 
-    // Architrave sopra la porta
-    const headerH = WALL_H - DOOR_H;
-    createBox(thickness + .04, headerH, DOOR_W, x, floorY + DOOR_H + headerH / 2, zDoor, wallMaterial, true);
-    // Stipiti
-    createBox(thickness + .08, DOOR_H, .12, x, floorY + DOOR_H / 2, doorMinZ, darkWoodMaterial, false);
-    createBox(thickness + .08, DOOR_H, .12, x, floorY + DOOR_H / 2, doorMaxZ, darkWoodMaterial, false);
+    const leaf =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                DOOR_WIDTH - .12,
+                DOOR_HEIGHT - .06,
+                .13
+            ),
+            woodMaterial
+        );
 
-    createInteriorDoor(x, floorY, zDoor, 'z', true);
-}
-
-/* Muro orizzontale lungo X (da xStart a xEnd) con porta apribile a xDoor */
-function buildWallX(z, floorY, xStart, xEnd, xDoor, thickness = .36, hasDoor = true) {
-    const centerY = floorY + WALL_H / 2;
-    if (!hasDoor || xDoor === null) {
-        const len = Math.abs(xEnd - xStart);
-        const midX = (xStart + xEnd) / 2;
-        createBox(len, WALL_H, thickness, midX, centerY, z, wallMaterial, true);
-        return;
-    }
-
-    const doorMinX = xDoor - DOOR_W / 2;
-    const doorMaxX = xDoor + DOOR_W / 2;
-
-    if (doorMinX > xStart) {
-        const len1 = doorMinX - xStart;
-        createBox(len1, WALL_H, thickness, xStart + len1 / 2, centerY, z, wallMaterial, true);
-    }
-    if (xEnd > doorMaxX) {
-        const len2 = xEnd - doorMaxX;
-        createBox(len2, WALL_H, thickness, doorMaxX + len2 / 2, centerY, z, wallMaterial, true);
-    }
-
-    const headerH = WALL_H - DOOR_H;
-    createBox(DOOR_W, headerH, thickness + .04, xDoor, floorY + DOOR_H + headerH / 2, z, wallMaterial, true);
-    createBox(.12, DOOR_H, thickness + .08, doorMinX, floorY + DOOR_H / 2, z, darkWoodMaterial, false);
-    createBox(.12, DOOR_H, thickness + .08, doorMaxX, floorY + DOOR_H / 2, z, darkWoodMaterial, false);
-
-    createInteriorDoor(xDoor, floorY, z, 'x', true);
-}
-
-function createInteriorDoor(x, floorY, z, axis, startOpen = true) {
-    const pivot = new THREE.Group();
-    const hingeOffset = -DOOR_W / 2 + .08;
-
-    const leaf = new THREE.Mesh(
-        new THREE.BoxGeometry(DOOR_W - .14, DOOR_H - .06, .11),
-        doorLeafMaterial
+    leaf.position.set(
+        DOOR_WIDTH / 2 - .06,
+        DOOR_HEIGHT / 2,
+        0
     );
-    leaf.position.set(DOOR_W / 2 - .07, (DOOR_H - .06) / 2, 0);
+
     leaf.castShadow = true;
     leaf.receiveShadow = true;
 
-    const panel = new THREE.Mesh(
-        new THREE.BoxGeometry(DOOR_W - .56, DOOR_H - .85, .14),
-        woodMaterial
+    /* pannello superiore */
+
+    const upperPanel =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                DOOR_WIDTH - .50,
+                .82,
+                .05
+            ),
+            darkWoodMaterial
+        );
+
+    upperPanel.position.set(
+        DOOR_WIDTH / 2 - .06,
+        1.95,
+        .09
     );
-    panel.position.set(DOOR_W / 2 - .07, (DOOR_H - .06) / 2, 0);
 
-    const handleFront = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 8), metalMaterial);
-    handleFront.position.set(DOOR_W - .34, 1.15, .09);
-    const handleBack = handleFront.clone();
-    handleBack.position.z = -.09;
+    /* pannello inferiore */
 
-    pivot.add(leaf, panel, handleFront, handleBack);
+    const lowerPanel =
+        upperPanel.clone();
 
-    if (axis === 'z') {
-        pivot.position.set(x, floorY, z + hingeOffset);
-        pivot.rotation.y = Math.PI / 2;
+    lowerPanel.position.y = .72;
+
+    /* maniglia */
+
+    const handle =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(
+                .065,
+                10,
+                8
+            ),
+            metalMaterial
+        );
+
+    handle.position.set(
+        DOOR_WIDTH - .30,
+        1.12,
+        .12
+    );
+
+    pivot.add(
+        leaf,
+        upperPanel,
+        lowerPanel,
+        handle
+    );
+
+    if (axis === "x") {
+
+        pivot.position.set(
+            x - DOOR_WIDTH / 2 + .06,
+            floorY,
+            z
+        );
+
     } else {
-        pivot.position.set(x + hingeOffset, floorY, z);
-        pivot.rotation.y = 0;
+
+        pivot.position.set(
+            x,
+            floorY,
+            z - DOOR_WIDTH / 2 + .06
+        );
+
+        pivot.rotation.y =
+            Math.PI / 2;
+
     }
 
     scene.add(pivot);
 
-    const boxEntry = {
+    const collision = {
+
         x,
         z,
-        width: axis === 'z' ? .28 : DOOR_W,
-        depth: axis === 'z' ? DOOR_W : .28,
-        minY: floorY,
-        maxY: floorY + DOOR_H
-    };
-    collisionBoxes.push(boxEntry);
 
-    const doorObj = {
+        width:
+            axis === "z"
+            ? .28
+            : DOOR_WIDTH,
+
+        depth:
+            axis === "z"
+            ? DOOR_WIDTH
+            : .28,
+
+        minY:
+            floorY,
+
+        maxY:
+            floorY +
+            DOOR_HEIGHT
+
+    };
+
+    collisionBoxes.push(collision);
+
+    const door = {
+
         pivot,
-        axis,
-        floorY,
+
         x,
         z,
-        isOpen: startOpen,
-        boxEntry,
-        interactPos: new THREE.Vector3(x, floorY + 1.2, z)
+
+        floorY,
+
+        axis,
+
+        collision,
+
+        open: false,
+
+        position:
+            new THREE.Vector3(
+                x,
+                floorY + 1,
+                z
+            )
+
     };
 
-    setDoorState(doorObj, startOpen);
-    interiorDoors.push(doorObj);
-    return doorObj;
+    doors.push(door);
+
+    return door;
+
 }
 
-function setDoorState(doorObj, open) {
-    doorObj.isOpen = open;
-    const baseYaw = doorObj.axis === 'z' ? Math.PI / 2 : 0;
-    doorObj.pivot.rotation.y = baseYaw + (open ? Math.PI * .46 : 0);
+/* =====================================================
+   APERTURA E CHIUSURA PORTA
+===================================================== */
+
+function setDoorState(
+    door,
+    open
+) {
+
+    door.open = open;
+
+    const base =
+        door.axis === "z"
+        ? Math.PI / 2
+        : 0;
+
+    door.pivot.rotation.y =
+        base +
+        (
+            open
+            ? Math.PI * .48
+            : 0
+        );
 
     if (open) {
-        if (doorObj.axis === 'z') {
-            doorObj.boxEntry.x = doorObj.x + (DOOR_W * .42);
-            doorObj.boxEntry.z = doorObj.z - DOOR_W * .35;
-            doorObj.boxEntry.width = DOOR_W * .85;
-            doorObj.boxEntry.depth = .26;
+
+        if (door.axis === "z") {
+
+            door.collision.x =
+                door.x +
+                DOOR_WIDTH * .4;
+
+            door.collision.z =
+                door.z -
+                DOOR_WIDTH * .34;
+
+            door.collision.width =
+                DOOR_WIDTH * .82;
+
+            door.collision.depth =
+                .25;
+
         } else {
-            doorObj.boxEntry.x = doorObj.x - DOOR_W * .35;
-            doorObj.boxEntry.z = doorObj.z + (DOOR_W * .42);
-            doorObj.boxEntry.width = .26;
-            doorObj.boxEntry.depth = DOOR_W * .85;
+
+            door.collision.x =
+                door.x -
+                DOOR_WIDTH * .34;
+
+            door.collision.z =
+                door.z +
+                DOOR_WIDTH * .4;
+
+            door.collision.width =
+                .25;
+
+            door.collision.depth =
+                DOOR_WIDTH * .82;
+
         }
+
     } else {
-        doorObj.boxEntry.x = doorObj.x;
-        doorObj.boxEntry.z = doorObj.z;
-        doorObj.boxEntry.width = doorObj.axis === 'z' ? .26 : DOOR_W;
-        doorObj.boxEntry.depth = doorObj.axis === 'z' ? DOOR_W : .26;
+
+        door.collision.x =
+            door.x;
+
+        door.collision.z =
+            door.z;
+
+        door.collision.width =
+            door.axis === "z"
+            ? .28
+            : DOOR_WIDTH;
+
+        door.collision.depth =
+            door.axis === "z"
+            ? DOOR_WIDTH
+            : .28;
+
     }
+
 }
 
-function getFloorHeightAt(x, z, currentFloorY = 0) {
-    if (x >= STAIR_MIN_X && x <= STAIR_MAX_X && z >= STAIR_MIN_Z && z <= STAIR_MAX_Z) {
-        const progress = THREE.MathUtils.clamp(
-            (STAIR_MAX_Z - z) / (STAIR_MAX_Z - STAIR_MIN_Z),
-            0,
-            1
+/* =====================================================
+   PARETI CON PORTA
+===================================================== */
+
+function buildWallX(
+    z,
+    floorY,
+    startX,
+    endX,
+    doorX
+) {
+
+    const left =
+        doorX -
+        DOOR_WIDTH / 2;
+
+    const right =
+        doorX +
+        DOOR_WIDTH / 2;
+
+    createBox(
+        left - startX,
+        WALL_HEIGHT,
+        .36,
+
+        (startX + left) / 2,
+        floorY + WALL_HEIGHT / 2,
+        z
+    );
+
+    createBox(
+        endX - right,
+        WALL_HEIGHT,
+        .36,
+
+        (right + endX) / 2,
+        floorY + WALL_HEIGHT / 2,
+        z
+    );
+
+    createBox(
+        DOOR_WIDTH,
+        WALL_HEIGHT - DOOR_HEIGHT,
+        .36,
+
+        doorX,
+        floorY +
+        DOOR_HEIGHT +
+        (WALL_HEIGHT - DOOR_HEIGHT) / 2,
+        z
+    );
+
+    /* stipiti */
+
+    createBox(
+        .12,
+        DOOR_HEIGHT,
+        .48,
+        left,
+        floorY + DOOR_HEIGHT / 2,
+        z,
+        darkWoodMaterial,
+        false
+    );
+
+    createBox(
+        .12,
+        DOOR_HEIGHT,
+        .48,
+        right,
+        floorY + DOOR_HEIGHT / 2,
+        z,
+        darkWoodMaterial,
+        false
+    );
+
+    createDoor(
+        doorX,
+        floorY,
+        z,
+        "x"
+    );
+
+}
+
+function buildWallZ(
+    x,
+    floorY,
+    startZ,
+    endZ,
+    doorZ
+) {
+
+    const front =
+        doorZ -
+        DOOR_WIDTH / 2;
+
+    const back =
+        doorZ +
+        DOOR_WIDTH / 2;
+
+    createBox(
+        .36,
+        WALL_HEIGHT,
+        front - startZ,
+
+        x,
+        floorY + WALL_HEIGHT / 2,
+        (startZ + front) / 2
+    );
+
+    createBox(
+        .36,
+        WALL_HEIGHT,
+        endZ - back,
+
+        x,
+        floorY + WALL_HEIGHT / 2,
+        (back + endZ) / 2
+    );
+
+    createBox(
+        .36,
+        WALL_HEIGHT - DOOR_HEIGHT,
+        DOOR_WIDTH,
+
+        x,
+        floorY +
+        DOOR_HEIGHT +
+        (WALL_HEIGHT - DOOR_HEIGHT) / 2,
+
+        doorZ
+    );
+
+    createBox(
+        .48,
+        DOOR_HEIGHT,
+        .12,
+
+        x,
+        floorY + DOOR_HEIGHT / 2,
+        front,
+
+        darkWoodMaterial,
+        false
+    );
+
+    createBox(
+        .48,
+        DOOR_HEIGHT,
+        .12,
+
+        x,
+        floorY + DOOR_HEIGHT / 2,
+        back,
+
+        darkWoodMaterial,
+        false
+    );
+
+    createDoor(
+        x,
+        floorY,
+        doorZ,
+        "z"
+    );
+
+}
+
+/* =====================================================
+   PAVIMENTI
+===================================================== */
+
+createBox(
+    HOUSE_W * 2,
+    .30,
+    HOUSE_D * 2,
+    0,
+    -.15,
+    0,
+    floorMaterial,
+    false
+);
+
+createBox(
+    HOUSE_W * 2,
+    .30,
+    HOUSE_D * 2,
+    0,
+    FLOOR2 - .15,
+    0,
+    floorMaterial,
+    false
+);
+
+createBox(
+    HOUSE_W * 2,
+    .30,
+    HOUSE_D * 2,
+    0,
+    FLOOR2 + WALL_HEIGHT + .15,
+    0,
+    material(0x45413c),
+    false
+);
+
+/* =====================================================
+   MURA ESTERNE
+   PORTONE CON VERA APERTURA
+===================================================== */
+
+const EXIT_WIDTH = 4;
+
+/* facciata sinistra */
+
+createBox(
+    HOUSE_W - 2,
+    WALL_HEIGHT * 2,
+    .45,
+
+    -(HOUSE_W + 2) / 2,
+    WALL_HEIGHT,
+    -HOUSE_D,
+
+    outsideMaterial
+);
+
+/* facciata destra */
+
+createBox(
+    HOUSE_W - 2,
+    WALL_HEIGHT * 2,
+    .45,
+
+    (HOUSE_W + 2) / 2,
+    WALL_HEIGHT,
+    -HOUSE_D,
+
+    outsideMaterial
+);
+
+/* muro sopra portone */
+
+createBox(
+    EXIT_WIDTH,
+    WALL_HEIGHT * 2 - 4,
+    .45,
+
+    0,
+    4 +
+    (WALL_HEIGHT * 2 - 4) / 2,
+
+    -HOUSE_D,
+
+    outsideMaterial
+);
+
+/* parete posteriore */
+
+createBox(
+    HOUSE_W * 2,
+    WALL_HEIGHT * 2,
+    .45,
+
+    0,
+    WALL_HEIGHT,
+    HOUSE_D,
+
+    outsideMaterial
+);
+
+/* pareti laterali */
+
+createBox(
+    .45,
+    WALL_HEIGHT * 2,
+    HOUSE_D * 2,
+
+    -HOUSE_W,
+    WALL_HEIGHT,
+    0,
+
+    outsideMaterial
+);
+
+createBox(
+    .45,
+    WALL_HEIGHT * 2,
+    HOUSE_D * 2,
+
+    HOUSE_W,
+    WALL_HEIGHT,
+    0,
+
+    outsideMaterial
+);
+
+/* =====================================================
+   PIANO TERRA
+===================================================== */
+
+[-10, 10].forEach(x => {
+
+    buildWallZ(
+        x,
+        0,
+        -HOUSE_D + .3,
+        -9,
+        -21
+    );
+
+    buildWallZ(
+        x,
+        0,
+        -7,
+        11,
+        2
+    );
+
+    buildWallZ(
+        x,
+        0,
+        13,
+        HOUSE_D - .3,
+        23
+    );
+
+});
+
+/* stanze laterali */
+
+[-8, 12].forEach(z => {
+
+    buildWallX(
+        z,
+        0,
+        -HOUSE_W + .3,
+        -12,
+        -21
+    );
+
+    buildWallX(
+        z,
+        0,
+        12,
+        HOUSE_W - .3,
+        21
+    );
+
+});
+
+/* =====================================================
+   PRIMO PIANO
+===================================================== */
+
+[-10, 10].forEach(x => {
+
+    buildWallZ(
+        x,
+        FLOOR2,
+        -HOUSE_D + .3,
+        -9,
+        -21
+    );
+
+    buildWallZ(
+        x,
+        FLOOR2,
+        -7,
+        11,
+        2
+    );
+
+    buildWallZ(
+        x,
+        FLOOR2,
+        13,
+        HOUSE_D - .3,
+        23
+    );
+
+});
+
+[-8, 12].forEach(z => {
+
+    buildWallX(
+        z,
+        FLOOR2,
+        -HOUSE_W + .3,
+        -12,
+        -21
+    );
+
+    buildWallX(
+        z,
+        FLOOR2,
+        12,
+        HOUSE_W - .3,
+        21
+    );
+
+});
+
+/* =====================================================
+   SCALA
+===================================================== */
+
+const STAIR_X_MIN = -6;
+const STAIR_X_MAX = 0;
+
+const STAIR_Z_MIN = -8;
+const STAIR_Z_MAX = 10;
+
+for (
+    let i = 0;
+    i < 24;
+    i++
+) {
+
+    const t =
+        (i + 1) / 24;
+
+    createBox(
+        6,
+        .22,
+        1,
+
+        -3,
+
+        t * FLOOR2 - .11,
+
+        10 - t * 18,
+
+        woodMaterial,
+        false
+    );
+
+}
+
+/* =====================================================
+   LAMPADE
+===================================================== */
+
+function createLamp(
+    x,
+    y,
+    z
+) {
+
+    const light =
+        new THREE.PointLight(
+            0xffc77d,
+            12,
+            17
         );
-        return progress * FLOOR2_Y;
-    }
-    return currentFloorY > FLOOR2_Y * .5 ? FLOOR2_Y : 0;
+
+    light.position.set(
+        x,
+        y,
+        z
+    );
+
+    scene.add(light);
+
+    const bulb =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(
+                .10,
+                8,
+                6
+            ),
+            new THREE.MeshBasicMaterial({
+                color: 0xffdd99
+            })
+        );
+
+    bulb.position.copy(
+        light.position
+    );
+
+    scene.add(bulb);
+
 }
 
-/* Pavimenti */
-createBox(HALF_W * 2, .3, HALF_D * 2, 0, -.15, 0, floor1Material, false);
-createBox(25.5, .02, 25.5, 27.0, .01, 29.5, kitchenFloorMaterial, false);
+[
+    [0,4,22],
+    [0,4,0],
+    [0,4,-22],
 
-/* Solaio 1° piano con vano scala libero a sinistra */
-createBox(54.0, .3, HALF_D * 2, 13.0, FLOOR2_Y - .15, 0, floor2Material, false);
-createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, -26.0, floor2Material, false);
-createBox(26.5, .3, 33.0, -26.75, FLOOR2_Y - .15, 26.0, floor2Material, false);
-createBox(4.6, .3, 19.0, -37.7, FLOOR2_Y - .15, 0, floor2Material, false);
-createBox(4.6, .3, 19.0, -24.2, FLOOR2_Y - .15, 0, floor2Material, false);
+    [-20,4,22],
+    [20,4,22],
 
-/* Tetto */
-createBox(HALF_W * 2, .3, HALF_D * 2, 0, FLOOR2_Y + WALL_H + .15, 0, ceilingMaterial, false);
+    [-20,4,-22],
+    [20,4,-22],
 
-/* Scala */
-const stepsCount = 30;
-for (let i = 0; i < stepsCount; i++) {
-    const t = (i + .5) / stepsCount;
-    const stepZ = STAIR_MAX_Z - t * (STAIR_MAX_Z - STAIR_MIN_Z);
-    const stepTopY = t * FLOOR2_Y;
-    createBox(7.6, .24, .68, -31.0, stepTopY - .12, stepZ, woodMaterial, false);
-}
+    [0,8.5,22],
+    [0,8.5,-22],
 
-/* Ringhiera al 1° piano */
-createBox(.16, 1.1, 19.0, -26.4, FLOOR2_Y + .55, 0, darkWoodMaterial, true);
-createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, -9.55, darkWoodMaterial, true);
-createBox(4.8, 1.1, .16, -28.8, FLOOR2_Y + .55, 9.55, darkWoodMaterial, true);
+    [-20,8.5,0],
+    [20,8.5,0]
 
-/* Mura perimetrali esterne */
-createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, -HALF_D, outerWallMaterial);
-createBox(HALF_W * 2, WALL_H * 2, .4, 0, WALL_H, HALF_D, outerWallMaterial);
-createBox(.4, WALL_H * 2, HALF_D * 2, -HALF_W, WALL_H, 0, outerWallMaterial);
-createBox(.4, WALL_H * 2, HALF_D * 2, HALF_W, WALL_H, 0, outerWallMaterial);
+].forEach(v => {
+    createLamp(...v);
+});
 
-/* PARETI CON VERE PORTE PIANO TERRA */
-buildWallZ(-14.0, 0, -42.3, -18.5, -24.5, .36, true);
-buildWallZ(-14.0, 0, -11.5, 13.5, 2.0, .36, true);
-buildWallZ(-14.0, 0, 20.5, 42.3, 33.0, .36, true);
+/* =====================================================
+   MOBILI
+===================================================== */
 
-buildWallZ(14.0, 0, -42.3, -18.5, -25.0, .36, true);
-buildWallZ(14.0, 0, -11.5, 13.5, -1.5, .36, true);
-buildWallZ(14.0, 0, 20.5, 42.3, 31.0, .36, true);
+function createTable(
+    x,
+    floorY,
+    z
+) {
 
-buildWallX(-15.5, 0, -39.8, -21.0, -30.5, .36, true);
-buildWallX(16.5, 0, -39.8, -21.0, -30.5, .36, true);
-buildWallX(-15.5, 0, 21.0, 39.8, 30.5, .36, true);
-buildWallX(16.5, 0, 21.0, 39.8, 30.5, .36, true);
+    createBox(
+        3,
+        .18,
+        1.5,
 
-/* PARETI CON VERE PORTE PRIMO PIANO */
-buildWallZ(-13.0, FLOOR2_Y, -42.3, -18.5, -28.0, .36, true);
-buildWallZ(-13.0, FLOOR2_Y, 18.5, 42.3, 28.0, .36, true);
+        x,
+        floorY + .82,
+        z,
 
-buildWallZ(13.0, FLOOR2_Y, -42.3, -18.5, -28.0, .36, true);
-buildWallZ(13.0, FLOOR2_Y, 18.5, 42.3, 28.0, .36, true);
+        woodMaterial
+    );
 
-buildWallX(-8.0, FLOOR2_Y, 21.0, 39.8, 29.0, .36, true);
-buildWallX(9.5, FLOOR2_Y, 21.0, 39.8, 29.0, .36, true);
+    for (const sx of [-1,1]) {
 
-/* ARREDI, SCAFFALI, CASSE E 12 ARMADI */
+        for (const sz of [-1,1]) {
 
-function createTableWithLegs(w, topY, d, x, floorY, z) {
-    createBox(w, .12, d, x, floorY + topY - .06, z, woodMaterial, true);
-    const lx = w / 2 - .2;
-    const lz = d / 2 - .2;
-    const legH = topY - .12;
-    for (const sx of [-1, 1]) {
-        for (const sz of [-1, 1]) {
-            createBox(.14, legH, .14, x + sx * lx, floorY + legH / 2, z + sz * lz, darkWoodMaterial, false);
+            createBox(
+                .14,
+                .75,
+                .14,
+
+                x + sx * 1.25,
+                floorY + .38,
+                z + sz * .55,
+
+                darkWoodMaterial,
+                false
+            );
+
         }
+
     }
+
 }
 
-function createBed(w, d, x, floorY, z, mat) {
-    createBox(w, .34, d, x, floorY + .17, z, darkWoodMaterial, true);
-    createBox(w - .26, .24, d - .26, x, floorY + .44, z, mat, false);
-    createBox(.65, .15, .42, x - w * .22, floorY + .6, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .85 }), false);
-    createBox(.65, .15, .42, x + w * .22, floorY + .6, z - d * .32, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: .85 }), false);
-    createBox(w, 1.2, .2, x, floorY + .6, z - d / 2 - .1, darkWoodMaterial, false);
+function createBed(
+    x,
+    floorY,
+    z
+) {
+
+    createBox(
+        3.5,
+        .4,
+        4,
+
+        x,
+        floorY + .2,
+        z,
+
+        darkWoodMaterial
+    );
+
+    createBox(
+        3.2,
+        .25,
+        3.7,
+
+        x,
+        floorY + .52,
+        z,
+
+        fabricMaterial,
+        false
+    );
+
+    createBox(
+        3.5,
+        1.2,
+        .2,
+
+        x,
+        floorY + .6,
+        z - 2,
+
+        darkWoodMaterial,
+        false
+    );
+
 }
 
-function createShelf(w, h, d, x, floorY, z) {
-    createBox(w, h, d, x, floorY + h / 2, z, woodMaterial, true);
-    createBox(w - .16, .08, d + .04, x, floorY + h * .35, z, darkWoodMaterial, false);
-    createBox(w - .16, .08, d + .04, x, floorY + h * .68, z, darkWoodMaterial, false);
+function createShelf(
+    x,
+    floorY,
+    z
+) {
+
+    createBox(
+        3,
+        2.2,
+        .7,
+
+        x,
+        floorY + 1.1,
+        z,
+
+        darkWoodMaterial
+    );
+
 }
 
-function createWardrobe(x, floorY, z, rotY = 0) {
-    const group = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.65, 2.6, 1.05), darkWoodMaterial);
-    body.position.y = 1.3;
-    body.castShadow = true;
-    body.receiveShadow = true;
+/* =====================================================
+   ARMADI
+===================================================== */
 
-    const doorL = new THREE.Mesh(new THREE.BoxGeometry(.76, 2.4, .08), woodMaterial);
-    doorL.position.set(-.39, 1.3, .53);
-    const doorR = new THREE.Mesh(new THREE.BoxGeometry(.76, 2.4, .08), woodMaterial);
-    doorR.position.set(.39, 1.3, .53);
+function createWardrobe(
+    x,
+    floorY,
+    z,
+    rotation = 0
+) {
 
-    const handleL = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), metalMaterial);
-    handleL.position.set(-.08, 1.25, .6);
-    const handleR = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), metalMaterial);
-    handleR.position.set(.08, 1.25, .6);
+    const group =
+        new THREE.Group();
 
-    group.add(body, doorL, doorR, handleL, handleR);
-    group.position.set(x, floorY, z);
-    group.rotation.y = rotY;
+    const body =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                1.7,
+                2.7,
+                1.05
+            ),
+            darkWoodMaterial
+        );
+
+    body.position.y = 1.35;
+
+    const front =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(
+                1.55,
+                2.5,
+                .08
+            ),
+            woodMaterial
+        );
+
+    front.position.set(
+        0,
+        1.35,
+        .55
+    );
+
+    group.add(
+        body,
+        front
+    );
+
+    group.position.set(
+        x,
+        floorY,
+        z
+    );
+
+    group.rotation.y =
+        rotation;
+
     scene.add(group);
 
     collisionBoxes.push({
+
         x,
         z,
-        width: Math.abs(Math.cos(rotY)) > .5 ? 1.65 : 1.05,
-        depth: Math.abs(Math.cos(rotY)) > .5 ? 1.05 : 1.65,
-        minY: floorY,
-        maxY: floorY + 2.6
+
+        width:
+            Math.abs(
+                Math.cos(rotation)
+            ) > .5
+            ? 1.7
+            : 1.05,
+
+        depth:
+            Math.abs(
+                Math.cos(rotation)
+            ) > .5
+            ? 1.05
+            : 1.7,
+
+        minY:
+            floorY,
+
+        maxY:
+            floorY + 2.7
+
     });
 
-    const exitOffset = new THREE.Vector3(0, 0, 1.55).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    const exitOffset =
+        new THREE.Vector3(
+            0,
+            0,
+            1.6
+        );
+
+    exitOffset.applyAxisAngle(
+        new THREE.Vector3(
+            0,
+            1,
+            0
+        ),
+        rotation
+    );
+
     hidingSpots.push({
-        position: new THREE.Vector3(x, floorY, z),
-        exitPosition: new THREE.Vector3(x + exitOffset.x, floorY + playerConfig.height, z + exitOffset.z),
-        insidePosition: new THREE.Vector3(x, floorY + playerConfig.height, z),
-        yaw: rotY
-    });
-}
 
-createWardrobe(-9.0, 0, 40.5, Math.PI);
-createWardrobe(9.0, 0, 40.5, Math.PI);
-createWardrobe(38.5, 0, 0, -Math.PI / 2);
-createWardrobe(-38.5, 0, 0, Math.PI / 2);
-createWardrobe(-38.5, 0, -34.0, Math.PI / 2);
-createWardrobe(38.5, 0, -34.0, -Math.PI / 2);
+        position:
+            new THREE.Vector3(
+                x,
+                floorY + 1,
+                z
+            ),
 
-createWardrobe(-9.0, FLOOR2_Y, -40.5, 0);
-createWardrobe(9.0, FLOOR2_Y, -40.5, 0);
-createWardrobe(38.5, FLOOR2_Y, 0, -Math.PI / 2);
-createWardrobe(-38.5, FLOOR2_Y, 0, Math.PI / 2);
-createWardrobe(-9.0, FLOOR2_Y, 40.5, Math.PI);
-createWardrobe(9.0, FLOOR2_Y, 40.5, Math.PI);
+        inside:
+            new THREE.Vector3(
+                x,
+                floorY + 1.5,
+                z
+            ),
 
-createBox(4.4, .58, 1.2, 0, .29, 9.0, fabricMaterial);
-createBox(4.4, .58, .3, 0, .78, 9.5, fabricMaterial);
-createBox(.65, .34, .55, -1.45, .7, 8.95, cushionMaterial);
-createBox(.65, .34, .55, 1.45, .7, 8.95, cushionMaterial);
-createTableWithLegs(2.4, .5, 1.2, 0, 0, 5.5);
-createBox(3.2, .58, .65, 0, .29, 1.2, woodMaterial);
-createBox(2.3, 1.15, .14, 0, 1.2, 1.2, new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: .25 }));
-createBox(6.4, .03, 5.4, 0, .015, 5.5, new THREE.MeshStandardMaterial({ color: 0x5c1818, roughness: .95 }), false);
+        outside:
+            new THREE.Vector3(
+                x + exitOffset.x,
+                floorY + 1.5,
+                z + exitOffset.z
+            ),
 
-createBox(4.5, .98, 1.6, 27.0, .49, 29.0, woodMaterial);
-createBox(4.6, .08, 1.7, 27.0, 1.02, 29.0, metalMaterial);
-createBox(1.6, 2.3, 1.4, 37.5, 1.15, 38.0, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: .4, metalness: .3 }));
-createTableWithLegs(2.2, .86, 1.2, 22.0, 0, 24.0);
-createShelf(3.2, 2.2, .75, 36.0, 0, 22.0);
+        rotation
 
-createTableWithLegs(4.2, .86, 1.6, -28.0, 0, -30.0);
-createTableWithLegs(4.2, .86, 1.6, 28.0, 0, -30.0);
-createShelf(3.6, 2.3, .8, -22.0, 0, -37.5);
-createShelf(3.6, 2.3, .8, 22.0, 0, -37.5);
-createBox(1.5, 1.2, 1.5, -35.0, .6, -22.0, darkWoodMaterial);
-createBox(1.5, 1.2, 1.5, 35.0, .6, -22.0, darkWoodMaterial);
-
-createBed(3.4, 3.8, -28.0, FLOOR2_Y, -30.0, fabricMaterial);
-createTableWithLegs(3.8, .86, 1.5, 0, FLOOR2_Y, -30.0);
-createBox(3.6, 2.4, .65, 0, FLOOR2_Y + 1.2, -39.5, darkWoodMaterial);
-createShelf(3.4, 2.2, .75, -22.0, FLOOR2_Y, -22.0);
-
-createBed(3.2, 3.6, 28.0, FLOOR2_Y, -30.0, cushionMaterial);
-createTableWithLegs(3.8, .86, 1.5, 27.0, FLOOR2_Y, 28.0);
-createShelf(3.4, 2.2, .75, 22.0, FLOOR2_Y, 22.0);
-createBox(6.4, .03, 5.4, 0, FLOOR2_Y + .015, 26.0, new THREE.MeshStandardMaterial({ color: 0x172554, roughness: .95 }), false);
-createTableWithLegs(2.6, .86, 1.2, 0, FLOOR2_Y, 24.0);
-
-/* 7 OGGETTI NELLA CASA */
-
-const collectibles = [];
-const collected = {
-    key: false,
-    pliers: false,
-    fuse: false,
-    code: false,
-    hammer: false,
-    screw: false,
-    card: false
-};
-
-function createCollectible(type, label, color, x, y, z) {
-    const material = new THREE.MeshStandardMaterial({
-        color,
-        emissive: color,
-        emissiveIntensity: .42,
-        metalness: .5,
-        roughness: .28
     });
 
-    const group = new THREE.Group();
-
-    if (type === 'key') {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(.2, .06, 10, 24), material);
-        const stem = new THREE.Mesh(new THREE.BoxGeometry(.58, .085, .085), material);
-        stem.position.x = .35;
-        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.095, .23, .085), material);
-        tooth.position.set(.6, -.085, 0);
-        group.add(ring, stem, tooth);
-        group.rotation.x = Math.PI / 2;
-    } else if (type === 'pliers') {
-        const armA = new THREE.Mesh(new THREE.BoxGeometry(.13, .8, .1), material);
-        const armB = armA.clone();
-        armA.rotation.z = .27;
-        armB.rotation.z = -.27;
-        armA.position.x = -.1;
-        armB.position.x = .1;
-        group.add(armA, armB);
-    } else if (type === 'fuse') {
-        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .7, 16), material);
-        fuse.rotation.z = Math.PI / 2;
-        group.add(fuse);
-    } else if (type === 'code') {
-        const card = new THREE.Mesh(new THREE.BoxGeometry(.55, .36, .06), material);
-        const stripe = new THREE.Mesh(
-            new THREE.BoxGeometry(.4, .07, .08),
-            new THREE.MeshBasicMaterial({ color: 0xffffff })
-        );
-        stripe.position.y = .06;
-        group.add(card, stripe);
-    } else if (type === 'hammer') {
-        const handle = new THREE.Mesh(new THREE.CylinderGeometry(.045, .055, .72, 10), darkWoodMaterial);
-        const head = new THREE.Mesh(new THREE.BoxGeometry(.36, .16, .16), material);
-        head.position.set(0, .34, 0);
-        group.add(handle, head);
-    } else if (type === 'screw') {
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .52, 10), material);
-        const grip = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .28, 12), material);
-        grip.position.y = -.34;
-        group.add(shaft, grip);
-    } else {
-        const badge = new THREE.Mesh(new THREE.BoxGeometry(.54, .34, .05), material);
-        group.add(badge);
-    }
-
-    group.position.set(x, y, z);
-    group.userData.type = type;
-    group.userData.label = label;
-    group.userData.originalY = y;
-
-    scene.add(group);
-    collectibles.push(group);
 }
 
-createCollectible('key', 'chiave', 0xffcc00, -28.0, 1.25, -30.0);
-createCollectible('pliers', 'pinza', 0xff5533, 28.0, 1.25, -30.0);
-createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.25, -30.0);
-createCollectible('code', 'codice', 0xa855f7, 27.0, FLOOR2_Y + 1.25, 28.0);
-createCollectible('hammer', 'martello', 0xf97316, -35.0, 1.55, -22.0);
-createCollectible('screw', 'cacciavite', 0x22d3ee, 22.0, 1.25, 24.0);
-createCollectible('card', 'carta rossa', 0xf43f5e, 0, FLOOR2_Y + 1.25, 24.0);
+/* arredamento */
 
-/* PORTA D'USCITA */
+createWardrobe(-21,0,-27);
+createWardrobe(21,0,-27);
 
-const exitGroup = new THREE.Group();
-const doorLeaf = new THREE.Mesh(
-    new THREE.BoxGeometry(3.6, 4.0, .38),
-    new THREE.MeshStandardMaterial({ color: 0x331c0e, roughness: .78 })
+createWardrobe(-21,0,26,Math.PI);
+createWardrobe(21,0,26,Math.PI);
+
+createWardrobe(-21,FLOOR2,-27);
+createWardrobe(21,FLOOR2,-27);
+
+createWardrobe(-21,FLOOR2,26,Math.PI);
+createWardrobe(21,FLOOR2,26,Math.PI);
+
+createBed(
+    -21,
+    FLOOR2,
+    -20
 );
-doorLeaf.position.set(0, 2.0, 0);
-exitGroup.add(doorLeaf);
 
-const lockMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, metalness: .6, roughness: .3 });
-const lockBars = [];
-for (let i = 0; i < 4; i++) {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.75, .13, .46), lockMat.clone());
-    bar.position.set(0, .95 + i * .75, 0);
-    exitGroup.add(bar);
-    lockBars.push(bar);
-}
+createBed(
+    21,
+    FLOOR2,
+    -20
+);
 
-exitGroup.position.set(0, 0, -HALF_D + .3);
-scene.add(exitGroup);
-collisionBoxes.push({
-    x: 0,
-    z: -HALF_D + .3,
-    width: 3.6,
-    depth: .38,
-    minY: 0,
-    maxY: 4.0
-});
+createBed(
+    -21,
+    FLOOR2,
+    20
+);
 
-function hasAllItems() {
-    return Object.values(collected).every(Boolean);
-}
+createBed(
+    21,
+    FLOOR2,
+    20
+);
 
-function getFoundCount() {
-    return Object.values(collected).filter(Boolean).length;
-}
+createTable(
+    -21,
+    0,
+    -20
+);
 
-function refreshExitLocks() {
-    const count = getFoundCount();
-    const unlockedCount = Math.floor((count / 7) * 4);
-    for (let i = 0; i < 4; i++) {
-        const open = i < unlockedCount;
-        lockBars[i].material.color.setHex(open ? 0x22c55e : 0xef4444);
-        lockBars[i].material.emissive.setHex(open ? 0x14532d : 0x7f1d1d);
-    }
-}
+createTable(
+    21,
+    0,
+    -20
+);
 
-/* PERSONAGGI 3D */
+createTable(
+    0,
+    0,
+    20
+);
 
-function limbMaterial(color) {
-    return new THREE.MeshStandardMaterial({ color, roughness: .75 });
-}
+createTable(
+    0,
+    FLOOR2,
+    20
+);
 
-function addHumanRig(group, opts) {
-    const {
-        skinColor,
-        shirtColor,
-        pantsColor,
-        hairColor,
-        scale = 1,
-        hasHat = false,
-        hasMegaphone = false
-    } = opts;
+createShelf(
+    -26,
+    0,
+    0
+);
 
-    const rig = new THREE.Group();
-    rig.scale.setScalar(scale);
+createShelf(
+    26,
+    0,
+    0
+);
 
-    const skinMat = limbMaterial(skinColor);
-    const shirtMat = limbMaterial(shirtColor);
-    const pantsMat = limbMaterial(pantsColor);
-    const hairMat = limbMaterial(hairColor);
+createShelf(
+    -26,
+    FLOOR2,
+    0
+);
 
-    const legGeo = new THREE.CylinderGeometry(.11, .09, .78, 12);
-    const leftLeg = new THREE.Mesh(legGeo, pantsMat);
-    leftLeg.position.set(-.16, .39, 0);
-    const rightLeg = new THREE.Mesh(legGeo, pantsMat);
-    rightLeg.position.set(.16, .39, 0);
+createShelf(
+    26,
+    FLOOR2,
+    0
+);
 
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(.28, .24, .76, 16), shirtMat);
-    torso.position.set(0, 1.15, 0);
+/* divano */
 
-    const shoulders = new THREE.Mesh(new THREE.SphereGeometry(.29, 14, 12), shirtMat);
-    shoulders.scale.set(1.15, .45, .75);
-    shoulders.position.set(0, 1.48, 0);
+createBox(
+    5,
+    .6,
+    1.6,
 
-    const armGeo = new THREE.CylinderGeometry(.08, .07, .68, 10);
-    const leftArm = new THREE.Mesh(armGeo, skinMat);
-    leftArm.position.set(-.38, 1.16, 0);
-    leftArm.rotation.z = .12;
+    0,
+    .30,
+    18,
 
-    const rightArm = new THREE.Mesh(armGeo, skinMat);
-    rightArm.position.set(.38, 1.16, 0);
-    rightArm.rotation.z = -.12;
+    fabricMaterial
+);
 
-    const head = new THREE.Mesh(new THREE.SphereGeometry(.24, 18, 16), skinMat);
-    head.position.set(0, 1.82, 0);
+createBox(
+    5,
+    .8,
+    .25,
 
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(.255, 16, 14), hairMat);
-    hair.position.set(0, 1.88, -.03);
-    hair.scale.set(1.02, .95, 1.05);
+    0,
+    .9,
+    18.7,
 
-    const eyeGeo = new THREE.SphereGeometry(.032, 8, 8);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
-    const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeL.position.set(-.085, 1.84, .22);
-    const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeR.position.set(.085, 1.84, .22);
+    fabricMaterial,
+    false
+);
 
-    rig.add(leftLeg, rightLeg, torso, shoulders, leftArm, rightArm, head, hair, eyeL, eyeR);
+/* tappeto */
 
-    if (hasHat) {
-        const brim = new THREE.Mesh(
-            new THREE.CylinderGeometry(.52, .52, .05, 20),
-            new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: .7 })
-        );
-        brim.position.set(0, 2.04, 0);
-        const cone = new THREE.Mesh(
-            new THREE.ConeGeometry(.32, .65, 18),
-            new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: .7 })
-        );
-        cone.position.set(0, 2.36, -.03);
-        cone.rotation.x = -.12;
-        rig.add(brim, cone);
-    }
+createBox(
+    6,
+    .03,
+    5,
 
-    if (hasMegaphone) {
-        const mega = new THREE.Mesh(
-            new THREE.ConeGeometry(.16, .45, 14),
-            new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: .5 })
-        );
-        mega.rotation.x = Math.PI / 2;
-        mega.position.set(.42, 1.32, .28);
-        rig.add(mega);
-    }
+    0,
+    .02,
+    16,
 
-    rig.traverse(obj => {
-        if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-        }
-    });
+    carpetMaterial,
+    false
+);
 
-    group.add(rig);
-    group.userData.leftLeg = leftLeg;
-    group.userData.rightLeg = rightLeg;
-    group.userData.leftArm = leftArm;
-    group.userData.rightArm = rightArm;
-}
+/* =====================================================
+   OGGETTI
+===================================================== */
 
-function createSalvina() {
-    const group = new THREE.Group();
-    addHumanRig(group, {
-        skinColor: 0xd8c3b5,
-        shirtColor: 0x4c1d95,
-        pantsColor: 0x2e1065,
-        hairColor: 0x18181b,
-        scale: 1.02,
-        hasHat: true
-    });
-    group.userData.name = 'Salvina';
-    group.userData.spotText = 'La strega ti ha visto! Scappa prima che ti faccia cadere nella vasca!';
-    group.userData.caughtText = 'La strega ti ha preso e ti ha fatto cadere nella vasca! Hai perso.';
-    group.userData.speed = 3.85;
-    group.userData.view = 12.0;
-    return group;
-}
-
-function createGiovanni() {
-    const group = new THREE.Group();
-    addHumanRig(group, {
-        skinColor: 0xd9a77e,
-        shirtColor: 0xb45309,
-        pantsColor: 0x334155,
-        hairColor: 0x451a03,
-        scale: 1.18
-    });
-    group.userData.name = 'Giovanni';
-    group.userData.spotText = 'Giovanni ti ha visto! Ora ti mangia!';
-    group.userData.caughtText = 'Giovanni ti ha acchiappato e ti ha mangiato! Hai perso.';
-    group.userData.speed = 3.25;
-    group.userData.view = 11.0;
-    return group;
-}
-
-function createSister() {
-    const group = new THREE.Group();
-    addHumanRig(group, {
-        skinColor: 0xd4a37d,
-        shirtColor: 0x7e22ce,
-        pantsColor: 0x1e293b,
-        hairColor: 0x3b2314,
-        scale: 1.0,
-        hasMegaphone: true
-    });
-    group.userData.name = 'La sorella';
-    group.userData.spotText = 'Giada ti ha visto! Ora chiama i genitori!';
-    group.userData.caughtText = 'Giada ti ha preso e ha chiamato i genitori! Hai perso.';
-    group.userData.speed = 3.65;
-    group.userData.view = 11.5;
-    return group;
-}
-
-function createLuna() {
-    const group = new THREE.Group();
-    const fur = limbMaterial(0xd6ad72);
-    const darkFur = limbMaterial(0x68401f);
-
-    const body = new THREE.Mesh(new THREE.BoxGeometry(.65, .42, 1.05), fur);
-    body.position.set(0, .52, 0);
-
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .32, 12), fur);
-    neck.position.set(0, .68, .42);
-    neck.rotation.x = .45;
-
-    const head = new THREE.Mesh(new THREE.SphereGeometry(.26, 16, 14), fur);
-    head.position.set(0, .82, .62);
-
-    const snout = new THREE.Mesh(new THREE.BoxGeometry(.22, .16, .28), darkFur);
-    snout.position.set(0, .76, .84);
-
-    const earL = new THREE.Mesh(new THREE.ConeGeometry(.1, .34, 10), darkFur);
-    earL.position.set(-.18, 1.02, .56);
-    earL.rotation.z = .28;
-
-    const earR = earL.clone();
-    earR.position.x = .18;
-    earR.rotation.z = -.28;
-
-    const tail = new THREE.Mesh(new THREE.CylinderGeometry(.045, .075, .62, 10), fur);
-    tail.position.set(0, .72, -.72);
-    tail.rotation.x = -.6;
-
-    group.add(body, neck, head, snout, earL, earR, tail);
-
-    const legs = [];
-    for (const lx of [-.22, .22]) {
-        for (const lz of [-.35, .35]) {
-            const leg = new THREE.Mesh(new THREE.CylinderGeometry(.065, .07, .44, 10), darkFur);
-            leg.position.set(lx, .22, lz);
-            group.add(leg);
-            legs.push(leg);
-        }
-    }
-
-    group.traverse(obj => {
-        if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-        }
-    });
-
-    group.userData.name = 'Luna';
-    group.userData.spotText = 'Luna ti ha visto! Sta abbaiando e chiama tutti!';
-    group.userData.caughtText = 'Luna ti ha bloccato e ha fatto arrivare tutti! Hai perso.';
-    group.userData.speed = 4.4;
-    group.userData.view = 10.5;
-    group.userData.tail = tail;
-    group.userData.legs = legs;
-    return group;
-}
-
-const allEnemyFactories = [
-    { factory: createSalvina, floorY: 0, waypoints: [
-        { x: -34.0, z: -32.0 }, { x: -20.0, z: -32.0 }, { x: -8.0, z: -10.0 },
-        { x: -8.0, z: 24.0 }, { x: -22.0, z: 34.0 }, { x: -34.0, z: 10.0 }
-    ]},
-    { factory: createGiovanni, floorY: 0, waypoints: [
-        { x: 34.0, z: 32.0 }, { x: 20.0, z: 32.0 }, { x: 8.0, z: 12.0 },
-        { x: 8.0, z: -22.0 }, { x: 22.0, z: -34.0 }, { x: 34.0, z: -10.0 }
-    ]},
-    { factory: createSister, floorY: FLOOR2_Y, waypoints: [
-        { x: -8.0, z: -32.0 }, { x: 8.0, z: -32.0 }, { x: 8.0, z: 0.0 },
-        { x: 8.0, z: 32.0 }, { x: -8.0, z: 32.0 }, { x: -8.0, z: 0.0 }
-    ]},
-    { factory: createLuna, floorY: FLOOR2_Y, waypoints: [
-        { x: 34.0, z: 30.0 }, { x: 19.0, z: 30.0 }, { x: 19.0, z: 0.0 },
-        { x: 19.0, z: -30.0 }, { x: 34.0, z: -30.0 }, { x: 34.0, z: 0.0 }
-    ]}
+const itemNames = [
+    "chiave",
+    "pinza",
+    "fusibile",
+    "codice",
+    "martello",
+    "cacciavite",
+    "carta rossa"
 ];
+
+const collected =
+    Array(7).fill(false);
+
+const itemPositions = [
+
+    [-21,1,-20],
+
+    [21,1,-20],
+
+    [-21,FLOOR2+1,20],
+
+    [21,FLOOR2+1,20],
+
+    [-26,1,0],
+
+    [26,FLOOR2+1,0],
+
+    [0,FLOOR2+1,20]
+
+];
+
+const itemColors = [
+
+    0xffcc33,
+    0xef4444,
+    0x38bdf8,
+    0xa855f7,
+    0xf97316,
+    0x22d3ee,
+    0xe11d48
+
+];
+
+itemPositions.forEach(
+    (position,index) => {
+
+        const mesh =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(
+                    .4,
+                    .4,
+                    .4
+                ),
+                new THREE.MeshStandardMaterial({
+
+                    color:
+                        itemColors[index],
+
+                    emissive:
+                        itemColors[index],
+
+                    emissiveIntensity:
+                        .25
+
+                })
+            );
+
+        mesh.position.set(
+            ...position
+        );
+
+        mesh.userData.index =
+            index;
+
+        mesh.userData.originalY =
+            position[1];
+
+        scene.add(mesh);
+
+        collectibles.push(mesh);
+
+    }
+);
+
+/* =====================================================
+   PORTONE USCITA
+===================================================== */
+
+const exitDoor =
+    createBox(
+        3.7,
+        4,
+        .32,
+
+        0,
+        2,
+        -HOUSE_D + .3,
+
+        darkWoodMaterial,
+        true
+    );
+
+const lockBars = [];
+
+for (
+    let i = 0;
+    i < 4;
+    i++
+) {
+
+    const bar =
+        createBox(
+            3.9,
+            .13,
+            .42,
+
+            0,
+            .9 + i * .75,
+            -HOUSE_D + .08,
+
+            new THREE.MeshStandardMaterial({
+                color: 0xef4444,
+                emissive: 0x551111
+            }),
+
+            false
+        );
+
+    lockBars.push(bar);
+
+}
+
+/* =====================================================
+   NEMICI
+===================================================== */
 
 const enemies = [];
 
-function spawnEnemiesForSelection() {
-    enemies.forEach(e => scene.remove(e));
-    enemies.length = 0;
+function createEnemy(
+    x,
+    floorY,
+    z,
+    color,
+    speed
+) {
 
-    allEnemyFactories.forEach(cfg => {
-        const enemy = cfg.factory();
-        if (enemy.userData.name === selectedCharacter) return;
+    const group =
+        new THREE.Group();
 
-        const start = cfg.waypoints[0];
-        enemy.position.set(start.x, cfg.floorY, start.z);
-        enemy.userData.floorY = cfg.floorY;
-        enemy.userData.waypoints = cfg.waypoints.map(p => new THREE.Vector3(p.x, cfg.floorY, p.z));
-        enemy.userData.wpIndex = 1 % cfg.waypoints.length;
-        enemy.userData.lastSeen = new THREE.Vector3(start.x, cfg.floorY, start.z);
-        enemy.userData.state = 'patrol';
-        enemy.userData.alerted = false;
-        enemy.userData.stuckTimer = 0;
+    const body =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(
+                .28,
+                .34,
+                1.35,
+                12
+            ),
+            material(color)
+        );
 
-        scene.add(enemy);
-        enemies.push(enemy);
-    });
+    body.position.y = .9;
+
+    const head =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(
+                .25,
+                14,
+                12
+            ),
+            material(0xd0a47f)
+        );
+
+    head.position.y =
+        1.72;
+
+    group.add(
+        body,
+        head
+    );
+
+    group.position.set(
+        x,
+        floorY,
+        z
+    );
+
+    group.userData = {
+
+        speed,
+
+        floorY,
+
+        home:
+            new THREE.Vector3(
+                x,
+                floorY,
+                z
+            ),
+
+        phase:
+            Math.random() * 10
+
+    };
+
+    scene.add(group);
+
+    enemies.push(group);
+
 }
 
-/* STATO PARTITA */
+createEnemy(
+    -22,0,-25,
+    0x4c1d95,
+    2.5
+);
 
-const pressedKeys = {};
+createEnemy(
+    22,0,24,
+    0xb45309,
+    2.8
+);
+
+createEnemy(
+    -20,FLOOR2,22,
+    0x7e22ce,
+    2.7
+);
+
+createEnemy(
+    21,FLOOR2,-22,
+    0x9a6b35,
+    3.0
+);
+
+/* =====================================================
+   STATO GIOCO
+===================================================== */
 
 let gameStarted = false;
 let gameEnded = false;
-let isHidden = false;
-let currentHidingSpot = null;
 
-let stamina = 100;
-let interactionTarget = null;
-let interactionObject = null;
+let hidden = false;
+let hidingSpot = null;
+
+let interaction = null;
 
 let yawAngle = 0;
 let pitchAngle = 0;
 
 let mobileX = 0;
 let mobileY = 0;
+
 let mobileRunning = false;
 
-let movementTouchId = null;
-let lookTouchId = null;
-let previousLookX = 0;
-let previousLookY = 0;
+let stamina = 100;
 
-let messageTimer = null;
-let stepTimer = 0;
-let bobPhase = 0;
-const clock = new THREE.Clock();
+const keys = {};
 
-/* COLLISIONI */
+const clock =
+    new THREE.Clock();
 
-function collides(x, z, footY = 0) {
-    const radius = selectedCharacter === 'Luna' ? .28 : .4;
+/* =====================================================
+   COLLISIONI
+===================================================== */
 
-    if (x < -HALF_W + .7 || x > HALF_W - .7 || z < -HALF_D + .7 || z > HALF_D - .7) {
+function getPlayerFootY() {
+
+    return (
+        yawObject.position.y -
+        playerConfig[
+            selectedCharacter
+        ].height
+    );
+
+}
+
+function collides(
+    x,
+    z,
+    footY
+) {
+
+    if (
+        x < -HOUSE_W + .6 ||
+        x > HOUSE_W - .6 ||
+        z < -HOUSE_D + .6 ||
+        z > HOUSE_D - .6
+    ) {
         return true;
     }
 
-    const onStair =
-        x >= STAIR_MIN_X - .5
-        && x <= STAIR_MAX_X + .5
-        && z >= STAIR_MIN_Z - .5
-        && z <= STAIR_MAX_Z + .5;
+    /* non bloccare la scala */
 
-    for (const obstacle of collisionBoxes) {
-        if (onStair && obstacle.maxY <= FLOOR2_Y + .25 && obstacle.minY >= FLOOR2_Y - .5) {
-            continue;
-        }
+    const onStairs =
 
-        const withinHeight = footY + .65 >= obstacle.minY && footY <= obstacle.maxY - .05;
-        if (!withinHeight) {
-            continue;
-        }
+        x >= STAIR_X_MIN &&
+        x <= STAIR_X_MAX &&
+        z >= STAIR_Z_MIN &&
+        z <= STAIR_Z_MAX;
+
+    for (
+        const obstacle
+        of collisionBoxes
+    ) {
 
         if (
-            x > obstacle.x - obstacle.width / 2 - radius
-            && x < obstacle.x + obstacle.width / 2 + radius
-            && z > obstacle.z - obstacle.depth / 2 - radius
-            && z < obstacle.z + obstacle.depth / 2 + radius
+            onStairs &&
+            obstacle.minY >
+            FLOOR2 - .5
         ) {
-            return true;
+            continue;
         }
+
+        const heightMatch =
+
+            footY + .65 >=
+            obstacle.minY &&
+
+            footY <=
+            obstacle.maxY - .03;
+
+        if (!heightMatch)
+            continue;
+
+        if (
+
+            x >
+            obstacle.x -
+            obstacle.width / 2 -
+            .38 &&
+
+            x <
+            obstacle.x +
+            obstacle.width / 2 +
+            .38 &&
+
+            z >
+            obstacle.z -
+            obstacle.depth / 2 -
+            .38 &&
+
+            z <
+            obstacle.z +
+            obstacle.depth / 2 +
+            .38
+
+        ) {
+
+            return true;
+
+        }
+
     }
 
     return false;
+
 }
 
-/* LINEA DI VISTA */
+/* =====================================================
+   ALTEZZA SCALA
+===================================================== */
 
-function hasLineOfSight(fromPos, toPos, floorY) {
-    const steps = 14;
-    for (let i = 1; i < steps; i++) {
-        const t = i / steps;
-        const sx = fromPos.x + (toPos.x - fromPos.x) * t;
-        const sz = fromPos.z + (toPos.z - fromPos.z) * t;
+function floorHeight(
+    x,
+    z,
+    current
+) {
 
-        for (const obstacle of collisionBoxes) {
-            if (obstacle.maxY - obstacle.minY < 2.2) continue;
-            const withinFloor = floorY + 1.2 >= obstacle.minY && floorY + 1.2 <= obstacle.maxY;
-            if (!withinFloor) continue;
+    if (
 
-            if (
-                sx > obstacle.x - obstacle.width / 2
-                && sx < obstacle.x + obstacle.width / 2
-                && sz > obstacle.z - obstacle.depth / 2
-                && sz < obstacle.z + obstacle.depth / 2
-            ) {
-                return false;
-            }
-        }
+        x >= STAIR_X_MIN &&
+        x <= STAIR_X_MAX &&
+
+        z >= STAIR_Z_MIN &&
+        z <= STAIR_Z_MAX
+
+    ) {
+
+        const progress =
+            THREE.MathUtils.clamp(
+
+                (
+                    STAIR_Z_MAX -
+                    z
+                ) /
+
+                (
+                    STAIR_Z_MAX -
+                    STAIR_Z_MIN
+                ),
+
+                0,
+                1
+
+            );
+
+        return (
+            progress *
+            FLOOR2
+        );
+
     }
-    return true;
+
+    return (
+        current >
+        FLOOR2 / 2
+        ? FLOOR2
+        : 0
+    );
+
 }
 
-/* HUD E FEEDBACK */
+/* =====================================================
+   MESSAGGI
+===================================================== */
+
+let messageTimer;
 
 function showMessage(text) {
-    messageBox.textContent = text;
-    messageBox.style.display = 'block';
-    clearTimeout(messageTimer);
-    messageTimer = setTimeout(() => {
-        messageBox.style.display = 'none';
-    }, 2400);
+
+    $("message").textContent =
+        text;
+
+    $("message").style.display =
+        "block";
+
+    clearTimeout(
+        messageTimer
+    );
+
+    messageTimer =
+        setTimeout(() => {
+
+            $("message").style.display =
+                "none";
+
+        },2200);
+
 }
 
-function updateInventory() {
-    Object.keys(collected).forEach(type => {
-        statusEls[type].textContent = collected[type] ? 'Sì' : 'No';
-    });
-    foundCountEl.textContent = String(getFoundCount());
-    refreshExitLocks();
+/* =====================================================
+   FINE PARTITA
+===================================================== */
+
+function finishGame(
+    win,
+    text
+) {
+
+    if (gameEnded)
+        return;
+
+    gameEnded = true;
+
+    $("endTitle").textContent =
+        win
+        ? "SEI FUGGITO!"
+        : "SEI STATO PRESO!";
+
+    $("endText").textContent =
+        text;
+
+    $("endScreen").style.display =
+        "flex";
+
+    if (
+        document.pointerLockElement
+    ) {
+
+        document.exitPointerLock();
+
+    }
+
 }
 
-/* AVVIO E INPUT */
-
-document.getElementById('startButton').addEventListener('click', () => {
-    initAudio();
-    playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
-    yawObject.position.set(0, playerConfig.height, 36.0);
-    yawAngle = 0;
-    pitchAngle = 0;
-    spawnEnemiesForSelection();
-
-    if (isTouch) {
-        tryFullscreenLandscape();
-    }
-    startScreen.style.display = 'none';
-    gameStarted = true;
-    if (!isTouch) {
-        renderer.domElement.requestPointerLock();
-    }
-});
-
-document.getElementById('restartButton').addEventListener('click', () => {
-    location.reload();
-});
-
-renderer.domElement.addEventListener('click', () => {
-    if (gameStarted && !gameEnded && !isTouch) {
-        renderer.domElement.requestPointerLock();
-    }
-});
-
-document.addEventListener('mousemove', event => {
-    if (document.pointerLockElement !== renderer.domElement) return;
-    yawAngle -= event.movementX * .0024;
-    pitchAngle -= event.movementY * .0022;
-    pitchAngle = THREE.MathUtils.clamp(pitchAngle, -1.35, 1.35);
-});
-
-document.addEventListener('keydown', event => {
-    pressedKeys[event.code] = true;
-    if (event.code === 'KeyE' && (interactionTarget || isHidden)) {
-        interact();
-    }
-    if (event.code === 'Escape') {
-        location.reload();
-    }
-});
-
-document.addEventListener('keyup', event => {
-    pressedKeys[event.code] = false;
-});
-
-/* TOUCH CONTROLS */
-
-const moveZone = document.getElementById('moveZone');
-const stick = document.getElementById('stick');
-const lookZone = document.getElementById('lookZone');
-const runButton = document.getElementById('runButton');
-
-function resetStick() {
-    mobileX = 0;
-    mobileY = 0;
-    stick.style.transform = 'translate(0,0)';
-}
-
-function updateStick(touch) {
-    const rect = moveZone.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    let x = touch.clientX - centerX;
-    let y = touch.clientY - centerY;
-    const distance = Math.hypot(x, y);
-    const maximum = 38;
-
-    if (distance > maximum) {
-        x = x / distance * maximum;
-        y = y / distance * maximum;
-    }
-
-    mobileX = x / maximum;
-    mobileY = y / maximum;
-    stick.style.transform = `translate(${x}px,${y}px)`;
-}
-
-moveZone.addEventListener('touchstart', e => {
-    e.preventDefault();
-    const touch = e.changedTouches[0];
-    movementTouchId = touch.identifier;
-    updateStick(touch);
-}, { passive: false });
-
-moveZone.addEventListener('touchmove', e => {
-    e.preventDefault();
-    for (const touch of e.changedTouches) {
-        if (touch.identifier === movementTouchId) updateStick(touch);
-    }
-}, { passive: false });
-
-moveZone.addEventListener('touchend', e => {
-    for (const touch of e.changedTouches) {
-        if (touch.identifier === movementTouchId) {
-            movementTouchId = null;
-            resetStick();
-        }
-    }
-});
-
-lookZone.addEventListener('touchstart', e => {
-    e.preventDefault();
-    const touch = e.changedTouches[0];
-    lookTouchId = touch.identifier;
-    previousLookX = touch.clientX;
-    previousLookY = touch.clientY;
-}, { passive: false });
-
-lookZone.addEventListener('touchmove', e => {
-    e.preventDefault();
-    for (const touch of e.changedTouches) {
-        if (touch.identifier !== lookTouchId) continue;
-        const dx = touch.clientX - previousLookX;
-        const dy = touch.clientY - previousLookY;
-        yawAngle -= dx * .0058;
-        pitchAngle -= dy * .0048;
-        pitchAngle = THREE.MathUtils.clamp(pitchAngle, -1.35, 1.35);
-        previousLookX = touch.clientX;
-        previousLookY = touch.clientY;
-    }
-}, { passive: false });
-
-lookZone.addEventListener('touchend', e => {
-    for (const touch of e.changedTouches) {
-        if (touch.identifier === lookTouchId) lookTouchId = null;
-    }
-});
-
-runButton.addEventListener('touchstart', e => {
-    e.preventDefault();
-    e.stopPropagation();
-    mobileRunning = true;
-}, { passive: false });
-
-runButton.addEventListener('touchend', e => {
-    e.preventDefault();
-    mobileRunning = false;
-}, { passive: false });
-
-useButton.addEventListener('touchstart', e => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (interactionTarget || isHidden) {
-        interact();
-    }
-}, { passive: false });
-
-document.getElementById('quitButton').addEventListener('touchstart', e => {
-    e.preventDefault();
-    location.reload();
-}, { passive: false });
-
-/* INTERAZIONE */
+/* =====================================================
+   INTERAZIONE
+===================================================== */
 
 function interact() {
-    if (isHidden && currentHidingSpot) {
-        isHidden = false;
-        yawObject.position.copy(currentHidingSpot.exitPosition);
-        hiddenBanner.style.display = 'none';
-        playDoorSound(false);
-        showMessage('Sei uscito dall\'armadio.');
-        currentHidingSpot = null;
+
+    if (hidden) {
+
+        hidden = false;
+
+        yawObject.position.copy(
+            hidingSpot.outside
+        );
+
+        hidingSpot = null;
+
+        showMessage(
+            "Sei uscito dall'armadio."
+        );
+
         return;
+
     }
 
-    if (interactionTarget === 'wardrobe' && interactionObject) {
-        isHidden = true;
-        currentHidingSpot = interactionObject;
-        yawObject.position.copy(interactionObject.insidePosition);
-        yawAngle = interactionObject.yaw;
-        pitchAngle = 0;
-        hiddenBanner.style.display = 'block';
-        playDoorSound(false);
-        showMessage('Sei nascosto! I nemici non possono prenderti.');
+    if (!interaction)
         return;
+
+    /* PORTA */
+
+    if (
+        interaction.type ===
+        "door"
+    ) {
+
+        const door =
+            interaction.object;
+
+        setDoorState(
+            door,
+            !door.open
+        );
+
+        showMessage(
+            door.open
+            ? "Porta aperta."
+            : "Porta chiusa."
+        );
+
+        return;
+
     }
 
-    if (interactionTarget === 'door' && interactionObject) {
-        const nextOpen = !interactionObject.isOpen;
-        setDoorState(interactionObject, nextOpen);
-        playDoorSound(nextOpen);
-        showMessage(nextOpen ? 'Porta aperta.' : 'Porta chiusa.');
+    /* OGGETTO */
+
+    if (
+        interaction.type ===
+        "item"
+    ) {
+
+        const object =
+            interaction.object;
+
+        const index =
+            object.userData.index;
+
+        collected[index] =
+            true;
+
+        object.visible =
+            false;
+
+        $(
+            "item" + index
+        ).textContent =
+            "Sì";
+
+        const count =
+            collected
+            .filter(Boolean)
+            .length;
+
+        $("foundCount").textContent =
+            count;
+
+        const unlocked =
+            Math.floor(
+                count / 7 * 4
+            );
+
+        lockBars.forEach(
+            (bar,index) => {
+
+                bar.material.color.setHex(
+                    index < unlocked
+                    ? 0x22c55e
+                    : 0xef4444
+                );
+
+            }
+        );
+
+        showMessage(
+            "Hai trovato: " +
+            itemNames[index] +
+            " (" +
+            count +
+            "/7)"
+        );
+
         return;
+
     }
 
-    if (interactionTarget === 'collectible' && interactionObject) {
-        const type = interactionObject.userData.type;
-        const label = interactionObject.userData.label;
-        collected[type] = true;
-        interactionObject.visible = false;
-        playPickupSound();
-        updateInventory();
-        showMessage('Hai trovato: ' + label + ' (' + getFoundCount() + '/7).');
+    /* ARMADIO */
+
+    if (
+        interaction.type ===
+        "wardrobe"
+    ) {
+
+        hidden = true;
+
+        hidingSpot =
+            interaction.object;
+
+        yawObject.position.copy(
+            hidingSpot.inside
+        );
+
+        showMessage(
+            "Sei nascosto nell'armadio."
+        );
+
         return;
+
     }
 
-    if (interactionTarget === 'exit') {
-        if (hasAllItems()) {
-            playPickupSound();
-            finishGame(true, 'Hai raccolto tutti i 7 oggetti, sbloccato la porta e completato la fuga!');
+    /* USCITA */
+
+    if (
+        interaction.type ===
+        "exit"
+    ) {
+
+        if (
+            collected.every(Boolean)
+        ) {
+
+            finishGame(
+                true,
+                "Hai raccolto tutti i 7 oggetti e sei riuscito a fuggire dalla villa!"
+            );
+
         } else {
-            const labels = {
-                key: 'chiave',
-                pliers: 'pinza',
-                fuse: 'fusibile',
-                code: 'codice',
-                hammer: 'martello',
-                screw: 'cacciavite',
-                card: 'carta rossa'
-            };
-            const missing = Object.keys(collected)
-                .filter(k => !collected[k])
-                .map(k => labels[k]);
-            playDoorSound(false);
-            showMessage('Porta bloccata (' + getFoundCount() + '/7)! Mancano: ' + missing.join(', ') + '.');
+
+            const missing =
+                7 -
+                collected
+                .filter(Boolean)
+                .length;
+
+            showMessage(
+                "Il portone è ancora bloccato. Mancano " +
+                missing +
+                " oggetti."
+            );
+
         }
+
     }
+
 }
 
-/* SCONFITTA / VITTORIA */
+/* =====================================================
+   INTERAZIONI VICINE
+===================================================== */
 
-function finishGame(win, text) {
-    if (gameEnded) return;
-    gameEnded = true;
-    dangerBox.style.display = 'none';
-    if (document.pointerLockElement) {
-        document.exitPointerLock();
+function updateInteractions() {
+
+    if (hidden) {
+
+        interaction = {
+            type:
+                "hidden"
+        };
+
+        $("useButton").textContent =
+            "ESCI";
+
+        return;
+
     }
-    document.getElementById('endTitle').textContent = win ? 'SEI FUGGITO!' : 'SEI STATO PRESO!';
-    document.getElementById('endText').textContent = text;
-    endScreen.style.display = 'flex';
+
+    interaction = null;
+
+    let closest = 2.5;
+
+    /* oggetti */
+
+    for (
+        const object
+        of collectibles
+    ) {
+
+        if (!object.visible)
+            continue;
+
+        const distance =
+            yawObject.position
+            .distanceTo(
+                object.position
+            );
+
+        if (
+            distance < closest
+        ) {
+
+            closest =
+                distance;
+
+            interaction = {
+
+                type:
+                    "item",
+
+                object
+
+            };
+
+        }
+
+    }
+
+    /* porte */
+
+    for (
+        const door
+        of doors
+    ) {
+
+        const distance =
+            yawObject.position
+            .distanceTo(
+                door.position
+            );
+
+        if (
+            distance < closest
+        ) {
+
+            closest =
+                distance;
+
+            interaction = {
+
+                type:
+                    "door",
+
+                object:
+                    door
+
+            };
+
+        }
+
+    }
+
+    /* armadi */
+
+    for (
+        const spot
+        of hidingSpots
+    ) {
+
+        const distance =
+            yawObject.position
+            .distanceTo(
+                spot.position
+            );
+
+        if (
+            distance < closest
+        ) {
+
+            closest =
+                distance;
+
+            interaction = {
+
+                type:
+                    "wardrobe",
+
+                object:
+                    spot
+
+            };
+
+        }
+
+    }
+
+    /* portone */
+
+    const exitDistance =
+        Math.hypot(
+
+            yawObject.position.x,
+
+            yawObject.position.z +
+            HOUSE_D
+
+        );
+
+    if (
+        exitDistance < 2.8
+    ) {
+
+        interaction = {
+            type:
+                "exit"
+        };
+
+    }
+
+    if (
+        interaction &&
+        !isTouch
+    ) {
+
+        $("prompt").style.display =
+            "block";
+
+    } else {
+
+        $("prompt").style.display =
+            "none";
+
+    }
+
+    if (!interaction) {
+
+        $("useButton").textContent =
+            "USA";
+
+        $("useButton").style.opacity =
+            ".45";
+
+        return;
+
+    }
+
+    $("useButton").style.opacity =
+        "1";
+
+    if (
+        interaction.type ===
+        "item"
+    ) {
+
+        $("prompt").textContent =
+            "E - RACCOGLI";
+
+        $("useButton").textContent =
+            "PRENDI";
+
+    }
+
+    if (
+        interaction.type ===
+        "door"
+    ) {
+
+        const open =
+            interaction.object.open;
+
+        $("prompt").textContent =
+            open
+            ? "E - CHIUDI PORTA"
+            : "E - APRI PORTA";
+
+        $("useButton").textContent =
+            open
+            ? "CHIUDI"
+            : "APRI";
+
+    }
+
+    if (
+        interaction.type ===
+        "wardrobe"
+    ) {
+
+        $("prompt").textContent =
+            "E - NASCONDITI";
+
+        $("useButton").textContent =
+            "NASCONDI";
+
+    }
+
+    if (
+        interaction.type ===
+        "exit"
+    ) {
+
+        $("prompt").textContent =
+            "E - APRI PORTONE";
+
+        $("useButton").textContent =
+            "APRI";
+
+    }
+
 }
 
-function capturePlayer(enemy) {
-    if (!gameStarted || gameEnded || isHidden) return;
-    playCaughtSound();
-    finishGame(false, enemy.userData.caughtText);
-}
-
-/* MOVIMENTO GIOCATORE */
+/* =====================================================
+   MOVIMENTO
+===================================================== */
 
 function updatePlayer(delta) {
-    if (!gameStarted || gameEnded) return;
 
-    yawObject.rotation.y = yawAngle;
-    pitchObject.rotation.x = pitchAngle;
+    yawObject.rotation.y =
+        yawAngle;
 
-    if (isHidden) {
-        stamina = Math.min(100, stamina + playerConfig.recovery * delta);
-        staminaFill.style.width = stamina + '%';
+    pitchObject.rotation.x =
+        pitchAngle;
+
+    if (hidden)
         return;
-    }
 
     let forward = 0;
     let right = 0;
 
-    if (pressedKeys.KeyW || pressedKeys.ArrowUp) forward += 1;
-    if (pressedKeys.KeyS || pressedKeys.ArrowDown) forward -= 1;
-    if (pressedKeys.KeyD || pressedKeys.ArrowRight) right += 1;
-    if (pressedKeys.KeyA || pressedKeys.ArrowLeft) right -= 1;
+    if (
+        keys.KeyW ||
+        keys.ArrowUp
+    )
+        forward++;
+
+    if (
+        keys.KeyS ||
+        keys.ArrowDown
+    )
+        forward--;
+
+    if (
+        keys.KeyD ||
+        keys.ArrowRight
+    )
+        right++;
+
+    if (
+        keys.KeyA ||
+        keys.ArrowLeft
+    )
+        right--;
 
     if (isTouch) {
-        forward += -mobileY;
-        right += mobileX;
+
+        forward +=
+            -mobileY;
+
+        right +=
+            mobileX;
+
     }
 
-    const moving = Math.abs(forward) > .05 || Math.abs(right) > .05;
+    if (
+        Math.hypot(
+            forward,
+            right
+        ) < .05
+    )
+        return;
+
+    const length =
+        Math.max(
+            1,
+            Math.hypot(
+                forward,
+                right
+            )
+        );
+
+    forward /= length;
+    right /= length;
+
     const running =
-        moving
-        && (pressedKeys.ShiftLeft || pressedKeys.ShiftRight || mobileRunning)
-        && stamina > 0;
+        (
+            keys.ShiftLeft ||
+            keys.ShiftRight ||
+            mobileRunning
+        ) &&
+        stamina > 0;
 
-    const speed = running ? playerConfig.run : playerConfig.walk;
+    const configuration =
+        playerConfig[
+            selectedCharacter
+        ];
 
-    if (running) {
-        stamina -= playerConfig.staminaUse * delta;
-    } else {
-        stamina += playerConfig.recovery * delta;
-    }
+    const speed =
+        running
+        ? configuration.run
+        : configuration.walk;
 
-    stamina = THREE.MathUtils.clamp(stamina, 0, 100);
-    staminaFill.style.width = stamina + '%';
+    stamina +=
+        (
+            running
+            ? -18
+            : 14
+        ) *
+        delta;
 
-    const currentFootY = yawObject.position.y - playerConfig.height;
-
-    if (!moving) {
-        bobPhase = 0;
-        camera.position.y = THREE.MathUtils.lerp(camera.position.y, 0, .15);
-        return;
-    }
-
-    const length = Math.hypot(forward, right);
-    if (length > 1) {
-        forward /= length;
-        right /= length;
-    }
-
-    const forwardVector = new THREE.Vector3(-Math.sin(yawAngle), 0, -Math.cos(yawAngle));
-    const rightVector = new THREE.Vector3(Math.cos(yawAngle), 0, -Math.sin(yawAngle));
-
-    const movement = forwardVector
-        .multiplyScalar(forward)
-        .add(rightVector.multiplyScalar(right))
-        .multiplyScalar(speed * delta);
-
-    const nextX = yawObject.position.x + movement.x;
-    const nextZ = yawObject.position.z + movement.z;
-
-    if (!collides(nextX, yawObject.position.z, currentFootY)) {
-        yawObject.position.x = nextX;
-    }
-    if (!collides(yawObject.position.x, nextZ, currentFootY)) {
-        yawObject.position.z = nextZ;
-    }
-
-    const targetFootY = getFloorHeightAt(yawObject.position.x, yawObject.position.z, currentFootY);
-    yawObject.position.y = targetFootY + playerConfig.height;
-
-    bobPhase += delta * (running ? 14 : 9);
-    camera.position.y = Math.sin(bobPhase) * (running ? .055 : .03);
-
-    stepTimer -= delta;
-    if (stepTimer <= 0) {
-        playFootstep(running);
-        stepTimer = running ? .32 : .48;
-    }
-}
-
-/* RILEVAMENTO INTERAZIONI */
-
-function updateInteractions() {
-    if (isHidden) {
-        interactionTarget = 'wardrobe';
-        interactionBox.textContent = 'E - Esci dall\'armadio';
-        interactionBox.style.display = !isTouch ? 'block' : 'none';
-        useButton.textContent = 'ESCI';
-        useButton.style.opacity = '1';
-        useButton.style.transform = 'scale(1.06)';
-        return;
-    }
-
-    interactionTarget = null;
-    interactionObject = null;
-
-    for (const object of collectibles) {
-        if (object.visible && yawObject.position.distanceTo(object.position) < 2.35) {
-            interactionTarget = 'collectible';
-            interactionObject = object;
-            interactionBox.textContent = 'E - Raccogli ' + object.userData.label;
-            useButton.textContent = 'PRENDI';
-        }
-    }
-
-    if (!interactionTarget) {
-        for (const spot of hidingSpots) {
-            if (yawObject.position.distanceTo(spot.insidePosition) < 2.35) {
-                interactionTarget = 'wardrobe';
-                interactionObject = spot;
-                interactionBox.textContent = 'E - Nasconditi nell\'armadio';
-                useButton.textContent = 'NASCONDI';
-                break;
-            }
-        }
-    }
-
-    if (!interactionTarget) {
-        for (const door of interiorDoors) {
-            if (yawObject.position.distanceTo(door.interactPos) < 2.35) {
-                interactionTarget = 'door';
-                interactionObject = door;
-                interactionBox.textContent = door.isOpen ? 'E - Chiudi porta' : 'E - Apri porta';
-                useButton.textContent = door.isOpen ? 'CHIUDI' : 'APRI';
-                break;
-            }
-        }
-    }
-
-    if (!interactionTarget && yawObject.position.distanceTo(exitGroup.position) < 2.7) {
-        interactionTarget = 'exit';
-        interactionObject = exitGroup;
-        interactionBox.textContent = 'E - Apri la porta';
-        useButton.textContent = 'APRI';
-    }
-
-    if (!interactionTarget) {
-        useButton.textContent = 'USA';
-    }
-
-    interactionBox.style.display = interactionTarget && !isTouch ? 'block' : 'none';
-    useButton.style.opacity = interactionTarget ? '1' : '.45';
-    useButton.style.transform = interactionTarget ? 'scale(1.06)' : 'scale(1)';
-}
-
-/* IA NEMICI E CATTURA AFFIDABILE */
-
-function updateEnemies(delta, playerRunning, playerMoving) {
-    if (!gameStarted || gameEnded) {
-        dangerBox.style.display = 'none';
-        return;
-    }
-
-    let activeSpotter = null;
-    const playerFootY = yawObject.position.y - playerConfig.height;
-
-    for (const enemy of enemies) {
-        const floorY = enemy.userData.floorY;
-        const floorDiff = Math.abs(floorY - playerFootY);
-        const sameFloor = floorDiff < 2.1;
-        const horizDist = Math.hypot(
-            enemy.position.x - yawObject.position.x,
-            enemy.position.z - yawObject.position.z
+    stamina =
+        THREE.MathUtils.clamp(
+            stamina,
+            0,
+            100
         );
 
-        const soundRange = playerMoving
-            ? (playerRunning ? 16.0 : 9.0) * playerConfig.noise
-            : 2.5 * playerConfig.noise;
+    const moveX =
+        (
+            -Math.sin(yawAngle) *
+            forward
+            +
+            Math.cos(yawAngle) *
+            right
+        ) *
+        speed *
+        delta;
 
-        const canHear = !isHidden && sameFloor && horizDist < soundRange;
-        const canSee =
-            !isHidden
-            && sameFloor
-            && horizDist < enemy.userData.view
-            && hasLineOfSight(enemy.position, yawObject.position, floorY);
+    const moveZ =
+        (
+            -Math.cos(yawAngle) *
+            forward
+            -
+            Math.sin(yawAngle) *
+            right
+        ) *
+        speed *
+        delta;
 
-        if (canSee) {
-            if (!enemy.userData.alerted) {
-                playAlertSound();
-                enemy.userData.alerted = true;
-            }
-            enemy.userData.state = 'chase';
-            enemy.userData.lastSeen.copy(yawObject.position);
-            if (!activeSpotter || horizDist < activeSpotter.dist) {
-                activeSpotter = { enemy, dist: horizDist };
-            }
-        } else {
-            if (enemy.userData.state === 'chase') {
-                enemy.userData.state = 'search';
-            }
-            enemy.userData.alerted = false;
-            if (canHear && enemy.userData.state === 'patrol') {
-                enemy.userData.state = 'search';
-                enemy.userData.lastSeen.copy(yawObject.position);
-            }
-        }
+    const currentFloor =
+        getPlayerFootY();
 
-        let target;
-        let speed;
+    /* movimento X */
 
-        if (enemy.userData.state === 'chase') {
-            target = yawObject.position.clone();
-            speed = enemy.userData.speed;
-        } else if (enemy.userData.state === 'search') {
-            target = enemy.userData.lastSeen.clone();
-            speed = enemy.userData.speed * .85;
-            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < 1.1) {
-                enemy.userData.state = 'patrol';
-            }
-        } else {
-            const wps = enemy.userData.waypoints;
-            target = wps[enemy.userData.wpIndex];
-            speed = enemy.userData.speed * .8;
+    if (
+        !collides(
 
-            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < 1.2) {
-                enemy.userData.wpIndex = (enemy.userData.wpIndex + 1) % wps.length;
-                target = wps[enemy.userData.wpIndex];
-            }
-        }
+            yawObject.position.x +
+            moveX,
 
-        const direction = new THREE.Vector3(target.x - enemy.position.x, 0, target.z - enemy.position.z);
+            yawObject.position.z,
 
-        if (direction.length() > .15) {
-            direction.normalize();
-            const step = direction.multiplyScalar(speed * delta);
-            const nextX = enemy.position.x + step.x;
-            const nextZ = enemy.position.z + step.z;
+            currentFloor
 
-            let moved = false;
-            if (!collides(nextX, enemy.position.z, floorY)) {
-                enemy.position.x = nextX;
-                moved = true;
-            }
-            if (!collides(enemy.position.x, nextZ, floorY)) {
-                enemy.position.z = nextZ;
-                moved = true;
-            }
+        )
+    ) {
 
-            if (!moved) {
-                for (const door of interiorDoors) {
-                    if (!door.isOpen && Math.abs(door.floorY - floorY) < 1.5 && door.interactPos.distanceTo(enemy.position) < 2.2) {
-                        setDoorState(door, true);
-                        moved = true;
-                        break;
-                    }
-                }
-            }
+        yawObject.position.x +=
+            moveX;
 
-            if (!moved) {
-                enemy.userData.stuckTimer += delta;
-                if (enemy.userData.stuckTimer > .45 && enemy.userData.state === 'patrol') {
-                    enemy.userData.wpIndex = (enemy.userData.wpIndex + 1) % enemy.userData.waypoints.length;
-                    enemy.userData.stuckTimer = 0;
-                }
-            } else {
-                enemy.userData.stuckTimer = 0;
-            }
+    }
 
-            enemy.position.y = floorY;
-            enemy.lookAt(target.x, floorY + 1.2, target.z);
-        }
+    /* movimento Z */
 
-        const updatedDist = Math.hypot(
-            enemy.position.x - yawObject.position.x,
-            enemy.position.z - yawObject.position.z
+    if (
+        !collides(
+
+            yawObject.position.x,
+
+            yawObject.position.z +
+            moveZ,
+
+            currentFloor
+
+        )
+    ) {
+
+        yawObject.position.z +=
+            moveZ;
+
+    }
+
+    const floor =
+        floorHeight(
+
+            yawObject.position.x,
+            yawObject.position.z,
+            currentFloor
+
         );
 
-        if (!isHidden && sameFloor && updatedDist < 1.35) {
-            capturePlayer(enemy);
+    yawObject.position.y =
+        floor +
+        configuration.height;
+
+}
+
+/* =====================================================
+   INTELLIGENZA NEMICI
+===================================================== */
+
+function updateEnemies(delta) {
+
+    let danger = false;
+
+    const playerFloor =
+        getPlayerFootY();
+
+    for (
+        const enemy
+        of enemies
+    ) {
+
+        const sameFloor =
+            Math.abs(
+                enemy.userData.floorY -
+                playerFloor
+            ) < 1.8;
+
+        let distance =
+            Math.hypot(
+
+                enemy.position.x -
+                yawObject.position.x,
+
+                enemy.position.z -
+                yawObject.position.z
+
+            );
+
+        const chasing =
+            !hidden &&
+            sameFloor &&
+            distance < 12;
+
+        let targetX;
+        let targetZ;
+
+        if (chasing) {
+
+            danger = true;
+
+            targetX =
+                yawObject.position.x;
+
+            targetZ =
+                yawObject.position.z;
+
+        } else {
+
+            enemy.userData.phase +=
+                delta * .35;
+
+            targetX =
+                enemy.userData.home.x +
+                Math.sin(
+                    enemy.userData.phase
+                ) * 5;
+
+            targetZ =
+                enemy.userData.home.z +
+                Math.cos(
+                    enemy.userData.phase
+                ) * 5;
+
+        }
+
+        const dx =
+            targetX -
+            enemy.position.x;
+
+        const dz =
+            targetZ -
+            enemy.position.z;
+
+        const length =
+            Math.hypot(
+                dx,
+                dz
+            );
+
+        if (
+            length > .2
+        ) {
+
+            const speed =
+                enemy.userData.speed *
+                (
+                    chasing
+                    ? 1.25
+                    : .55
+                ) *
+                delta;
+
+            const nextX =
+                enemy.position.x +
+                dx / length *
+                speed;
+
+            const nextZ =
+                enemy.position.z +
+                dz / length *
+                speed;
+
+            if (
+                !collides(
+                    nextX,
+                    enemy.position.z,
+                    enemy.userData.floorY
+                )
+            ) {
+
+                enemy.position.x =
+                    nextX;
+
+            }
+
+            if (
+                !collides(
+                    enemy.position.x,
+                    nextZ,
+                    enemy.userData.floorY
+                )
+            ) {
+
+                enemy.position.z =
+                    nextZ;
+
+            }
+
+            enemy.lookAt(
+                targetX,
+                enemy.position.y + 1,
+                targetZ
+            );
+
+        }
+
+        distance =
+            Math.hypot(
+
+                enemy.position.x -
+                yawObject.position.x,
+
+                enemy.position.z -
+                yawObject.position.z
+
+            );
+
+        if (
+            chasing &&
+            distance < 1.3
+        ) {
+
+            finishGame(
+                false,
+                "Un abitante della villa ti ha catturato. Hai perso!"
+            );
+
+        }
+
+    }
+
+    $("danger").style.display =
+        danger
+        ? "block"
+        : "none";
+
+}
+
+/* =====================================================
+   AVVIO
+===================================================== */
+
+$("startButton").addEventListener(
+    "click",
+    () => {
+
+        gameStarted = true;
+
+        const config =
+            playerConfig[
+                selectedCharacter
+            ];
+
+        yawObject.position.set(
+            0,
+            config.height,
+            27
+        );
+
+        $("startScreen").style.display =
+            "none";
+
+        if (isTouch) {
+
+            document.documentElement
+                .requestFullscreen?.()
+                .catch(() => {});
+
+            screen.orientation
+                ?.lock?.("landscape")
+                .catch(() => {});
+
+        } else {
+
+            renderer.domElement
+                .requestPointerLock();
+
+        }
+
+    }
+);
+
+$("restartButton").onclick =
+    () => location.reload();
+
+renderer.domElement.addEventListener(
+    "click",
+    () => {
+
+        if (
+            gameStarted &&
+            !gameEnded &&
+            !isTouch
+        ) {
+
+            renderer.domElement
+                .requestPointerLock();
+
+        }
+
+    }
+);
+
+/* =====================================================
+   MOUSE
+===================================================== */
+
+document.addEventListener(
+    "mousemove",
+    event => {
+
+        if (
+            document.pointerLockElement !==
+            renderer.domElement
+        )
             return;
+
+        yawAngle -=
+            event.movementX *
+            .0024;
+
+        pitchAngle -=
+            event.movementY *
+            .0022;
+
+        pitchAngle =
+            THREE.MathUtils.clamp(
+                pitchAngle,
+                -1.3,
+                1.3
+            );
+
+    }
+);
+
+/* =====================================================
+   TASTIERA
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        keys[event.code] =
+            true;
+
+        if (
+            event.code ===
+            "KeyE"
+        ) {
+
+            interact();
+
         }
+
+    }
+);
+
+document.addEventListener(
+    "keyup",
+    event => {
+
+        keys[event.code] =
+            false;
+
+    }
+);
+
+/* =====================================================
+   MOBILE JOYSTICK
+===================================================== */
+
+let moveTouchId = null;
+
+function updateJoystick(touch) {
+
+    const rect =
+        $("moveZone")
+        .getBoundingClientRect();
+
+    let x =
+        touch.clientX -
+        rect.left -
+        rect.width / 2;
+
+    let y =
+        touch.clientY -
+        rect.top -
+        rect.height / 2;
+
+    const distance =
+        Math.hypot(
+            x,
+            y
+        );
+
+    const maximum = 37;
+
+    if (
+        distance > maximum
+    ) {
+
+        x =
+            x *
+            maximum /
+            distance;
+
+        y =
+            y *
+            maximum /
+            distance;
+
     }
 
-    if (activeSpotter && !isHidden) {
-        dangerBox.textContent = activeSpotter.enemy.userData.spotText;
-        dangerBox.style.display = 'block';
-    } else {
-        dangerBox.style.display = 'none';
+    mobileX =
+        x /
+        maximum;
+
+    mobileY =
+        y /
+        maximum;
+
+    $("stick").style.transform =
+        `translate(${x}px, ${y}px)`;
+
+}
+
+$("moveZone").addEventListener(
+    "touchstart",
+    event => {
+
+        event.preventDefault();
+
+        const touch =
+            event.changedTouches[0];
+
+        moveTouchId =
+            touch.identifier;
+
+        updateJoystick(
+            touch
+        );
+
+    },
+    {
+        passive:false
     }
+);
+
+$("moveZone").addEventListener(
+    "touchmove",
+    event => {
+
+        event.preventDefault();
+
+        for (
+            const touch
+            of event.changedTouches
+        ) {
+
+            if (
+                touch.identifier ===
+                moveTouchId
+            ) {
+
+                updateJoystick(
+                    touch
+                );
+
+            }
+
+        }
+
+    },
+    {
+        passive:false
+    }
+);
+
+function resetJoystick() {
+
+    moveTouchId = null;
+
+    mobileX = 0;
+    mobileY = 0;
+
+    $("stick").style.transform =
+        "translate(0px,0px)";
+
 }
 
-/* ANIMAZIONE PERSONAGGI */
+$("moveZone").addEventListener(
+    "touchend",
+    resetJoystick
+);
 
-function animateCharacterModels(time) {
-    enemies.forEach((enemy, index) => {
-        const swing = Math.sin(time * (enemy.userData.state === 'chase' ? 12 : 7.5) + index) * .5;
+$("moveZone").addEventListener(
+    "touchcancel",
+    resetJoystick
+);
 
-        if (enemy.userData.leftLeg && enemy.userData.rightLeg) {
-            enemy.userData.leftLeg.rotation.x = swing;
-            enemy.userData.rightLeg.rotation.x = -swing;
-        }
-        if (enemy.userData.leftArm && enemy.userData.rightArm) {
-            enemy.userData.leftArm.rotation.x = -swing * .75;
-            enemy.userData.rightArm.rotation.x = swing * .75;
-        }
-        if (enemy.userData.tail) {
-            enemy.userData.tail.rotation.z = Math.sin(time * 15 + index) * .45;
-        }
-        if (enemy.userData.legs) {
-            enemy.userData.legs.forEach((leg, i) => {
-                leg.rotation.x = Math.sin(time * 11 + i * 1.5) * .4;
-            });
-        }
-    });
-}
+/* =====================================================
+   MOBILE VISUALE
+===================================================== */
 
-/* LOOP PRINCIPALE */
+let lookTouchId = null;
+
+let previousLookX = 0;
+let previousLookY = 0;
+
+$("lookZone").addEventListener(
+    "touchstart",
+    event => {
+
+        event.preventDefault();
+
+        const touch =
+            event.changedTouches[0];
+
+        lookTouchId =
+            touch.identifier;
+
+        previousLookX =
+            touch.clientX;
+
+        previousLookY =
+            touch.clientY;
+
+    },
+    {
+        passive:false
+    }
+);
+
+$("lookZone").addEventListener(
+    "touchmove",
+    event => {
+
+        event.preventDefault();
+
+        for (
+            const touch
+            of event.changedTouches
+        ) {
+
+            if (
+                touch.identifier !==
+                lookTouchId
+            )
+                continue;
+
+            const dx =
+                touch.clientX -
+                previousLookX;
+
+            const dy =
+                touch.clientY -
+                previousLookY;
+
+            yawAngle -=
+                dx * .0055;
+
+            pitchAngle -=
+                dy * .0045;
+
+            pitchAngle =
+                THREE.MathUtils.clamp(
+                    pitchAngle,
+                    -1.3,
+                    1.3
+                );
+
+            previousLookX =
+                touch.clientX;
+
+            previousLookY =
+                touch.clientY;
+
+        }
+
+    },
+    {
+        passive:false
+    }
+);
+
+/* =====================================================
+   MOBILE PULSANTI
+===================================================== */
+
+$("useButton").addEventListener(
+    "touchstart",
+    event => {
+
+        event.preventDefault();
+
+        interact();
+
+    },
+    {
+        passive:false
+    }
+);
+
+$("runButton").addEventListener(
+    "touchstart",
+    event => {
+
+        event.preventDefault();
+
+        mobileRunning =
+            true;
+
+    },
+    {
+        passive:false
+    }
+);
+
+$("runButton").addEventListener(
+    "touchend",
+    event => {
+
+        event.preventDefault();
+
+        mobileRunning =
+            false;
+
+    },
+    {
+        passive:false
+    }
+);
+
+$("menuButton").addEventListener(
+    "touchstart",
+    event => {
+
+        event.preventDefault();
+
+        location.reload();
+
+    },
+    {
+        passive:false
+    }
+);
+
+/* =====================================================
+   LOOP
+===================================================== */
 
 function animate() {
-    requestAnimationFrame(animate);
 
-    const delta = Math.min(clock.getDelta(), .05);
-    const moving =
-        pressedKeys.KeyW || pressedKeys.KeyA || pressedKeys.KeyS || pressedKeys.KeyD
-        || pressedKeys.ArrowUp || pressedKeys.ArrowDown || pressedKeys.ArrowLeft || pressedKeys.ArrowRight
-        || (isTouch && (Math.abs(mobileX) > .05 || Math.abs(mobileY) > .05));
+    requestAnimationFrame(
+        animate
+    );
 
-    const running =
-        moving
-        && (pressedKeys.ShiftLeft || pressedKeys.ShiftRight || mobileRunning)
-        && stamina > 0;
+    const delta =
+        Math.min(
+            clock.getDelta(),
+            .05
+        );
 
-    updatePlayer(delta);
-    updateInteractions();
-    updateEnemies(delta, running, moving);
+    const elapsed =
+        performance.now() /
+        1000;
 
-    const elapsed = performance.now() * .001;
-    animateCharacterModels(elapsed);
+    if (
+        gameStarted &&
+        !gameEnded
+    ) {
 
-    for (const object of collectibles) {
-        if (object.visible) {
-            object.rotation.y += delta * 1.6;
-            object.position.y =
-                object.userData.originalY
-                + Math.sin(elapsed * 2.5 + collectibles.indexOf(object)) * .08;
-        }
+        updatePlayer(
+            delta
+        );
+
+        updateInteractions();
+
+        updateEnemies(
+            delta
+        );
+
     }
 
-    renderer.render(scene, camera);
+    /* animazione oggetti */
+
+    collectibles.forEach(
+        (object,index) => {
+
+            if (
+                !object.visible
+            )
+                return;
+
+            object.rotation.y +=
+                delta * 1.8;
+
+            object.position.y =
+                object.userData.originalY +
+                Math.sin(
+                    elapsed * 2 +
+                    index
+                ) *
+                .08;
+
+        }
+    );
+
+    renderer.render(
+        scene,
+        camera
+    );
+
 }
 
-spawnEnemiesForSelection();
-updateInventory();
 animate();
 
-/* RIDIMENSIONAMENTO */
+/* =====================================================
+   RESIZE
+===================================================== */
 
-addEventListener('resize', () => {
-    camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-});
+addEventListener(
+    "resize",
+    () => {
+
+        camera.aspect =
+            innerWidth /
+            innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            innerWidth,
+            innerHeight
+        );
+
+    }
+);
 
 </script>
 
