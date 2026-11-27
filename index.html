@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Family Escape</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at top, #253249 0%, #101827 45%, #05070c 100%);
+}
+
+.game {
+    min-height: 100vh;
+    padding: 40px 25px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 4px;
+    color: #ffcc33;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #aeb8c7;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.characters {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.character {
+    position: relative;
+    padding: 22px 15px;
+    background: rgba(22, 32, 48, .92);
+    border: 2px solid #334155;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.character:hover {
+    transform: translateY(-6px);
+    border-color: #64748b;
+}
+
+.character.selected {
+    border-color: #ffcc33;
+    background: #263247;
+    box-shadow: 0 0 25px rgba(255, 204, 51, .25);
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.character h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.role {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.bar {
+    height: 6px;
+    margin-top: 4px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #ffcc33;
+}
+
+.ability {
+    margin-top: 17px;
+    padding: 9px;
+    background: #111827;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.selected-info {
+    max-width: 700px;
+    margin: 35px auto 0;
+    padding: 18px;
+    background: rgba(0, 0, 0, .25);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#selectedName {
+    color: #ffcc33;
+    font-weight: bold;
+}
+
+.play-wrapper {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#playButton {
+    min-width: 220px;
+    padding: 15px 35px;
+    border: 0;
+    border-radius: 10px;
+    color: #141414;
+    background: #ffcc33;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+#playButton:hover {
+    background: #ffd95f;
+}
+
+#playButton:disabled {
+    cursor: not-allowed;
+    background: #64748b;
+    color: #cbd5e1;
+}
+
+@media(max-width: 950px) {
+    .characters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .characters {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<header>
+    <div class="logo">🏚️</div>
+    <h1>FAMILY ESCAPE</h1>
+    <div class="subtitle">
+        La casa sembra normale. Uscirne sarà un'altra storia.
+    </div>
+</header>
+
+<h2>SCEGLI IL TUO PERSONAGGIO</h2>
+
+<div class="characters">
+
+    <div class="character"
+         data-name="Ale"
+         data-description="Veloce e silenzioso. Perfetto per evitare gli altri abitanti della casa che fidati è meglio non beccare.">
+
+        <div class="icon">🧒</div>
+        <h3>Ale</h3>
+        <div class="role">IL FUGGITIVO PUZZONE</div>
+
+        <div class="stat">
+            Velocità
+            <div class="bar"><div class="fill" style="width:90%"></div></div>
+        </div>
+
+        <div class="stat">
+            Silenzio
+            <div class="bar"><div class="fill" style="width:90%"></div></div>
+        </div>
+
+        <div class="stat">
+            Forza
+            <div class="bar"><div class="fill" style="width:35%"></div></div>
+        </div>
+
+        <div class="ability">
+            ⭐ Abilità: Passo silenzioso
+        </div>
+    </div>
+
+    <div class="character"
+         data-name="Salvina"
+         data-description="Personaggio misterioso capace di spaventare e confondere gli avversari.">
+
+        <div class="icon">🧙</div>
+        <h3>Salvina</h3>
+        <div class="role">LA STREGA</div>
+
+        <div class="stat">
+            Velocità
+            <div class="bar"><div class="fill" style="width:55%"></div></div>
+        </div>
+
+        <div class="stat">
+            Potere
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="stat">
+            Silenzio
+            <div class="bar"><div class="fill" style="width:45%"></div></div>
+        </div>
+
+        <div class="ability">
+            ⭐ Abilità: è una maga, può farti cadere dalla vasca con una maggia.
+        </div>
+    </div>
+
+    <div class="character"
+         data-name="Giovanni"
+         data-description="Lento ma molto resistente solo sul divano. Può spostare ostacoli che gli altri non riescono a muovere Punto debole: Le torte.">
+
+        <div class="icon">🍕</div>
+        <h3>Giovanni</h3>
+        <div class="role">IL GRASSONE</div>
+
+        <div class="stat">
+            Velocità
+            <div class="bar"><div class="fill" style="width:30%"></div></div>
+        </div>
+
+        <div class="stat">
+            Forza
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="stat">
+            Resistenza
+            <div class="bar"><div class="fill" style="width:95%"></div></div>
+        </div>
+
+        <div class="ability">
+            ⭐ Abilità: Ti mangia in un solo boccone,sul divano è più forte
+        </div>
+    </div>
+
+    <div class="character"
+         data-name="La sorella"
+         data-description="Il rumore è la sua arma. Può attirare l'attenzione in un'altra zona della casa.">
+
+        <div class="icon">📢</div>
+        <h3>La sorella</h3>
+        <div class="role">LA DISTRAZIONE</div>
+
+        <div class="stat">
+            Velocità
+            <div class="bar"><div class="fill" style="width:60%"></div></div>
+        </div>
+
+        <div class="stat">
+            Rumore
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="stat">
+            Silenzio
+            <div class="bar"><div class="fill" style="width:15%"></div></div>
+        </div>
+
+        <div class="ability">
+            ⭐ Abilità: Chiama i Genitori
+        </div>
+    </div>
+
+    <div class="character"
+         data-name="Luna"
+         data-description="urla sempre e chiama i genitori, occhio a non rompere i bicchieri.">
+
+        <div class="icon">🐶</div>
+        <h3>Luna</h3>
+        <div class="role">L'ESPLORATRICE</div>
+
+        <div class="stat">
+            Velocità
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="stat">
+            Silenzio
+            <div class="bar"><div class="fill" style="width:80%"></div></div>
+        </div>
+
+        <div class="stat">
+            Forza
+            <div class="bar"><div class="fill" style="width:15%"></div></div>
+        </div>
+
+        <div class="ability">
+            ⭐ Abilità: Passaggi stretti
+        </div>
+    </div>
+
+</div>
+
+<div class="selected-info">
+    Personaggio selezionato:
+    <span id="selectedName">Nessuno</span>
+
+    <div id="selectedDescription"
+         style="margin-top:8px;color:#94a3b8;">
+        Scegli un personaggio per iniziare.
+    </div>
+</div>
+
+<div class="play-wrapper">
+    <button id="playButton" disabled>
+        GIOCA
+    </button>
+</div>
+
+</div>
+
+<script>
+
+let selectedCharacter = null;
+
+const cards =
+    document.querySelectorAll('.character');
+
+const selectedName =
+    document.getElementById('selectedName');
+
+const selectedDescription =
+    document.getElementById('selectedDescription');
+
+const playButton =
+    document.getElementById('playButton');
+
+cards.forEach(function(card) {
+
+    card.addEventListener('click', function() {
+
+        cards.forEach(function(other) {
+            other.classList.remove('selected');
+        });
+
+        card.classList.add('selected');
+
+        selectedCharacter =
+            card.dataset.name;
+
+        selectedName.textContent =
+            selectedCharacter;
+
+        selectedDescription.textContent =
+            card.dataset.description;
+
+        playButton.disabled = false;
+
+    });
+
+});
+
+playButton.addEventListener('click', function() {
+
+    if (!selectedCharacter) {
+        return;
+    }
+
+    window.location.href =
+        'game.html?character='
+        + encodeURIComponent(selectedCharacter);
+
+});
+
+</script>
+
+</body>
+</html>

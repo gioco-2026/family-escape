@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+>
+<title>Family Escape 3D</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05070b;color:#fff;font-family:Arial,sans-serif;touch-action:none;user-select:none}
+canvas{display:block}
+
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle,#263348,#030509)}
+#endScreen{display:none}
+.panel{width:min(620px,100%);padding:30px;background:rgba(15,23,42,.97);border:1px solid #475569;border-radius:20px;text-align:center;box-shadow:0 25px 80px #000}
+.panel h1{margin-bottom:12px;color:#fbbf24;font-size:36px;letter-spacing:3px}
+.panel p{color:#cbd5e1;line-height:1.55}
+.character-info{margin:18px 0;padding:13px;color:#fbbf24;background:#1e293b;border-radius:10px;font-weight:900}
+.instructions{margin:20px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:left}
+.instruction{padding:10px;color:#cbd5e1;background:#111827;border-radius:8px;font-size:12px;line-height:1.5}
+.primary{padding:14px 28px;border:0;border-radius:10px;color:#172033;background:#fbbf24;font-weight:900;cursor:pointer}
+.secondary{display:inline-block;margin-top:16px;color:#93c5fd;text-decoration:none}
+
+#hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+.box{padding:11px 14px;background:rgba(5,10,18,.84);border:1px solid #475569;border-radius:9px;font-size:11px}
+#objective{position:absolute;top:15px;left:15px;max-width:380px}
+#objective strong{display:block;margin-bottom:5px;color:#fbbf24}
+#inventory{position:absolute;top:15px;right:15px;line-height:1.6}
+#lives{position:absolute;top:92px;right:15px}
+#danger{position:absolute;top:85px;left:50%;transform:translateX(-50%);display:none;padding:10px 18px;background:#991b1b;border-radius:8px;font-weight:900}
+#message{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);display:none;min-width:270px;padding:12px 17px;background:rgba(15,23,42,.95);border:1px solid #64748b;border-radius:9px;text-align:center}
+#interaction{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:none;padding:10px 15px;color:#172033;background:#fbbf24;border-radius:8px;font-size:12px;font-weight:900}
+#crosshair{position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%)}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:#fff}
+#crosshair:before{left:8px;width:1px;height:17px}
+#crosshair:after{top:8px;width:17px;height:1px}
+#staminaArea{position:absolute;left:18px;bottom:18px;width:220px}
+#staminaArea span{font-size:10px;font-weight:900}
+#staminaBar{height:11px;margin-top:5px;overflow:hidden;background:#111827;border:1px solid #64748b;border-radius:99px}
+#staminaFill{width:100%;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
+
+#mobile{position:fixed;inset:0;z-index:50;display:none;pointer-events:none;touch-action:none}
+#moveZone{position:absolute;left:18px;bottom:20px;width:145px;height:145px;border:2px solid #ffffff44;border-radius:50%;background:#0f172a88;pointer-events:auto}
+#stick{position:absolute;left:42px;top:42px;width:58px;height:58px;border:2px solid #ffffff99;border-radius:50%;background:#fbbf24dd}
+#lookZone{position:absolute;right:0;top:0;width:58%;height:100%;pointer-events:auto}
+.mobileButton{position:absolute;width:72px;height:72px;color:#fff;border:2px solid #ffffff66;border-radius:50%;font-weight:900;pointer-events:auto}
+#useButton{right:25px;bottom:25px;background:#d97706dd}
+#runButton{right:112px;bottom:105px;background:#2563ebdd}
+#quitButton{right:14px;top:14px;width:48px;height:48px;background:#334155dd}
+
+@media(pointer:coarse),(max-width:850px){
+    #mobile{display:block}
+    #objective{top:8px;left:8px;max-width:46%;font-size:8px}
+    #inventory{top:8px;right:68px;font-size:8px}
+    #lives{top:68px;right:8px;font-size:9px}
+    #staminaArea{bottom:178px;width:145px}
+    #interaction{display:none!important}
+    #message{bottom:180px;min-width:210px;font-size:10px}
+    #danger{top:74px;font-size:9px}
+    .instructions{grid-template-columns:1fr}
+    .panel h1{font-size:27px}
+}
+</style>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div id="startScreen" class="overlay">
+    <div class="panel">
+        <h1>FAMILY ESCAPE</h1>
+        <p>
+            Recupera la chiave, la pinza e il fusibile.
+            Ripara il cancello e scappa prima di essere catturato tre volte.
+        </p>
+
+        <div class="character-info">
+            Personaggio: <span id="characterName">Ale</span>
+        </div>
+
+        <div class="instructions">
+            <div class="instruction"><strong>PC</strong><br>WASD, mouse, Shift ed E.</div>
+            <div class="instruction"><strong>Telefono</strong><br>Joystick, trascinamento, CORRI e USA.</div>
+            <div class="instruction"><strong>Rumore</strong><br>Correre permette ai nemici di sentirti da più lontano.</div>
+            <div class="instruction"><strong>Vite</strong><br>Dopo tre catture la partita termina.</div>
+        </div>
+
+        <button id="startButton" class="primary">ENTRA NELLA CASA</button>
+        <br>
+        <a href="index.html" class="secondary">← Cambia personaggio</a>
+    </div>
+</div>
+
+<div id="endScreen" class="overlay">
+    <div class="panel">
+        <h1 id="endTitle">PARTITA FINITA</h1>
+        <p id="endText"></p>
+        <div style="margin-top:22px">
+            <button id="restartButton" class="primary">RIPROVA</button>
+        </div>
+        <a href="index.html" class="secondary">← Scegli un altro personaggio</a>
+    </div>
+</div>
+
+<div id="hud">
+
+    <div id="objective" class="box">
+        <strong>OBIETTIVO</strong>
+        Trova chiave, pinza e fusibile. Poi raggiungi il cancello verde.
+    </div>
+
+    <div id="inventory" class="box">
+        🔑 <span id="keyState">No</span><br>
+        ✂️ <span id="pliersState">No</span><br>
+        ⚡ <span id="fuseState">No</span>
+    </div>
+
+    <div id="lives" class="box">Vite: ❤️❤️❤️</div>
+    <div id="danger">SEI STATO VISTO!</div>
+    <div id="message"></div>
+    <div id="interaction">Premi E</div>
+    <div id="crosshair"></div>
+
+    <div id="staminaArea">
+        <span>ENERGIA</span>
+        <div id="staminaBar"><div id="staminaFill"></div></div>
+    </div>
+
+</div>
+
+<div id="mobile">
+    <div id="moveZone"><div id="stick"></div></div>
+    <div id="lookZone"></div>
+    <button id="runButton" class="mobileButton" type="button">CORRI</button>
+    <button id="useButton" class="mobileButton" type="button">USA</button>
+    <button id="quitButton" class="mobileButton" type="button">II</button>
+</div>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+/* CONFIGURAZIONE PERSONAGGIO */
+
+const params = new URLSearchParams(location.search);
+const selectedCharacter = params.get('character') || 'Ale';
+
+document.getElementById('characterName').textContent =
+    selectedCharacter;
+
+const isTouch =
+    matchMedia('(pointer:coarse)').matches
+    || innerWidth <= 850;
+
+const playerConfigurations = {
+    Ale: {
+        walk: 4.5,
+        run: 7.5,
+        height: 1.4,
+        staminaUse: 17,
+        recovery: 16,
+        noise: .78
+    },
+    Salvina: {
+        walk: 3.8,
+        run: 6.1,
+        height: 1.7,
+        staminaUse: 15,
+        recovery: 15,
+        noise: 1
+    },
+    Giovanni: {
+        walk: 3,
+        run: 4.9,
+        height: 1.72,
+        staminaUse: 23,
+        recovery: 10,
+        noise: 1.5
+    },
+    "La sorella": {
+        walk: 4,
+        run: 6.3,
+        height: 1.65,
+        staminaUse: 18,
+        recovery: 13,
+        noise: 1.35
+    },
+    Luna: {
+        walk: 5.2,
+        run: 8.6,
+        height: .65,
+        staminaUse: 13,
+        recovery: 20,
+        noise: .55
+    }
+};
+
+const playerConfig =
+    playerConfigurations[selectedCharacter]
+    || playerConfigurations.Ale;
+
+/* ELEMENTI */
+
+const startScreen = document.getElementById('startScreen');
+const endScreen = document.getElementById('endScreen');
+const messageBox = document.getElementById('message');
+const dangerBox = document.getElementById('danger');
+const interactionBox = document.getElementById('interaction');
+const staminaFill = document.getElementById('staminaFill');
+const livesBox = document.getElementById('lives');
+
+const keyState = document.getElementById('keyState');
+const pliersState = document.getElementById('pliersState');
+const fuseState = document.getElementById('fuseState');
+
+/* SCENA */
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070b12);
+scene.fog = new THREE.FogExp2(0x070b12, .032);
+
+const camera =
+    new THREE.PerspectiveCamera(
+        73,
+        innerWidth / innerHeight,
+        .1,
+        120
+    );
+
+const yawObject = new THREE.Object3D();
+const pitchObject = new THREE.Object3D();
+
+yawObject.add(pitchObject);
+pitchObject.add(camera);
+scene.add(yawObject);
+
+const spawnPosition =
+    new THREE.Vector3(0, playerConfig.height, 12);
+
+yawObject.position.copy(spawnPosition);
+
+const renderer =
+    new THREE.WebGLRenderer({
+        antialias: true
+    });
+
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+/* LUCI */
+
+scene.add(
+    new THREE.HemisphereLight(
+        0x8795ba,
+        0x080808,
+        1.1
+    )
+);
+
+function createLight(x, y, z, color, intensity, distance) {
+
+    const light =
+        new THREE.PointLight(
+            color,
+            intensity,
+            distance
+        );
+
+    light.position.set(x, y, z);
+    light.castShadow = true;
+    scene.add(light);
+
+    return light;
+}
+
+createLight(0, 4.4, 10, 0xffd69a, 18, 15);
+createLight(9, 4.4, 2, 0xffd69a, 16, 15);
+createLight(-9, 4.4, -7, 0xffd69a, 15, 15);
+createLight(7, 3.5, -12, 0x3366aa, 10, 12);
+createLight(-8, 3.2, 10, 0xaa0000, 7, 10);
+
+/* MATERIALI */
+
+const wallMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x57616d,
+        roughness: .95
+    });
+
+const darkWallMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x343d49,
+        roughness: 1
+    });
+
+const floorMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x392d25,
+        roughness: 1
+    });
+
+const furnitureMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x4c3021,
+        roughness: .9
+    });
+
+const metalMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x707780,
+        metalness: .65,
+        roughness: .35
+    });
+
+/* COSTRUZIONE CASA */
+
+const collisionBoxes = [];
+
+function createBox(
+    width,
+    height,
+    depth,
+    x,
+    y,
+    z,
+    material,
+    collision = true
+) {
+
+    const mesh =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(width, height, depth),
+            material
+        );
+
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+
+    if (collision) {
+        collisionBoxes.push({
+            x,
+            z,
+            width,
+            depth
+        });
+    }
+
+    return mesh;
+}
+
+/* Pavimento e tetto */
+
+createBox(28, .25, 30, 0, -.15, 0, floorMaterial, false);
+createBox(28, .25, 30, 0, 5.1, 0, darkWallMaterial, false);
+
+/* Pareti esterne */
+
+createBox(28, 5, .35, 0, 2.5, -15, wallMaterial);
+createBox(28, 5, .35, 0, 2.5, 15, wallMaterial);
+createBox(.35, 5, 30, -14, 2.5, 0, wallMaterial);
+createBox(.35, 5, 30, 14, 2.5, 0, wallMaterial);
+
+/* Pareti interne con corridoi */
+
+createBox(.3, 5, 10, -5, 2.5, -10, wallMaterial);
+createBox(.3, 5, 8, -5, 2.5, 1, wallMaterial);
+createBox(.3, 5, 8, -5, 2.5, 11, wallMaterial);
+
+createBox(.3, 5, 8, 5, 2.5, -11, wallMaterial);
+createBox(.3, 5, 8, 5, 2.5, -1, wallMaterial);
+createBox(.3, 5, 9, 5, 2.5, 10.5, wallMaterial);
+
+createBox(8, 5, .3, -10, 2.5, -5, wallMaterial);
+createBox(8, 5, .3, -10, 2.5, 6, wallMaterial);
+createBox(8, 5, .3, 10, 2.5, -5, wallMaterial);
+createBox(8, 5, .3, 10, 2.5, 6, wallMaterial);
+
+/* Mobili */
+
+createBox(4, .8, 2, 9.5, .4, -10.5, furnitureMaterial);
+createBox(3, 1.1, 1, -9.5, .55, 11, furnitureMaterial);
+createBox(4.5, .8, 1.7, -9, .4, -10.5, furnitureMaterial);
+createBox(1.7, 2.8, .8, 11.5, 1.4, 11, furnitureMaterial);
+createBox(3.2, .8, 2, 0, .4, 1.5, furnitureMaterial);
+createBox(2.5, 1.1, 1, 9, .55, 10.5, furnitureMaterial);
+
+/* Oggetti decorativi */
+
+for (let i = 0; i < 10; i++) {
+
+    createBox(
+        .45,
+        .45,
+        .45,
+        -12 + Math.random() * 24,
+        .22,
+        -13 + Math.random() * 26,
+        darkWallMaterial,
+        false
+    );
+}
+
+/* OGGETTI DA RACCOGLIERE */
+
+const collectibles = [];
+
+function createCollectible(
+    type,
+    color,
+    x,
+    y,
+    z
+) {
+
+    const material =
+        new THREE.MeshStandardMaterial({
+            color,
+            emissive: color,
+            emissiveIntensity: .25,
+            metalness: .55,
+            roughness: .32
+        });
+
+    const group = new THREE.Group();
+
+    if (type === 'key') {
+
+        const ring =
+            new THREE.Mesh(
+                new THREE.TorusGeometry(.18, .055, 10, 24),
+                material
+            );
+
+        const stem =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(.52, .08, .08),
+                material
+            );
+
+        stem.position.x = .34;
+
+        const tooth =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(.08, .21, .08),
+                material
+            );
+
+        tooth.position.set(.56, -.08, 0);
+
+        group.add(ring, stem, tooth);
+        group.rotation.x = Math.PI / 2;
+
+    } else if (type === 'pliers') {
+
+        const armA =
+            new THREE.Mesh(
+                new THREE.BoxGeometry(.12, .75, .1),
+                material
+            );
+
+        const armB = armA.clone();
+
+        armA.rotation.z = .27;
+        armB.rotation.z = -.27;
+
+        armA.position.x = -.1;
+        armB.position.x = .1;
+
+        group.add(armA, armB);
+
+    } else {
+
+        const fuse =
+            new THREE.Mesh(
+                new THREE.CylinderGeometry(.13, .13, .65, 16),
+                material
+            );
+
+        fuse.rotation.z = Math.PI / 2;
+        group.add(fuse);
+    }
+
+    group.position.set(x, y, z);
+
+    group.userData.type = type;
+    group.userData.originalY = y;
+
+    scene.add(group);
+    collectibles.push(group);
+
+    return group;
+}
+
+const keyObject =
+    createCollectible(
+        'key',
+        0xffcc00,
+        -9,
+        1,
+        -10.5
+    );
+
+const pliersObject =
+    createCollectible(
+        'pliers',
+        0xff5533,
+        9.5,
+        1,
+        -10.5
+    );
+
+const fuseObject =
+    createCollectible(
+        'fuse',
+        0x55ccff,
+        11.5,
+        1.9,
+        11
+    );
+
+/* CANCELLO */
+
+const exitDoor =
+    createBox(
+        2.8,
+        3.8,
+        .3,
+        0,
+        1.9,
+        -14.75,
+        new THREE.MeshStandardMaterial({
+            color: 0x166534,
+            emissive: 0x052e16
+        })
+    );
+
+/* PERSONAGGI */
+
+function standardMaterial(color) {
+
+    return new THREE.MeshStandardMaterial({
+        color,
+        roughness: .85
+    });
+}
+
+function createHumanHead(color) {
+
+    return new THREE.Mesh(
+        new THREE.SphereGeometry(.35, 18, 16),
+        standardMaterial(color)
+    );
+}
+
+function createEye(x, y, z, color = 0xff0000) {
+
+    const eye =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(.047, 8, 8),
+            new THREE.MeshBasicMaterial({color})
+        );
+
+    eye.position.set(x, y, z);
+
+    return eye;
+}
+
+function createSalvina() {
+
+    const group = new THREE.Group();
+
+    const dress =
+        new THREE.Mesh(
+            new THREE.ConeGeometry(.58, 1.9, 18),
+            standardMaterial(0x24102f)
+        );
+
+    dress.position.y = .95;
+
+    const torso =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(.35, .48, .85, 16),
+            standardMaterial(0x302040)
+        );
+
+    torso.position.y = 1.7;
+
+    const head = createHumanHead(0xb9b8ad);
+    head.position.y = 2.35;
+
+    const hairMaterial = standardMaterial(0x151515);
+
+    for (let i = 0; i < 9; i++) {
+
+        const hair =
+            new THREE.Mesh(
+                new THREE.CylinderGeometry(
+                    .035,
+                    .055,
+                    .75 + Math.random() * .25,
+                    6
+                ),
+                hairMaterial
+            );
+
+        hair.position.set(
+            -.3 + Math.random() * .6,
+            2.22,
+            -.22 + Math.random() * .12
+        );
+
+        hair.rotation.z =
+            -.3 + Math.random() * .6;
+
+        group.add(hair);
+    }
+
+    const brim =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(.64, .64, .08, 20),
+            standardMaterial(0x08080d)
+        );
+
+    brim.position.y = 2.64;
+
+    const hat =
+        new THREE.Mesh(
+            new THREE.ConeGeometry(.4, .9, 18),
+            standardMaterial(0x08080d)
+        );
+
+    hat.position.y = 3.08;
+    hat.rotation.z = -.12;
+
+    group.add(
+        dress,
+        torso,
+        head,
+        brim,
+        hat,
+        createEye(-.13, 2.42, .32),
+        createEye(.13, 2.42, .32)
+    );
+
+    group.userData.name = 'Salvina';
+    group.userData.speed = 3.15;
+    group.userData.view = 9;
+    group.userData.state = 'patrol';
+
+    return group;
+}
+
+function createGiovanni() {
+
+    const group = new THREE.Group();
+
+    const belly =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(.82, 20, 18),
+            standardMaterial(0x8b5a2b)
+        );
+
+    belly.scale.y = 1.15;
+    belly.position.y = 1.1;
+
+    const chest =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(.55, .72, .8, 18),
+            standardMaterial(0x9a6a38)
+        );
+
+    chest.position.y = 1.75;
+
+    const head = createHumanHead(0xd0a47b);
+    head.scale.set(1.1, 1, 1);
+    head.position.y = 2.42;
+
+    const armMaterial = standardMaterial(0xd0a47b);
+
+    const armA =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(.14, .17, 1.1, 12),
+            armMaterial
+        );
+
+    armA.position.set(-.72, 1.6, 0);
+    armA.rotation.z = -.18;
+
+    const armB = armA.clone();
+    armB.position.x = .72;
+    armB.rotation.z = .18;
+
+    group.add(belly, chest, head, armA, armB);
+    group.userData.name = 'Giovanni';
+    group.userData.speed = 2.25;
+    group.userData.view = 7;
+    group.userData.state = 'patrol';
+
+    return group;
+}
+
+function createSister() {
+
+    const group = new THREE.Group();
+
+    const body =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(.38, .48, 1.55, 16),
+            standardMaterial(0x7c3aed)
+        );
+
+    body.position.y = 1.05;
+
+    const head = createHumanHead(0xc9a17c);
+    head.position.y = 2.05;
+
+    const hair =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(.39, 16, 12),
+            standardMaterial(0x35200f)
+        );
+
+    hair.scale.y = 1.25;
+    hair.position.set(0, 2.15, -.08);
+
+    const megaphone =
+        new THREE.Mesh(
+            new THREE.ConeGeometry(.22, .62, 14),
+            standardMaterial(0xef4444)
+        );
+
+    megaphone.rotation.z = Math.PI / 2;
+    megaphone.position.set(.72, 1.72, 0);
+
+    group.add(body, hair, head, megaphone);
+    group.userData.name = 'La sorella';
+    group.userData.speed = 2.8;
+    group.userData.view = 7.8;
+    group.userData.state = 'patrol';
+
+    return group;
+}
+
+function createLuna() {
+
+    const group = new THREE.Group();
+    const fur = standardMaterial(0xd6ad72);
+    const darkFur = standardMaterial(0x68401f);
+
+    const body =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(.8, .48, 1.15),
+            fur
+        );
+
+    body.position.y = .52;
+
+    const head =
+        new THREE.Mesh(
+            new THREE.SphereGeometry(.34, 16, 14),
+            fur
+        );
+
+    head.position.set(0, .78, -.62);
+
+    const muzzle =
+        new THREE.Mesh(
+            new THREE.BoxGeometry(.32, .2, .35),
+            fur
+        );
+
+    muzzle.position.set(0, .67, -.9);
+
+    const earA =
+        new THREE.Mesh(
+            new THREE.ConeGeometry(.13, .48, 10),
+            darkFur
+        );
+
+    earA.position.set(-.22, 1.05, -.62);
+    earA.rotation.z = -.25;
+
+    const earB = earA.clone();
+    earB.position.x = .22;
+    earB.rotation.z = .25;
+
+    const tail =
+        new THREE.Mesh(
+            new THREE.CylinderGeometry(.06, .09, .75, 10),
+            fur
+        );
+
+    tail.position.set(0, .76, .77);
+    tail.rotation.x = -.65;
+
+    group.add(body, head, muzzle, earA, earB, tail);
+
+    for (const x of [-.27, .27]) {
+        for (const z of [-.35, .35]) {
+
+            const leg =
+                new THREE.Mesh(
+                    new THREE.CylinderGeometry(.07, .08, .45, 10),
+                    darkFur
+                );
+
+            leg.position.set(x, .23, z);
+            group.add(leg);
+        }
+    }
+
+    group.userData.name = 'Luna';
+    group.userData.speed = 4;
+    group.userData.view = 6;
+    group.userData.state = 'patrol';
+
+    return group;
+}
+
+/* Nemici presenti, escluso quello scelto */
+
+const enemies = [];
+
+function addEnemy(enemy, x, z) {
+
+    if (enemy.userData.name === selectedCharacter) {
+        return;
+    }
+
+    enemy.position.set(x, 0, z);
+    enemy.userData.home = new THREE.Vector3(x, 0, z);
+    enemy.userData.lastSeen = new THREE.Vector3(x, 0, z);
+
+    scene.add(enemy);
+    enemies.push(enemy);
+}
+
+addEnemy(createSalvina(), -10, -10);
+addEnemy(createGiovanni(), 10, 10);
+addEnemy(createSister(), -10, 10);
+addEnemy(createLuna(), 8, -3);
+
+/* STATO PARTITA */
+
+const pressedKeys = {};
+
+let gameStarted = false;
+let gameEnded = false;
+let lives = 3;
+let stamina = 100;
+let interactionTarget = null;
+let interactionObject = null;
+
+let hasKey = false;
+let hasPliers = false;
+let hasFuse = false;
+
+let yawAngle = 0;
+let pitchAngle = 0;
+
+let mobileX = 0;
+let mobileY = 0;
+let mobileRunning = false;
+
+let movementTouchId = null;
+let lookTouchId = null;
+let previousLookX = 0;
+let previousLookY = 0;
+
+let messageTimer = null;
+
+const clock = new THREE.Clock();
+
+const spawn =
+    new THREE.Vector3(
+        0,
+        playerConfig.height,
+        12
+    );
+
+/* COLLISIONI */
+
+function collides(x, z) {
+
+    const radius =
+        selectedCharacter === 'Luna'
+            ? .25
+            : .42;
+
+    if (
+        x < -13.35
+        || x > 13.35
+        || z < -14.35
+        || z > 14.35
+    ) {
+        return true;
+    }
+
+    for (const obstacle of collisionBoxes) {
+
+        if (
+            x > obstacle.x - obstacle.width / 2 - radius
+            && x < obstacle.x + obstacle.width / 2 + radius
+            && z > obstacle.z - obstacle.depth / 2 - radius
+            && z < obstacle.z + obstacle.depth / 2 + radius
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/* INTERFACCIA */
+
+function showMessage(text) {
+
+    messageBox.textContent = text;
+    messageBox.style.display = 'block';
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(
+        function() {
+            messageBox.style.display = 'none';
+        },
+        2300
+    );
+}
+
+function updateInventory() {
+
+    keyState.textContent =
+        hasKey ? 'Sì' : 'No';
+
+    pliersState.textContent =
+        hasPliers ? 'Sì' : 'No';
+
+    fuseState.textContent =
+        hasFuse ? 'Sì' : 'No';
+}
+
+function updateLives() {
+
+    livesBox.textContent =
+        'Vite: '
+        + '❤️'.repeat(Math.max(lives, 0));
+}
+
+/* AVVIO */
+
+document.getElementById('startButton')
+    .addEventListener(
+        'click',
+        function() {
+
+            startScreen.style.display = 'none';
+            gameStarted = true;
+
+            if (!isTouch) {
+                renderer.domElement.requestPointerLock();
+            }
+        }
+    );
+
+document.getElementById('restartButton')
+    .addEventListener(
+        'click',
+        function() {
+            location.reload();
+        }
+    );
+
+renderer.domElement.addEventListener(
+    'click',
+    function() {
+
+        if (
+            gameStarted
+            && !gameEnded
+            && !isTouch
+        ) {
+            renderer.domElement.requestPointerLock();
+        }
+    }
+);
+
+/* MOUSE */
+
+document.addEventListener(
+    'mousemove',
+    function(event) {
+
+        if (
+            document.pointerLockElement
+            !== renderer.domElement
+        ) {
+            return;
+        }
+
+        yawAngle -= event.movementX * .0024;
+        pitchAngle -= event.movementY * .0022;
+
+        pitchAngle =
+            THREE.MathUtils.clamp(
+                pitchAngle,
+                -1.35,
+                1.35
+            );
+    }
+);
+
+/* TASTIERA */
+
+document.addEventListener(
+    'keydown',
+    function(event) {
+
+        pressedKeys[event.code] = true;
+
+        if (
+            event.code === 'KeyE'
+            && interactionTarget
+        ) {
+            interact();
+        }
+
+        if (event.code === 'Escape') {
+            location.href = 'index.html';
+        }
+    }
+);
+
+document.addEventListener(
+    'keyup',
+    function(event) {
+        pressedKeys[event.code] = false;
+    }
+);
+
+/* TOUCH */
+
+const moveZone = document.getElementById('moveZone');
+const stick = document.getElementById('stick');
+const lookZone = document.getElementById('lookZone');
+const runButton = document.getElementById('runButton');
+
+function resetStick() {
+    mobileX = 0;
+    mobileY = 0;
+    stick.style.transform = 'translate(0,0)';
+}
+
+function updateStick(touch) {
+
+    const rect = moveZone.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    let x = touch.clientX - centerX;
+    let y = touch.clientY - centerY;
+
+    const distance = Math.hypot(x, y);
+    const maximum = 42;
+
+    if (distance > maximum) {
+        x = x / distance * maximum;
+        y = y / distance * maximum;
+    }
+
+    mobileX = x / maximum;
+    mobileY = y / maximum;
+
+    stick.style.transform =
+        `translate(${x}px,${y}px)`;
+}
+
+moveZone.addEventListener(
+    'touchstart',
+    function(event) {
+
+        event.preventDefault();
+
+        const touch = event.changedTouches[0];
+
+        movementTouchId = touch.identifier;
+        updateStick(touch);
+    },
+    {passive:false}
+);
+
+moveZone.addEventListener(
+    'touchmove',
+    function(event) {
+
+        event.preventDefault();
+
+        for (const touch of event.changedTouches) {
+            if (touch.identifier === movementTouchId) {
+                updateStick(touch);
+            }
+        }
+    },
+    {passive:false}
+);
+
+moveZone.addEventListener(
+    'touchend',
+    function(event) {
+
+        for (const touch of event.changedTouches) {
+            if (touch.identifier === movementTouchId) {
+                movementTouchId = null;
+                resetStick();
+            }
+        }
+    }
+);
+
+lookZone.addEventListener(
+    'touchstart',
+    function(event) {
+
+        event.preventDefault();
+
+        const touch = event.changedTouches[0];
+
+        lookTouchId = touch.identifier;
+        previousLookX = touch.clientX;
+        previousLookY = touch.clientY;
+    },
+    {passive:false}
+);
+
+lookZone.addEventListener(
+    'touchmove',
+    function(event) {
+
+        event.preventDefault();
+
+        for (const touch of event.changedTouches) {
+
+            if (touch.identifier !== lookTouchId) {
+                continue;
+            }
+
+            const dx = touch.clientX - previousLookX;
+            const dy = touch.clientY - previousLookY;
+
+            yawAngle -= dx * .006;
+            pitchAngle -= dy * .005;
+
+            pitchAngle =
+                THREE.MathUtils.clamp(
+                    pitchAngle,
+                    -1.35,
+                    1.35
+                );
+
+            previousLookX = touch.clientX;
+            previousLookY = touch.clientY;
+        }
+    },
+    {passive:false}
+);
+
+lookZone.addEventListener(
+    'touchend',
+    function(event) {
+
+        for (const touch of event.changedTouches) {
+            if (touch.identifier === lookTouchId) {
+                lookTouchId = null;
+            }
+        }
+    }
+);
+
+runButton.addEventListener(
+    'touchstart',
+    function(event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        mobileRunning = true;
+    },
+    {passive:false}
+);
+
+runButton.addEventListener(
+    'touchend',
+    function(event) {
+
+        event.preventDefault();
+        mobileRunning = false;
+    },
+    {passive:false}
+);
+
+document.getElementById('useButton')
+    .addEventListener(
+        'touchstart',
+        function(event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (interactionTarget) {
+                interact();
+            }
+        },
+        {passive:false}
+    );
+
+document.getElementById('quitButton')
+    .addEventListener(
+        'touchstart',
+        function(event) {
+
+            event.preventDefault();
+            location.href = 'index.html';
+        },
+        {passive:false}
+    );
+
+/* INTERAZIONE */
+
+function interact() {
+
+    if (interactionTarget === 'collectible') {
+
+        const type = interactionObject.userData.type;
+
+        if (type === 'key') {
+            hasKey = true;
+            showMessage('Hai trovato la chiave del cancello.');
+        }
+
+        if (type === 'pliers') {
+            hasPliers = true;
+            showMessage('Hai trovato la pinza.');
+        }
+
+        if (type === 'fuse') {
+            hasFuse = true;
+            showMessage('Hai trovato il fusibile.');
+        }
+
+        interactionObject.visible = false;
+        updateInventory();
+    }
+
+    if (interactionTarget === 'exit') {
+
+        if (hasKey && hasPliers && hasFuse) {
+
+            finishGame(
+                true,
+                'Hai riparato il cancello e sei riuscito a scappare!'
+            );
+
+        } else {
+
+            const missing = [];
+
+            if (!hasKey) {
+                missing.push('chiave');
+            }
+
+            if (!hasPliers) {
+                missing.push('pinza');
+            }
+
+            if (!hasFuse) {
+                missing.push('fusibile');
+            }
+
+            showMessage(
+                'Mancano: ' + missing.join(', ') + '.'
+            );
+        }
+    }
+}
+
+/* FINE E CATTURA */
+
+function finishGame(win, text) {
+
+    gameEnded = true;
+
+    if (document.pointerLockElement) {
+        document.exitPointerLock();
+    }
+
+    document.getElementById('endTitle').textContent =
+        win
+            ? 'SEI FUGGITO!'
+            : 'GAME OVER';
+
+    document.getElementById('endText').textContent =
+        text;
+
+    endScreen.style.display = 'flex';
+}
+
+function capturePlayer(enemyName) {
+
+    lives--;
+    updateLives();
+
+    if (lives <= 0) {
+
+        finishGame(
+            false,
+            enemyName + ' ti ha catturato tre volte.'
+        );
+
+        return;
+    }
+
+    showMessage(
+        enemyName
+        + ' ti ha catturato. Ti restano '
+        + lives
+        + ' vite.'
+    );
+
+    yawObject.position.copy(spawn);
+    stamina = 100;
+
+    for (const enemy of enemies) {
+        enemy.position.copy(enemy.userData.home);
+        enemy.userData.state = 'patrol';
+    }
+}
+
+/* MOVIMENTO */
+
+function updatePlayer(delta) {
+
+    if (!gameStarted || gameEnded) {
+        return;
+    }
+
+    yawObject.rotation.y = yawAngle;
+    pitchObject.rotation.x = pitchAngle;
+
+    let forward = 0;
+    let right = 0;
+
+    if (pressedKeys.KeyW || pressedKeys.ArrowUp) {
+        forward += 1;
+    }
+
+    if (pressedKeys.KeyS || pressedKeys.ArrowDown) {
+        forward -= 1;
+    }
+
+    if (pressedKeys.KeyD || pressedKeys.ArrowRight) {
+        right += 1;
+    }
+
+    if (pressedKeys.KeyA || pressedKeys.ArrowLeft) {
+        right -= 1;
+    }
+
+    if (isTouch) {
+        forward += -mobileY;
+        right += mobileX;
+    }
+
+    const moving =
+        Math.abs(forward) > .05
+        || Math.abs(right) > .05;
+
+    const running =
+        moving
+        && (
+            pressedKeys.ShiftLeft
+            || pressedKeys.ShiftRight
+            || mobileRunning
+        )
+        && stamina > 0;
+
+    const speed =
+        running
+            ? playerConfig.run
+            : playerConfig.walk;
+
+    if (running) {
+        stamina -= playerConfig.staminaUse * delta;
+    } else {
+        stamina += playerConfig.recovery * delta;
+    }
+
+    stamina =
+        THREE.MathUtils.clamp(
+            stamina,
+            0,
+            100
+        );
+
+    staminaFill.style.width =
+        stamina + '%';
+
+    if (!moving) {
+        return;
+    }
+
+    const length = Math.hypot(forward, right);
+
+    if (length > 1) {
+        forward /= length;
+        right /= length;
+    }
+
+    const forwardVector =
+        new THREE.Vector3(
+            -Math.sin(yawAngle),
+            0,
+            -Math.cos(yawAngle)
+        );
+
+    const rightVector =
+        new THREE.Vector3(
+            Math.cos(yawAngle),
+            0,
+            -Math.sin(yawAngle)
+        );
+
+    const movement =
+        forwardVector
+            .multiplyScalar(forward)
+            .add(
+                rightVector.multiplyScalar(right)
+            )
+            .multiplyScalar(speed * delta);
+
+    const nextX = yawObject.position.x + movement.x;
+    const nextZ = yawObject.position.z + movement.z;
+
+    if (!collides(nextX, yawObject.position.z)) {
+        yawObject.position.x = nextX;
+    }
+
+    if (!collides(yawObject.position.x, nextZ)) {
+        yawObject.position.z = nextZ;
+    }
+
+    yawObject.position.y = playerConfig.height;
+}
+
+/* RILEVAMENTO INTERAZIONI */
+
+function updateInteractions() {
+
+    interactionTarget = null;
+    interactionObject = null;
+
+    for (const object of collectibles) {
+
+        if (
+            object.visible
+            && yawObject.position.distanceTo(
+                object.position
+            ) < 1.65
+        ) {
+
+            interactionTarget = 'collectible';
+            interactionObject = object;
+
+            interactionBox.textContent =
+                'E - Raccogli '
+                + object.userData.type;
+        }
+    }
+
+    if (
+        yawObject.position.distanceTo(
+            exitDoor.position
+        ) < 2.1
+    ) {
+
+        interactionTarget = 'exit';
+        interactionObject = exitDoor;
+
+        interactionBox.textContent =
+            'E - Usa il cancello';
+    }
+
+    interactionBox.style.display =
+        interactionTarget && !isTouch
+            ? 'block'
+            : 'none';
+
+    document.getElementById('useButton').style.opacity =
+        interactionTarget ? '1' : '.45';
+}
+
+/* IA NEMICI */
+
+function updateEnemies(delta, playerRunning) {
+
+    let dangerDetected = false;
+
+    enemies.forEach(
+        function(enemy, index) {
+
+            const distance =
+                enemy.position.distanceTo(
+                    yawObject.position
+                );
+
+            const hearingMultiplier =
+                playerRunning
+                    ? 1.65 * playerConfig.noise
+                    : playerConfig.noise;
+
+            const detectionRange =
+                enemy.userData.view
+                * hearingMultiplier;
+
+            if (distance < detectionRange) {
+
+                enemy.userData.state = 'chase';
+                enemy.userData.lastSeen.copy(
+                    yawObject.position
+                );
+
+                dangerDetected = true;
+
+            } else if (
+                enemy.userData.state === 'chase'
+                && distance > detectionRange * 1.45
+            ) {
+
+                enemy.userData.state = 'search';
+            }
+
+            let target;
+            let speed;
+
+            if (enemy.userData.state === 'chase') {
+
+                target = yawObject.position.clone();
+                speed = enemy.userData.speed;
+
+            } else if (enemy.userData.state === 'search') {
+
+                target = enemy.userData.lastSeen.clone();
+                speed = enemy.userData.speed * .7;
+
+                if (
+                    enemy.position.distanceTo(target) < .7
+                ) {
+                    enemy.userData.state = 'patrol';
+                }
+
+            } else {
+
+                const time =
+                    performance.now() * .00018;
+
+                target =
+                    new THREE.Vector3(
+                        enemy.userData.home.x
+                        + Math.sin(time + index * 2.1) * 5,
+                        0,
+                        enemy.userData.home.z
+                        + Math.cos(time * .8 + index) * 5
+                    );
+
+                speed =
+                    enemy.userData.speed * .42;
+            }
+
+            const direction =
+                target.clone()
+                    .sub(enemy.position);
+
+            direction.y = 0;
+
+            if (direction.length() > .2) {
+
+                direction.normalize();
+
+                const next =
+                    enemy.position.clone()
+                        .addScaledVector(
+                            direction,
+                            speed * delta
+                        );
+
+                if (!collides(next.x, next.z)) {
+                    enemy.position.copy(next);
+                }
+
+                enemy.lookAt(
+                    target.x,
+                    1,
+                    target.z
+                );
+            }
+
+            if (distance < .95) {
+                capturePlayer(enemy.userData.name);
+            }
+        }
+    );
+
+    dangerBox.style.display =
+        dangerDetected
+            ? 'block'
+            : 'none';
+}
+
+/* ANIMAZIONE PERSONAGGI */
+
+function animateCharacterModels(time) {
+
+    enemies.forEach(
+        function(enemy, index) {
+
+            const speedFactor =
+                enemy.userData.state === 'chase'
+                    ? 11
+                    : 5;
+
+            const movement =
+                Math.sin(time * speedFactor + index) * .025;
+
+            enemy.position.y = Math.abs(movement);
+
+            if (enemy.userData.name === 'Luna') {
+
+                const tail =
+                    enemy.children.find(
+                        child =>
+                            child.geometry
+                            && child.geometry.type
+                            === 'CylinderGeometry'
+                    );
+
+                if (tail) {
+                    tail.rotation.z =
+                        Math.sin(time * 16) * .45;
+                }
+            }
+        }
+    );
+}
+
+/* LOOP */
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const delta =
+        Math.min(
+            clock.getDelta(),
+            .05
+        );
+
+    const running =
+        (
+            pressedKeys.ShiftLeft
+            || pressedKeys.ShiftRight
+            || mobileRunning
+        );
+
+    updatePlayer(delta);
+    updateInteractions();
+    updateEnemies(delta, running);
+
+    const elapsed =
+        performance.now() * .001;
+
+    animateCharacterModels(elapsed);
+
+    for (const object of collectibles) {
+
+        if (object.visible) {
+
+            object.rotation.y += delta * 1.5;
+
+            object.position.y =
+                object.userData.originalY
+                + Math.sin(
+                    elapsed * 2.5
+                    + collectibles.indexOf(object)
+                ) * .09;
+        }
+    }
+
+    renderer.render(scene, camera);
+}
+
+updateInventory();
+updateLives();
+animate();
+
+/* RIDIMENSIONAMENTO */
+
+addEventListener(
+    'resize',
+    function() {
+
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            innerWidth,
+            innerHeight
+        );
+    }
+);
+
+</script>
+
+</body>
+</html>
