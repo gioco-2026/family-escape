@@ -140,20 +140,22 @@ canvas{display:block;width:100%;height:100%}
     align-items:center;
     font-size:11px;
 }
-#lives{position:absolute;top:48px;right:64px;font-size:11px}
+#statusBadge{position:absolute;top:48px;right:64px;font-size:11px}
 #danger{
     position:absolute;
     top:52px;
     left:50%;
     transform:translateX(-50%);
     display:none;
-    padding:7px 16px;
-    background:#b91c1c;
+    padding:8px 18px;
+    max-width:74vw;
+    background:rgba(185,28,28,.95);
     border:1px solid #fca5a5;
     border-radius:8px;
     font-weight:900;
     font-size:12px;
-    letter-spacing:1px;
+    letter-spacing:.5px;
+    text-align:center;
 }
 #hiddenBanner{
     position:absolute;
@@ -171,7 +173,7 @@ canvas{display:block;width:100%;height:100%}
 #message{
     position:absolute;
     left:50%;
-    bottom:72px;
+    bottom:74px;
     transform:translateX(-50%);
     display:none;
     min-width:250px;
@@ -311,12 +313,13 @@ canvas{display:block;width:100%;height:100%}
 
 @media(pointer:coarse),(max-width:950px){
     #mobile{display:block}
-    #objective{max-width:240px;font-size:9px;padding:6px 9px}
+    #objective{max-width:235px;font-size:9px;padding:6px 9px}
     #inventory{right:60px;font-size:10px;padding:6px 9px;gap:7px}
-    #lives{top:42px;right:60px;font-size:10px;padding:5px 9px}
+    #statusBadge{top:42px;right:60px;font-size:10px;padding:5px 9px}
     #staminaArea{width:130px;top:10px}
     #interaction{display:none!important}
     #message{bottom:24px;font-size:11px}
+    #danger{font-size:11px;padding:6px 12px}
     .panel{padding:16px 18px}
     .panel h1{font-size:24px}
     .instructions{margin:10px 0;gap:6px}
@@ -338,7 +341,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="rotateNotice" class="active">
     <div class="phoneIcon">📱</div>
     <h2>Ruota il telefono in orizzontale</h2>
-    <p>In orizzontale hai una visuale ampia su tutta la casa e i comandi touch sono comodi per scappare.</p>
+    <p>In orizzontale vedi meglio tutta la casa grande e hai i comandi touch comodi per scappare e nasconderti.</p>
     <button id="rotateSkip" type="button">Continua comunque</button>
 </div>
 
@@ -346,8 +349,8 @@ canvas{display:block;width:100%;height:100%}
     <div class="panel">
         <h1>FAMILY ESCAPE</h1>
         <p>
-            Esplora i due piani della casa illuminata, nasconditi negli armadi se ti sentono,
-            trova i 4 oggetti (chiave, pinza, fusibile, codice) e apri il cancello.
+            Esplora la casa grande a 2 piani, nasconditi negli armadi se ti notano,
+            recupera i 4 oggetti (chiave, pinza, fusibile, codice) e scappa dal cancello.
         </p>
 
         <div class="character-info">
@@ -355,10 +358,10 @@ canvas{display:block;width:100%;height:100%}
         </div>
 
         <div class="instructions">
-            <div class="instruction"><strong>Orizzontale &amp; Touch</strong><br>Pollice sinistro per muoverti, destro per guardarti intorno, tasti USA e CORRI.</div>
-            <div class="instruction"><strong>Nascondigli</strong><br>Avvicinati agli armadi marroni e premi USA per nasconderti dai nemici.</div>
-            <div class="instruction"><strong>2 Piani &amp; Scala</strong><br>Sali la scala a sinistra per cercare al primo piano.</div>
-            <div class="instruction"><strong>4 Oggetti per Scappare</strong><br>Chiave, pinza, fusibile e codice sbloccano il cancello verde.</div>
+            <div class="instruction"><strong>Scappa Se Ti Vedono</strong><br>Se ti notano appare l'avviso: scappa o nasconditi prima che ti prendano!</div>
+            <div class="instruction"><strong>Cattura = Sconfitta</strong><br>Se ti prendono leggi chi ti ha catturato e ricominci la partita.</div>
+            <div class="instruction"><strong>Casa Grande &amp; 2 Piani</strong><br>Stanze ampie, rampa a sinistra per salire al 1° piano e 8 armadi.</div>
+            <div class="instruction"><strong>Orizzontale &amp; Touch</strong><br>Joystick a sinistra, visuale a destra, CORRI e USA/NASCONDI.</div>
         </div>
 
         <button id="startButton" class="primary">ENTRA NELLA CASA</button>
@@ -369,19 +372,19 @@ canvas{display:block;width:100%;height:100%}
 
 <div id="endScreen" class="overlay">
     <div class="panel">
-        <h1 id="endTitle">PARTITA FINITA</h1>
+        <h1 id="endTitle">SEI STATO PRESO</h1>
         <p id="endText"></p>
         <div style="margin-top:18px">
-            <button id="restartButton" class="primary">RIPROVA</button>
+            <button id="restartButton" class="primary">RICOMINCIA</button>
         </div>
-        <a href="index.html" class="secondary">← Scegli un altro personaggio</a>
+        <a href="index.html" class="secondary">← Cambia personaggio</a>
     </div>
 </div>
 
 <div id="hud">
     <div id="objective" class="box">
         <strong>OBIETTIVO</strong>
-        Trova i 4 oggetti sui 2 piani e apri il cancello verde.
+        Trova i 4 oggetti nella casa grande (2 piani) e apri il cancello verde.
     </div>
 
     <div id="inventory" class="box">
@@ -391,8 +394,8 @@ canvas{display:block;width:100%;height:100%}
         <span>🔢 <strong id="codeState">No</strong></span>
     </div>
 
-    <div id="lives" class="box">Vite: ❤️❤️❤️</div>
-    <div id="danger">TI HANNO VISTO!</div>
+    <div id="statusBadge" class="box">Stato: Libero</div>
+    <div id="danger"></div>
     <div id="hiddenBanner">SEI NASCOSTO NELL'ARMADIO</div>
     <div id="message"></div>
     <div id="interaction">Premi E</div>
@@ -439,7 +442,7 @@ document.getElementById('fsButton').addEventListener('touchstart', e => {
     tryFullscreenLandscape();
 }, { passive: false });
 
-/* AUDIO PROCEDURALE STILE GRANNY */
+/* AUDIO PROCEDURALE */
 
 let audioCtx = null;
 
@@ -472,7 +475,7 @@ function playTone(freq, duration, type = 'sine', volume = 0.08, slideTo = null) 
 }
 
 function playFootstep(running) {
-    playTone(running ? 115 : 90, 0.06, 'triangle', running ? 0.07 : 0.04, 48);
+    playTone(running ? 115 : 90, 0.06, 'triangle', running ? 0.065 : 0.035, 48);
 }
 
 function playPickupSound() {
@@ -480,12 +483,16 @@ function playPickupSound() {
     setTimeout(() => playTone(780, 0.18, 'sine', 0.1, 1040), 90);
 }
 
-function playAlertSound() {
-    playTone(190, 0.35, 'sawtooth', 0.09, 110);
+function playSpottedSound() {
+    playTone(240, 0.25, 'sawtooth', 0.09, 130);
+}
+
+function playCaughtSound() {
+    playTone(150, 0.45, 'sawtooth', 0.12, 55);
 }
 
 function playDoorSound() {
-    playTone(150, 0.22, 'triangle', 0.08, 85);
+    playTone(150, 0.2, 'triangle', 0.08, 85);
 }
 
 /* CONFIGURAZIONE PERSONAGGIO */
@@ -497,21 +504,26 @@ document.getElementById('characterName').textContent = selectedCharacter;
 const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
 
 const playerConfigurations = {
-    Ale: { walk: 4.9, run: 8.1, height: 1.48, staminaUse: 15, recovery: 18, noise: .75 },
-    Salvina: { walk: 4.2, run: 6.5, height: 1.72, staminaUse: 15, recovery: 16, noise: .95 },
-    Giovanni: { walk: 3.4, run: 5.3, height: 1.75, staminaUse: 21, recovery: 13, noise: 1.35 },
-    "La sorella": { walk: 4.3, run: 6.7, height: 1.66, staminaUse: 17, recovery: 15, noise: 1.25 },
-    Luna: { walk: 5.6, run: 8.9, height: .82, staminaUse: 12, recovery: 22, noise: .55 }
+    Ale: { walk: 5.1, run: 8.3, height: 1.48, staminaUse: 15, recovery: 18, noise: .72 },
+    Salvina: { walk: 4.3, run: 6.7, height: 1.72, staminaUse: 15, recovery: 16, noise: .9 },
+    Giovanni: { walk: 3.6, run: 5.6, height: 1.75, staminaUse: 20, recovery: 14, noise: 1.3 },
+    "La sorella": { walk: 4.4, run: 6.9, height: 1.66, staminaUse: 16, recovery: 15, noise: 1.2 },
+    Luna: { walk: 5.8, run: 9.1, height: .85, staminaUse: 12, recovery: 22, noise: .55 }
 };
 
 const playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
 
-const FLOOR2_Y = 4.6;
-const WALL_H = 4.6;
-const STAIR_MIN_X = -12.6;
-const STAIR_MAX_X = -8.2;
-const STAIR_MIN_Z = -4.2;
-const STAIR_MAX_Z = 4.2;
+/* DIMENSIONI CASA GRANDE (40 x 42) A 2 PIANI */
+
+const HALF_W = 20;
+const HALF_D = 21;
+const FLOOR2_Y = 4.8;
+const WALL_H = 4.8;
+
+const STAIR_MIN_X = -17.6;
+const STAIR_MAX_X = -12.8;
+const STAIR_MIN_Z = -5.2;
+const STAIR_MAX_Z = 5.2;
 
 /* ELEMENTI HUD */
 
@@ -522,7 +534,7 @@ const dangerBox = document.getElementById('danger');
 const hiddenBanner = document.getElementById('hiddenBanner');
 const interactionBox = document.getElementById('interaction');
 const staminaFill = document.getElementById('staminaFill');
-const livesBox = document.getElementById('lives');
+const statusBadge = document.getElementById('statusBadge');
 const useButton = document.getElementById('useButton');
 
 const keyState = document.getElementById('keyState');
@@ -533,10 +545,10 @@ const codeState = document.getElementById('codeState');
 /* SCENA E RENDERER */
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x162030);
-scene.fog = new THREE.FogExp2(0x162030, .011);
+scene.background = new THREE.Color(0x182334);
+scene.fog = new THREE.FogExp2(0x182334, .0085);
 
-const camera = new THREE.PerspectiveCamera(78, innerWidth / innerHeight, .1, 150);
+const camera = new THREE.PerspectiveCamera(80, innerWidth / innerHeight, .1, 180);
 
 const yawObject = new THREE.Object3D();
 const pitchObject = new THREE.Object3D();
@@ -544,7 +556,7 @@ yawObject.add(pitchObject);
 pitchObject.add(camera);
 scene.add(yawObject);
 
-const spawnPosition = new THREE.Vector3(0, playerConfig.height, 12.2);
+const spawnPosition = new THREE.Vector3(0, playerConfig.height, 17.5);
 yawObject.position.copy(spawnPosition);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -553,10 +565,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.28;
+renderer.toneMappingExposure = 1.3;
 document.body.prepend(renderer.domElement);
 
-/* TEXTURE PROCEDURALI REALISTICHE */
+/* TEXTURE PROCEDURALI */
 
 function makeCanvasTexture(drawFn, repeatX = 1, repeatY = 1) {
     const canvas = document.createElement('canvas');
@@ -578,7 +590,7 @@ const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
     const planks = 8;
     const pw = w / planks;
     for (let i = 0; i < planks; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#6f4223' : '#855330';
+        ctx.fillStyle = i % 2 === 0 ? '#6e4122' : '#865431';
         ctx.fillRect(i * pw, 0, pw - 2, h);
         ctx.strokeStyle = 'rgba(30,15,5,0.28)';
         ctx.beginPath();
@@ -586,18 +598,18 @@ const woodFloorTex = makeCanvasTexture((ctx, w, h) => {
         ctx.lineTo(i * pw, h);
         ctx.stroke();
     }
-}, 8, 8);
+}, 10, 10);
 
 const wallpaperTex = makeCanvasTexture((ctx, w, h) => {
-    ctx.fillStyle = '#c8c2b4';
+    ctx.fillStyle = '#cbc5b8';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(130,120,104,0.25)';
+    ctx.fillStyle = 'rgba(120,110,95,0.22)';
     for (let x = 0; x < w; x += 24) {
         ctx.fillRect(x, 0, 8, h);
     }
     ctx.fillStyle = '#5c4028';
     ctx.fillRect(0, h - 22, w, 22);
-}, 6, 1);
+}, 8, 1);
 
 const tileTex = makeCanvasTexture((ctx, w, h) => {
     ctx.fillStyle = '#cbd5e1';
@@ -607,49 +619,51 @@ const tileTex = makeCanvasTexture((ctx, w, h) => {
     ctx.fillRect(w / 2, h / 2, w / 2, h / 2);
 }, 6, 6);
 
-/* LUCI ACCESE SU ENTRAMBI I PIANI */
+/* LUCI ACCESE SU TUTTA LA CASA GRANDE */
 
-scene.add(new THREE.HemisphereLight(0xfff5db, 0x475569, 1.95));
+scene.add(new THREE.HemisphereLight(0xfff5db, 0x475569, 2.0));
 
-const sunLight = new THREE.DirectionalLight(0xfff1d0, 1.1);
-sunLight.position.set(12, 20, 14);
+const sunLight = new THREE.DirectionalLight(0xfff1d0, 1.15);
+sunLight.position.set(16, 24, 18);
 sunLight.castShadow = true;
 scene.add(sunLight);
 
-/* Torcia leggera del giocatore per vedere sempre nitidi i dettagli vicini */
-const playerTorch = new THREE.PointLight(0xfff3d1, 5.5, 11);
+const playerTorch = new THREE.PointLight(0xfff3d1, 6.0, 12);
 camera.add(playerTorch);
 
-function createLamp(x, y, z, intensity = 28) {
+function createLamp(x, y, z, intensity = 32) {
     const shade = new THREE.Mesh(
-        new THREE.ConeGeometry(.42, .3, 18, true),
+        new THREE.ConeGeometry(.44, .32, 18, true),
         new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: .4, side: THREE.DoubleSide })
     );
     shade.position.set(x, y, z);
     scene.add(shade);
 
     const bulb = new THREE.Mesh(
-        new THREE.SphereGeometry(.11, 10, 10),
+        new THREE.SphereGeometry(.12, 10, 10),
         new THREE.MeshBasicMaterial({ color: 0xfffbeb })
     );
     bulb.position.set(x, y - .06, z);
     scene.add(bulb);
 
-    const light = new THREE.PointLight(0xffe6ad, intensity, 23);
+    const light = new THREE.PointLight(0xffe6ad, intensity, 26);
     light.position.set(x, y - .25, z);
     scene.add(light);
 }
 
-/* Lampadari Piano Terra */
-createLamp(0, 4.15, 10, 30);
-createLamp(9.5, 4.15, 2, 28);
-createLamp(-9.5, 4.15, -10, 28);
-createLamp(9.5, 4.15, -10, 28);
+/* Piano Terra */
+createLamp(0, 4.35, 13, 32);
+createLamp(0, 4.35, 0, 32);
+createLamp(-13, 4.35, -13, 30);
+createLamp(13, 4.35, -13, 30);
+createLamp(13, 4.35, 13, 30);
 
-/* Lampadari Primo Piano */
-createLamp(0, 8.75, 9, 30);
-createLamp(9.5, 8.75, -9, 28);
-createLamp(-9.5, 8.75, -9, 28);
+/* Primo Piano */
+createLamp(0, 9.15, 12, 32);
+createLamp(0, 9.15, 0, 32);
+createLamp(-13, 9.15, -13, 30);
+createLamp(13, 9.15, -13, 30);
+createLamp(13, 9.15, 13, 30);
 
 /* MATERIALI */
 
@@ -665,7 +679,7 @@ const fabricMaterial = new THREE.MeshStandardMaterial({ color: 0x334e68, roughne
 const cushionMaterial = new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: .85 });
 const metalMaterial = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: .65, roughness: .3 });
 
-/* GEOMETRIA CASA A 2 PIANI */
+/* GEOMETRIA CASA GRANDE A 2 PIANI */
 
 const collisionBoxes = [];
 const hidingSpots = [];
@@ -703,104 +717,101 @@ function getFloorHeightAt(x, z, currentFloorY = 0) {
 }
 
 /* Pavimenti */
-createBox(28, .28, 30, 0, -.14, 0, floor1Material, false);
-createBox(9, .02, 9, 9.5, .01, 10.5, kitchenFloorMaterial, false);
+createBox(40, .28, 42, 0, -.14, 0, floor1Material, false);
+createBox(12, .02, 12, 13, .01, 14, kitchenFloorMaterial, false);
 
-/* Solaio 1° piano con vano scala libero a sinistra */
-createBox(15.8, .28, 30, 6.1, FLOOR2_Y - .14, 0, floor2Material, false);
-createBox(12.2, .28, 10.8, -7.9, FLOOR2_Y - .14, -9.6, floor2Material, false);
-createBox(12.2, .28, 10.8, -7.9, FLOOR2_Y - .14, 9.6, floor2Material, false);
-createBox(3.4, .28, 8.4, -13.6, FLOOR2_Y - .14, 0, floor2Material, false);
-createBox(3.4, .28, 8.4, -6.5, FLOOR2_Y - .14, 0, floor2Material, false);
+/* Solaio 1° piano con vano scala ampio a sinistra */
+createBox(22.2, .28, 42, 8.9, FLOOR2_Y - .14, 0, floor2Material, false);
+createBox(17.8, .28, 15.2, -11.1, FLOOR2_Y - .14, -13.4, floor2Material, false);
+createBox(17.8, .28, 15.2, -11.1, FLOOR2_Y - .14, 13.4, floor2Material, false);
+createBox(4.8, .28, 11.6, -17.6, FLOOR2_Y - .14, 0, floor2Material, false);
+createBox(4.8, .28, 11.6, -10.4, FLOOR2_Y - .14, 0, floor2Material, false);
 
 /* Tetto */
-createBox(28, .28, 30, 0, FLOOR2_Y + WALL_H + .14, 0, ceilingMaterial, false);
+createBox(40, .28, 42, 0, FLOOR2_Y + WALL_H + .14, 0, ceilingMaterial, false);
 
-/* Scala ampia e fluida */
-const stepsCount = 18;
+/* Scala ampia tra piano terra e primo piano */
+const stepsCount = 20;
 for (let i = 0; i < stepsCount; i++) {
     const t = (i + .5) / stepsCount;
     const stepZ = STAIR_MAX_Z - t * (STAIR_MAX_Z - STAIR_MIN_Z);
     const stepTopY = t * FLOOR2_Y;
-    createBox(4.0, .24, .58, -10.4, stepTopY - .12, stepZ, woodMaterial, false);
+    createBox(4.4, .24, .62, -15.2, stepTopY - .12, stepZ, woodMaterial, false);
 }
 
 /* Ringhiera al 1° piano attorno alla scala */
-createBox(.14, 1.05, 8.4, -8.15, FLOOR2_Y + .52, 0, darkWoodMaterial, true);
-createBox(2.4, 1.05, .14, -9.3, FLOOR2_Y + .52, -4.25, darkWoodMaterial, true);
-createBox(2.4, 1.05, .14, -9.3, FLOOR2_Y + .52, 4.25, darkWoodMaterial, true);
+createBox(.15, 1.05, 10.4, -12.75, FLOOR2_Y + .52, 0, darkWoodMaterial, true);
+createBox(2.6, 1.05, .15, -14.0, FLOOR2_Y + .52, -5.25, darkWoodMaterial, true);
+createBox(2.6, 1.05, .15, -14.0, FLOOR2_Y + .52, 5.25, darkWoodMaterial, true);
 
-/* Pareti esterne */
-createBox(28, WALL_H * 2, .36, 0, WALL_H, -15, outerWallMaterial);
-createBox(28, WALL_H * 2, .36, 0, WALL_H, 15, outerWallMaterial);
-createBox(.36, WALL_H * 2, 30, -14, WALL_H, 0, outerWallMaterial);
-createBox(.36, WALL_H * 2, 30, 14, WALL_H, 0, outerWallMaterial);
+/* Mura perimetrali casa grande */
+createBox(40, WALL_H * 2, .38, 0, WALL_H, -HALF_D, outerWallMaterial);
+createBox(40, WALL_H * 2, .38, 0, WALL_H, HALF_D, outerWallMaterial);
+createBox(.38, WALL_H * 2, 42, -HALF_W, WALL_H, 0, outerWallMaterial);
+createBox(.38, WALL_H * 2, 42, HALF_W, WALL_H, 0, outerWallMaterial);
 
-/* Finestre decorative luminose */
+/* Finestre luminose */
 function createWindow(x, y, z, rotY = 0) {
-    const frame = new THREE.Mesh(
-        new THREE.BoxGeometry(2.4, 1.6, .18),
-        darkWoodMaterial
-    );
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.7, .18), darkWoodMaterial);
     frame.position.set(x, y, z);
     frame.rotation.y = rotY;
     scene.add(frame);
 
     const glass = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 1.3, .22),
+        new THREE.BoxGeometry(2.5, 1.4, .22),
         new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
     glass.position.set(x, y, z);
     glass.rotation.y = rotY;
     scene.add(glass);
 }
-createWindow(-7, 2.4, 14.85, 0);
-createWindow(7, 2.4, 14.85, 0);
-createWindow(-7, FLOOR2_Y + 2.4, 14.85, 0);
-createWindow(7, FLOOR2_Y + 2.4, 14.85, 0);
-createWindow(13.85, FLOOR2_Y + 2.4, -8, Math.PI / 2);
+createWindow(-9, 2.5, HALF_D - .15, 0);
+createWindow(9, 2.5, HALF_D - .15, 0);
+createWindow(-9, FLOOR2_Y + 2.5, HALF_D - .15, 0);
+createWindow(9, FLOOR2_Y + 2.5, HALF_D - .15, 0);
+createWindow(HALF_W - .15, FLOOR2_Y + 2.5, -10, Math.PI / 2);
 
-/* Pareti interne Piano Terra (corridoi larghi per evitare incagli) */
-createBox(.3, WALL_H, 8.5, -5.2, WALL_H / 2, -10.7, wallMaterial);
-createBox(.3, WALL_H, 6.5, -5.2, WALL_H / 2, 1.5, wallMaterial);
-createBox(.3, WALL_H, 6.5, -5.2, WALL_H / 2, 11.7, wallMaterial);
+/* Pareti interne Piano Terra (con ampie aperture per muoversi e scappare facilmente) */
+createBox(.32, WALL_H, 12.0, -7.5, WALL_H / 2, -14.5, wallMaterial);
+createBox(.32, WALL_H, 9.0, -7.5, WALL_H / 2, 1.5, wallMaterial);
+createBox(.32, WALL_H, 9.0, -7.5, WALL_H / 2, 16.0, wallMaterial);
 
-createBox(.3, WALL_H, 8.0, 5.2, WALL_H / 2, -11.0, wallMaterial);
-createBox(.3, WALL_H, 6.5, 5.2, WALL_H / 2, -.5, wallMaterial);
-createBox(.3, WALL_H, 8.0, 5.2, WALL_H / 2, 11.0, wallMaterial);
+createBox(.32, WALL_H, 11.5, 7.5, WALL_H / 2, -14.8, wallMaterial);
+createBox(.32, WALL_H, 9.0, 7.5, WALL_H / 2, -1.0, wallMaterial);
+createBox(.32, WALL_H, 11.5, 7.5, WALL_H / 2, 14.8, wallMaterial);
 
-createBox(6.8, WALL_H, .3, -10.6, WALL_H / 2, -5.6, wallMaterial);
-createBox(6.8, WALL_H, .3, -10.6, WALL_H / 2, 6.2, wallMaterial);
-createBox(6.8, WALL_H, .3, 10.6, WALL_H / 2, -5.6, wallMaterial);
-createBox(6.8, WALL_H, .3, 10.6, WALL_H / 2, 6.2, wallMaterial);
+createBox(9.5, WALL_H, .32, -15.0, WALL_H / 2, -7.8, wallMaterial);
+createBox(9.5, WALL_H, .32, -15.0, WALL_H / 2, 8.2, wallMaterial);
+createBox(9.5, WALL_H, .32, 15.0, WALL_H / 2, -7.8, wallMaterial);
+createBox(9.5, WALL_H, .32, 15.0, WALL_H / 2, 8.2, wallMaterial);
 
 /* Pareti interne Primo Piano */
 const y2Mid = FLOOR2_Y + WALL_H / 2;
-createBox(.3, WALL_H, 8.5, -4.6, y2Mid, -10.7, wallMaterial);
-createBox(.3, WALL_H, 7.5, -4.6, y2Mid, 9.8, wallMaterial);
-createBox(.3, WALL_H, 8.5, 4.6, y2Mid, -10.7, wallMaterial);
-createBox(.3, WALL_H, 7.5, 4.6, y2Mid, 9.8, wallMaterial);
-createBox(7.2, WALL_H, .3, 10.2, y2Mid, -2.5, wallMaterial);
-createBox(7.2, WALL_H, .3, 10.2, y2Mid, 3.5, wallMaterial);
+createBox(.32, WALL_H, 11.5, -7.0, y2Mid, -14.8, wallMaterial);
+createBox(.32, WALL_H, 10.0, -7.0, y2Mid, 15.5, wallMaterial);
+createBox(.32, WALL_H, 11.5, 7.0, y2Mid, -14.8, wallMaterial);
+createBox(.32, WALL_H, 10.0, 7.0, y2Mid, 15.5, wallMaterial);
+createBox(9.5, WALL_H, .32, 15.0, y2Mid, -4.0, wallMaterial);
+createBox(9.5, WALL_H, .32, 15.0, y2Mid, 5.0, wallMaterial);
 
-/* ARMADI NASCONDIGLIO STILE GRANNY */
+/* 8 ARMADI NASCONDIGLIO (4 PIANO TERRA + 4 PRIMO PIANO) */
 
 function createWardrobe(x, floorY, z, rotY = 0) {
     const group = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.5, .95), darkWoodMaterial);
-    body.position.y = 1.25;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.55, 1.0), darkWoodMaterial);
+    body.position.y = 1.275;
     body.castShadow = true;
     body.receiveShadow = true;
 
-    const doorL = new THREE.Mesh(new THREE.BoxGeometry(.7, 2.3, .08), woodMaterial);
-    doorL.position.set(-.36, 1.25, .48);
-    const doorR = new THREE.Mesh(new THREE.BoxGeometry(.7, 2.3, .08), woodMaterial);
-    doorR.position.set(.36, 1.25, .48);
+    const doorL = new THREE.Mesh(new THREE.BoxGeometry(.75, 2.35, .08), woodMaterial);
+    doorL.position.set(-.38, 1.275, .51);
+    const doorR = new THREE.Mesh(new THREE.BoxGeometry(.75, 2.35, .08), woodMaterial);
+    doorR.position.set(.38, 1.275, .51);
 
-    const handleL = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 8), metalMaterial);
-    handleL.position.set(-.08, 1.2, .54);
-    const handleR = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 8), metalMaterial);
-    handleR.position.set(.08, 1.2, .54);
+    const handleL = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), metalMaterial);
+    handleL.position.set(-.08, 1.22, .57);
+    const handleR = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8), metalMaterial);
+    handleR.position.set(.08, 1.22, .57);
 
     group.add(body, doorL, doorR, handleL, handleR);
     group.position.set(x, floorY, z);
@@ -810,13 +821,13 @@ function createWardrobe(x, floorY, z, rotY = 0) {
     collisionBoxes.push({
         x,
         z,
-        width: rotY === 0 ? 1.5 : .95,
-        depth: rotY === 0 ? .95 : 1.5,
+        width: rotY === 0 || Math.abs(rotY - Math.PI) < .1 ? 1.6 : 1.0,
+        depth: rotY === 0 || Math.abs(rotY - Math.PI) < .1 ? 1.0 : 1.6,
         minY: floorY,
-        maxY: floorY + 2.5
+        maxY: floorY + 2.55
     });
 
-    const exitOffset = new THREE.Vector3(0, 0, 1.35).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
+    const exitOffset = new THREE.Vector3(0, 0, 1.45).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY);
     hidingSpots.push({
         position: new THREE.Vector3(x, floorY, z),
         exitPosition: new THREE.Vector3(x + exitOffset.x, floorY + playerConfig.height, z + exitOffset.z),
@@ -825,58 +836,65 @@ function createWardrobe(x, floorY, z, rotY = 0) {
     });
 }
 
-createWardrobe(-3.6, 0, 13.8, Math.PI);
-createWardrobe(12.8, 0, 0, -Math.PI / 2);
-createWardrobe(-3.4, FLOOR2_Y, -13.8, 0);
-createWardrobe(12.8, FLOOR2_Y, 0, -Math.PI / 2);
+/* Armadi piano terra */
+createWardrobe(-4.2, 0, 19.2, Math.PI);
+createWardrobe(4.2, 0, 19.2, Math.PI);
+createWardrobe(19.2, 0, 0, -Math.PI / 2);
+createWardrobe(-19.2, 0, -14, Math.PI / 2);
+
+/* Armadi primo piano */
+createWardrobe(-4.2, FLOOR2_Y, -19.2, 0);
+createWardrobe(4.2, FLOOR2_Y, -19.2, 0);
+createWardrobe(19.2, FLOOR2_Y, 0, -Math.PI / 2);
+createWardrobe(-4.2, FLOOR2_Y, 19.2, Math.PI);
 
 /* ARREDI REALISTICI */
 
 /* Salotto piano terra */
-createBox(3.4, .55, 1.05, 0, .275, 2.4, fabricMaterial);
-createBox(3.4, .55, .28, 0, .75, 2.8, fabricMaterial);
-createBox(.55, .32, .5, -1.1, .68, 2.35, cushionMaterial);
-createBox(.55, .32, .5, 1.1, .68, 2.35, cushionMaterial);
-createBox(1.8, .45, .95, 0, .225, .45, darkWoodMaterial);
-createBox(2.4, .55, .55, 0, .275, -1.6, woodMaterial);
-createBox(1.8, 1.0, .12, 0, 1.08, -1.6, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: .2 }));
-createBox(4.4, .03, 3.4, 0, .015, 1.3, new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: .95 }), false);
+createBox(3.8, .58, 1.1, 0, .29, 3.2, fabricMaterial);
+createBox(3.8, .58, .3, 0, .78, 3.65, fabricMaterial);
+createBox(.6, .34, .55, -1.2, .72, 3.15, cushionMaterial);
+createBox(.6, .34, .55, 1.2, .72, 3.15, cushionMaterial);
+createBox(2.0, .46, 1.0, 0, .23, 1.0, darkWoodMaterial);
+createBox(2.6, .58, .58, 0, .29, -2.5, woodMaterial);
+createBox(2.0, 1.05, .12, 0, 1.12, -2.5, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: .2 }));
+createBox(5.2, .03, 4.0, 0, .015, 1.5, new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: .95 }), false);
 
 /* Cucina piano terra */
-createBox(3.2, .95, 1.3, 9.5, .475, 10.2, woodMaterial);
-createBox(3.3, .08, 1.4, 9.5, .99, 10.2, metalMaterial);
-createBox(1.3, 2.2, 1.15, 12.6, 1.1, 12.2, new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: .35, metalness: .25 }));
+createBox(3.6, .96, 1.4, 13.0, .48, 14.0, woodMaterial);
+createBox(3.7, .08, 1.5, 13.0, 1.0, 14.0, metalMaterial);
+createBox(1.4, 2.2, 1.2, 17.6, 1.1, 17.5, new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: .35, metalness: .25 }));
 
 /* Tavoli stanze nord piano terra */
-createBox(3.2, .82, 1.35, -9.8, .41, -10.5, woodMaterial);
-createBox(3.2, .82, 1.35, 9.8, .41, -10.5, woodMaterial);
+createBox(3.6, .84, 1.4, -14.0, .42, -14.5, woodMaterial);
+createBox(3.6, .84, 1.4, 14.0, .42, -14.5, woodMaterial);
 
-/* Primo piano: camera padronale, studio e camera ospiti */
-createBox(2.6, .55, 3.1, -10.5, FLOOR2_Y + .275, -10.5, fabricMaterial);
-createBox(2.7, 1.3, .25, -10.5, FLOOR2_Y + .65, -12.15, darkWoodMaterial);
-createBox(2.8, .82, 1.2, 0, FLOOR2_Y + .41, -9.5, woodMaterial);
-createBox(2.6, 2.3, .55, 0, FLOOR2_Y + 1.15, -13.2, darkWoodMaterial);
-createBox(2.2, .55, 2.8, 10.5, FLOOR2_Y + .275, -10.5, cushionMaterial);
-createBox(2.8, .82, 1.2, 9.5, FLOOR2_Y + .41, 8.5, woodMaterial);
-createBox(4.4, .03, 3.6, 0, FLOOR2_Y + .015, 8.5, new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: .95 }), false);
+/* Primo piano */
+createBox(3.0, .58, 3.4, -14.5, FLOOR2_Y + .29, -14.5, fabricMaterial);
+createBox(3.1, 1.35, .26, -14.5, FLOOR2_Y + .675, -16.3, darkWoodMaterial);
+createBox(3.2, .84, 1.3, 0, FLOOR2_Y + .42, -13.5, woodMaterial);
+createBox(3.0, 2.4, .6, 0, FLOOR2_Y + 1.2, -18.5, darkWoodMaterial);
+createBox(2.6, .58, 3.2, 14.5, FLOOR2_Y + .29, -14.5, cushionMaterial);
+createBox(3.2, .84, 1.3, 13.5, FLOOR2_Y + .42, 13.5, woodMaterial);
+createBox(5.2, .03, 4.2, 0, FLOOR2_Y + .015, 13.0, new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: .95 }), false);
 
-/* Quadri decorativi alle pareti */
+/* Quadri decorativi */
 function createPainting(x, y, z, color, rotY = 0) {
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, .08), darkWoodMaterial);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.05, .08), darkWoodMaterial);
     frame.position.set(x, y, z);
     frame.rotation.y = rotY;
     scene.add(frame);
 
     const art = new THREE.Mesh(
-        new THREE.BoxGeometry(1.18, .78, .1),
+        new THREE.BoxGeometry(1.26, .82, .1),
         new THREE.MeshStandardMaterial({ color, roughness: .6 })
     );
     art.position.set(x, y, z);
     art.rotation.y = rotY;
     scene.add(art);
 }
-createPainting(0, 2.5, 4.9, 0xd97706, Math.PI);
-createPainting(0, FLOOR2_Y + 2.5, 14.75, 0x2563eb, Math.PI);
+createPainting(0, 2.6, 6.5, 0xd97706, Math.PI);
+createPainting(0, FLOOR2_Y + 2.6, HALF_D - .25, 0x2563eb, Math.PI);
 
 /* 4 OGGETTI DA RACCOGLIERE */
 
@@ -894,15 +912,15 @@ function createCollectible(type, label, color, x, y, z) {
     const group = new THREE.Group();
 
     if (type === 'key') {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(.21, .06, 10, 24), material);
-        const stem = new THREE.Mesh(new THREE.BoxGeometry(.58, .09, .09), material);
-        stem.position.x = .36;
-        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.1, .24, .09), material);
-        tooth.position.set(.6, -.09, 0);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.22, .065, 10, 24), material);
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(.6, .09, .09), material);
+        stem.position.x = .38;
+        const tooth = new THREE.Mesh(new THREE.BoxGeometry(.1, .25, .09), material);
+        tooth.position.set(.62, -.09, 0);
         group.add(ring, stem, tooth);
         group.rotation.x = Math.PI / 2;
     } else if (type === 'pliers') {
-        const armA = new THREE.Mesh(new THREE.BoxGeometry(.13, .82, .11), material);
+        const armA = new THREE.Mesh(new THREE.BoxGeometry(.13, .85, .11), material);
         const armB = armA.clone();
         armA.rotation.z = .27;
         armB.rotation.z = -.27;
@@ -910,13 +928,13 @@ function createCollectible(type, label, color, x, y, z) {
         armB.position.x = .1;
         group.add(armA, armB);
     } else if (type === 'fuse') {
-        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .72, 16), material);
+        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .74, 16), material);
         fuse.rotation.z = Math.PI / 2;
         group.add(fuse);
     } else {
-        const card = new THREE.Mesh(new THREE.BoxGeometry(.56, .36, .06), material);
+        const card = new THREE.Mesh(new THREE.BoxGeometry(.58, .38, .06), material);
         const stripe = new THREE.Mesh(
-            new THREE.BoxGeometry(.4, .07, .08),
+            new THREE.BoxGeometry(.42, .07, .08),
             new THREE.MeshBasicMaterial({ color: 0xffffff })
         );
         stripe.position.y = .06;
@@ -932,20 +950,20 @@ function createCollectible(type, label, color, x, y, z) {
     collectibles.push(group);
 }
 
-createCollectible('key', 'chiave', 0xffcc00, -9.8, 1.2, -10.5);
-createCollectible('pliers', 'pinza', 0xff5533, 9.8, 1.2, -10.5);
-createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.2, -9.5);
-createCollectible('code', 'codice', 0xa855f7, 9.5, FLOOR2_Y + 1.2, 8.5);
+createCollectible('key', 'chiave', 0xffcc00, -14.0, 1.25, -14.5);
+createCollectible('pliers', 'pinza', 0xff5533, 14.0, 1.25, -14.5);
+createCollectible('fuse', 'fusibile', 0x38bdf8, 0, FLOOR2_Y + 1.25, -13.5);
+createCollectible('code', 'codice', 0xa855f7, 13.5, FLOOR2_Y + 1.25, 13.5);
 
 /* CANCELLO DI FUGA */
 
 const exitDoor = createBox(
-    3.0,
-    3.8,
-    .36,
+    3.2,
+    3.9,
+    .38,
     0,
-    1.9,
-    -14.72,
+    1.95,
+    -HALF_D + .28,
     new THREE.MeshStandardMaterial({
         color: 0x16a34a,
         emissive: 0x14532d,
@@ -954,7 +972,7 @@ const exitDoor = createBox(
     true
 );
 
-/* PERSONAGGI 3D REALISTICI */
+/* PERSONAGGI 3D CON FRASI PERSONALIZZATE */
 
 function limbMaterial(color) {
     return new THREE.MeshStandardMaterial({ color, roughness: .75 });
@@ -1067,8 +1085,11 @@ function createSalvina() {
         hasHat: true
     });
     group.userData.name = 'Salvina';
-    group.userData.speed = 3.1;
-    group.userData.view = 9.5;
+    group.userData.speed = 3.25;
+    group.userData.view = 8.2;
+    group.userData.spotText = 'La strega ti ha visto! Scappa prima che ti fa cadere nella vasca!';
+    group.userData.catchTitle = 'TI HA PRESO LA STREGA';
+    group.userData.catchText = 'La strega ti ha beccato e ti ha fatto cadere nella vasca! Devi ricominciare.';
     group.userData.state = 'patrol';
     return group;
 }
@@ -1080,11 +1101,14 @@ function createGiovanni() {
         shirtColor: 0xb45309,
         pantsColor: 0x334155,
         hairColor: 0x451a03,
-        scale: 1.16
+        scale: 1.22
     });
     group.userData.name = 'Giovanni';
-    group.userData.speed = 2.45;
-    group.userData.view = 7.8;
+    group.userData.speed = 2.65;
+    group.userData.view = 7.4;
+    group.userData.spotText = 'Giovanni il ciccio ti ha visto! Ora ti mangia, scappa!';
+    group.userData.catchTitle = 'TI HA MANGIATO GIOVANNI';
+    group.userData.catchText = 'Giovanni il ciccio ti ha acchiappato e ti ha mangiato! Devi ricominciare.';
     group.userData.state = 'patrol';
     return group;
 }
@@ -1100,8 +1124,11 @@ function createSister() {
         hasMegaphone: true
     });
     group.userData.name = 'La sorella';
-    group.userData.speed = 2.9;
-    group.userData.view = 8.4;
+    group.userData.speed = 3.0;
+    group.userData.view = 7.8;
+    group.userData.spotText = 'Giada ti ha visto! Ora chiama i genitori, scappa via!';
+    group.userData.catchTitle = 'GIADA TI HA BECCATO';
+    group.userData.catchText = 'Giada ti ha preso e ha chiamato i genitori! Devi ricominciare.';
     group.userData.state = 'patrol';
     return group;
 }
@@ -1158,13 +1185,16 @@ function createLuna() {
     group.userData.name = 'Luna';
     group.userData.speed = 3.85;
     group.userData.view = 6.8;
+    group.userData.spotText = 'Luna ti ha visto! Sta per dare l\'allarme, scappa!';
+    group.userData.catchTitle = 'TI HA PRESO LUNA';
+    group.userData.catchText = 'Luna ti ha scovato e ha chiamato tutti! Devi ricominciare.';
     group.userData.state = 'patrol';
     group.userData.tail = tail;
     group.userData.legs = legs;
     return group;
 }
 
-/* NEMICI CON PERCORSI DI PATTUGLIA PULITI (NO INCASTRI) */
+/* NEMICI SU PIANO TERRA E PRIMO PIANO (NON SCATTANO TUTTI INSIEME) */
 
 const enemies = [];
 
@@ -1186,31 +1216,31 @@ function addEnemy(enemy, floorY, waypoints) {
 }
 
 addEnemy(createSalvina(), 0, [
-    { x: -7.5, z: -8.5 },
-    { x: -2.5, z: -8.5 },
-    { x: -2.5, z: 6.5 },
-    { x: -7.5, z: 6.5 }
+    { x: -11.5, z: -12.0 },
+    { x: -3.5, z: -12.0 },
+    { x: -3.5, z: 10.0 },
+    { x: -11.5, z: 10.0 }
 ]);
 
 addEnemy(createGiovanni(), 0, [
-    { x: 7.5, z: 8.5 },
-    { x: 2.5, z: 8.5 },
-    { x: 2.5, z: -7.5 },
-    { x: 7.5, z: -7.5 }
+    { x: 11.5, z: 12.0 },
+    { x: 3.5, z: 12.0 },
+    { x: 3.5, z: -11.0 },
+    { x: 11.5, z: -11.0 }
 ]);
 
 addEnemy(createSister(), FLOOR2_Y, [
-    { x: -2.5, z: -8.0 },
-    { x: 2.5, z: -8.0 },
-    { x: 2.5, z: 7.5 },
-    { x: -2.5, z: 7.5 }
+    { x: -3.5, z: -11.5 },
+    { x: 3.5, z: -11.5 },
+    { x: 3.5, z: 11.5 },
+    { x: -3.5, z: 11.5 }
 ]);
 
 addEnemy(createLuna(), FLOOR2_Y, [
-    { x: 7.5, z: 7.0 },
-    { x: 2.5, z: 7.0 },
-    { x: 2.5, z: -7.0 },
-    { x: 7.5, z: -7.0 }
+    { x: 11.0, z: 10.5 },
+    { x: 3.5, z: 10.5 },
+    { x: 3.5, z: -10.5 },
+    { x: 11.0, z: -10.5 }
 ]);
 
 /* STATO PARTITA */
@@ -1222,7 +1252,6 @@ let gameEnded = false;
 let isHidden = false;
 let currentHidingSpot = null;
 
-let lives = 3;
 let stamina = 100;
 let interactionTarget = null;
 let interactionObject = null;
@@ -1254,7 +1283,7 @@ const clock = new THREE.Clock();
 function collides(x, z, footY = 0) {
     const radius = selectedCharacter === 'Luna' ? .26 : .38;
 
-    if (x < -13.35 || x > 13.35 || z < -14.35 || z > 14.35) {
+    if (x < -HALF_W + .65 || x > HALF_W - .65 || z < -HALF_D + .65 || z > HALF_D - .65) {
         return true;
     }
 
@@ -1287,10 +1316,10 @@ function collides(x, z, footY = 0) {
     return false;
 }
 
-/* CONTROLLO LINEA DI VISTA TRA NEMICO E GIOCATORE (NO VISTA ATTRAVERSO I MURI) */
+/* LINEA DI VISTA (NON TI VEDONO ATTRAVERSO I MURI) */
 
 function hasLineOfSight(fromPos, toPos, floorY) {
-    const steps = 10;
+    const steps = 12;
     for (let i = 1; i < steps; i++) {
         const t = i / steps;
         const sx = fromPos.x + (toPos.x - fromPos.x) * t;
@@ -1332,8 +1361,9 @@ function updateInventory() {
     codeState.textContent = hasCode ? 'Sì' : 'No';
 }
 
-function updateLives() {
-    livesBox.textContent = 'Vite: ' + '❤️'.repeat(Math.max(lives, 0));
+function setStatusLabel(text, color = '#e2e8f0') {
+    statusBadge.textContent = text;
+    statusBadge.style.color = color;
 }
 
 /* AVVIO E INPUT */
@@ -1496,6 +1526,7 @@ function interact() {
         isHidden = false;
         yawObject.position.copy(currentHidingSpot.exitPosition);
         hiddenBanner.style.display = 'none';
+        setStatusLabel('Stato: Libero', '#86efac');
         playDoorSound();
         showMessage('Sei uscito dall\'armadio.');
         currentHidingSpot = null;
@@ -1508,9 +1539,11 @@ function interact() {
         yawObject.position.copy(interactionObject.insidePosition);
         yawAngle = interactionObject.yaw;
         pitchAngle = 0;
+        dangerBox.style.display = 'none';
         hiddenBanner.style.display = 'block';
+        setStatusLabel('Stato: Nascosto', '#93c5fd');
         playDoorSound();
-        showMessage('Sei nascosto: i nemici non possono prenderti.');
+        showMessage('Sei nascosto nell\'armadio! Non possono prenderti.');
         return;
     }
 
@@ -1538,7 +1571,7 @@ function interact() {
     if (interactionTarget === 'exit') {
         if (hasKey && hasPliers && hasFuse && hasCode) {
             playPickupSound();
-            finishGame(true, 'Hai raccolto tutti i 4 oggetti, sbloccato il cancello e completato la fuga!');
+            finishGame(true, 'SEI FUGGITO!', 'Hai trovato tutti i 4 oggetti, sbloccato il cancello e completato la fuga!');
         } else {
             const missing = [];
             if (!hasKey) missing.push('chiave');
@@ -1551,43 +1584,30 @@ function interact() {
     }
 }
 
-/* FINE E CATTURA */
+/* VITTORIA E CATTURA (GAME OVER IMMEDIATO CON MESSAGGIO DEL PERSONAGGIO) */
 
-function finishGame(win, text) {
+function finishGame(win, title, text) {
     gameEnded = true;
+    dangerBox.style.display = 'none';
     if (document.pointerLockElement) {
         document.exitPointerLock();
     }
-    document.getElementById('endTitle').textContent = win ? 'SEI FUGGITO!' : 'GAME OVER';
+    document.getElementById('endTitle').textContent = title;
     document.getElementById('endText').textContent = text;
     endScreen.style.display = 'flex';
 }
 
-function capturePlayer(enemyName) {
-    if (isHidden) return;
-
-    lives--;
-    updateLives();
-    playAlertSound();
-
-    if (lives <= 0) {
-        finishGame(false, enemyName + ' ti ha catturato tre volte.');
-        return;
-    }
-
-    showMessage(enemyName + ' ti ha catturato! Ti restano ' + lives + ' vite.');
-    yawObject.position.copy(spawnPosition);
-    stamina = 100;
-
-    for (const enemy of enemies) {
-        enemy.position.copy(enemy.userData.waypoints[0]);
-        enemy.userData.wpIndex = 0;
-        enemy.userData.state = 'patrol';
-        enemy.userData.alerted = false;
-    }
+function capturePlayer(enemy) {
+    if (isHidden || gameEnded) return;
+    playCaughtSound();
+    finishGame(
+        false,
+        enemy.userData.catchTitle,
+        enemy.userData.catchText
+    );
 }
 
-/* MOVIMENTO GIOCATORE + HEAD-BOB REALISTICO */
+/* MOVIMENTO GIOCATORE + HEAD-BOB */
 
 function updatePlayer(delta) {
     if (!gameStarted || gameEnded) return;
@@ -1620,263 +1640,4 @@ function updatePlayer(delta) {
         && (pressedKeys.ShiftLeft || pressedKeys.ShiftRight || mobileRunning)
         && stamina > 0;
 
-    const speed = running ? playerConfig.run : playerConfig.walk;
-
-    if (running) {
-        stamina -= playerConfig.staminaUse * delta;
-    } else {
-        stamina += playerConfig.recovery * delta;
-    }
-
-    stamina = THREE.MathUtils.clamp(stamina, 0, 100);
-    staminaFill.style.width = stamina + '%';
-
-    const currentFootY = yawObject.position.y - playerConfig.height;
-
-    if (!moving) {
-        bobPhase = 0;
-        camera.position.y = THREE.MathUtils.lerp(camera.position.y, 0, .15);
-        return;
-    }
-
-    const length = Math.hypot(forward, right);
-    if (length > 1) {
-        forward /= length;
-        right /= length;
-    }
-
-    const forwardVector = new THREE.Vector3(-Math.sin(yawAngle), 0, -Math.cos(yawAngle));
-    const rightVector = new THREE.Vector3(Math.cos(yawAngle), 0, -Math.sin(yawAngle));
-
-    const movement = forwardVector
-        .multiplyScalar(forward)
-        .add(rightVector.multiplyScalar(right))
-        .multiplyScalar(speed * delta);
-
-    const nextX = yawObject.position.x + movement.x;
-    const nextZ = yawObject.position.z + movement.z;
-
-    if (!collides(nextX, yawObject.position.z, currentFootY)) {
-        yawObject.position.x = nextX;
-    }
-    if (!collides(yawObject.position.x, nextZ, currentFootY)) {
-        yawObject.position.z = nextZ;
-    }
-
-    const targetFootY = getFloorHeightAt(yawObject.position.x, yawObject.position.z, currentFootY);
-    yawObject.position.y = targetFootY + playerConfig.height;
-
-    /* Oscillazione camminata e suoni passi */
-    bobPhase += delta * (running ? 14 : 9);
-    camera.position.y = Math.sin(bobPhase) * (running ? .055 : .03);
-
-    stepTimer -= delta;
-    if (stepTimer <= 0) {
-        playFootstep(running);
-        stepTimer = running ? .33 : .5;
-    }
-}
-
-/* RILEVAMENTO INTERAZIONI */
-
-function updateInteractions() {
-    if (isHidden) {
-        interactionTarget = 'wardrobe';
-        interactionBox.textContent = 'E - Esci dall\'armadio';
-        interactionBox.style.display = !isTouch ? 'block' : 'none';
-        useButton.textContent = 'ESCI';
-        useButton.style.opacity = '1';
-        useButton.style.transform = 'scale(1.06)';
-        return;
-    }
-
-    interactionTarget = null;
-    interactionObject = null;
-
-    for (const object of collectibles) {
-        if (object.visible && yawObject.position.distanceTo(object.position) < 2.1) {
-            interactionTarget = 'collectible';
-            interactionObject = object;
-            interactionBox.textContent = 'E - Raccogli ' + object.userData.label;
-            useButton.textContent = 'PRENDI';
-        }
-    }
-
-    if (!interactionTarget) {
-        for (const spot of hidingSpots) {
-            if (yawObject.position.distanceTo(spot.insidePosition) < 2.1) {
-                interactionTarget = 'wardrobe';
-                interactionObject = spot;
-                interactionBox.textContent = 'E - Nasconditi nell\'armadio';
-                useButton.textContent = 'NASCONDI';
-                break;
-            }
-        }
-    }
-
-    if (!interactionTarget && yawObject.position.distanceTo(exitDoor.position) < 2.4) {
-        interactionTarget = 'exit';
-        interactionObject = exitDoor;
-        interactionBox.textContent = 'E - Apri il cancello';
-        useButton.textContent = 'APRI';
-    }
-
-    if (!interactionTarget) {
-        useButton.textContent = 'USA';
-    }
-
-    interactionBox.style.display = interactionTarget && !isTouch ? 'block' : 'none';
-    useButton.style.opacity = interactionTarget ? '1' : '.45';
-    useButton.style.transform = interactionTarget ? 'scale(1.06)' : 'scale(1)';
-}
-
-/* IA NEMICI CON PATTUGLIA E LINEA DI VISTA */
-
-function updateEnemies(delta, playerRunning) {
-    let dangerDetected = false;
-    const playerFootY = yawObject.position.y - playerConfig.height;
-
-    enemies.forEach(enemy => {
-        const floorY = enemy.userData.floorY;
-        const sameFloor = Math.abs(floorY - playerFootY) < 1.8;
-        const distance = enemy.position.distanceTo(yawObject.position);
-
-        const hearingMultiplier = playerRunning ? 1.45 * playerConfig.noise : playerConfig.noise;
-        const detectionRange = enemy.userData.view * hearingMultiplier;
-
-        const canSee =
-            !isHidden
-            && sameFloor
-            && distance < detectionRange
-            && hasLineOfSight(enemy.position, yawObject.position, floorY);
-
-        if (canSee) {
-            if (!enemy.userData.alerted) {
-                playAlertSound();
-                enemy.userData.alerted = true;
-            }
-            enemy.userData.state = 'chase';
-            enemy.userData.lastSeen.copy(yawObject.position);
-            dangerDetected = true;
-        } else if (enemy.userData.state === 'chase') {
-            enemy.userData.state = 'search';
-            enemy.userData.alerted = false;
-        }
-
-        let target;
-        let speed;
-
-        if (enemy.userData.state === 'chase') {
-            target = yawObject.position.clone();
-            speed = enemy.userData.speed;
-        } else if (enemy.userData.state === 'search') {
-            target = enemy.userData.lastSeen.clone();
-            speed = enemy.userData.speed * .75;
-            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < .8) {
-                enemy.userData.state = 'patrol';
-            }
-        } else {
-            const wps = enemy.userData.waypoints;
-            target = wps[enemy.userData.wpIndex];
-            speed = enemy.userData.speed * .52;
-
-            if (Math.hypot(enemy.position.x - target.x, enemy.position.z - target.z) < .65) {
-                enemy.userData.wpIndex = (enemy.userData.wpIndex + 1) % wps.length;
-                target = wps[enemy.userData.wpIndex];
-            }
-        }
-
-        const direction = new THREE.Vector3(target.x - enemy.position.x, 0, target.z - enemy.position.z);
-
-        if (direction.length() > .15) {
-            direction.normalize();
-            const step = direction.multiplyScalar(speed * delta);
-            const nextX = enemy.position.x + step.x;
-            const nextZ = enemy.position.z + step.z;
-
-            if (!collides(nextX, enemy.position.z, floorY)) {
-                enemy.position.x = nextX;
-            }
-            if (!collides(enemy.position.x, nextZ, floorY)) {
-                enemy.position.z = nextZ;
-            }
-            enemy.position.y = floorY;
-            enemy.lookAt(target.x, floorY + 1.2, target.z);
-        }
-
-        if (!isHidden && sameFloor && distance < 1.0) {
-            capturePlayer(enemy.userData.name);
-        }
-    });
-
-    dangerBox.style.display = dangerDetected ? 'block' : 'none';
-}
-
-/* ANIMAZIONE PERSONAGGI */
-
-function animateCharacterModels(time) {
-    enemies.forEach((enemy, index) => {
-        const swing = Math.sin(time * (enemy.userData.state === 'chase' ? 11 : 6) + index) * .45;
-
-        if (enemy.userData.leftLeg && enemy.userData.rightLeg) {
-            enemy.userData.leftLeg.rotation.x = swing;
-            enemy.userData.rightLeg.rotation.x = -swing;
-        }
-        if (enemy.userData.leftArm && enemy.userData.rightArm) {
-            enemy.userData.leftArm.rotation.x = -swing * .7;
-            enemy.userData.rightArm.rotation.x = swing * .7;
-        }
-        if (enemy.userData.tail) {
-            enemy.userData.tail.rotation.z = Math.sin(time * 15 + index) * .45;
-        }
-        if (enemy.userData.legs) {
-            enemy.userData.legs.forEach((leg, i) => {
-                leg.rotation.x = Math.sin(time * 10 + i * 1.5) * .35;
-            });
-        }
-    });
-}
-
-/* LOOP PRINCIPALE */
-
-function animate() {
-    requestAnimationFrame(animate);
-
-    const delta = Math.min(clock.getDelta(), .05);
-    const running = pressedKeys.ShiftLeft || pressedKeys.ShiftRight || mobileRunning;
-
-    updatePlayer(delta);
-    updateInteractions();
-    updateEnemies(delta, running);
-
-    const elapsed = performance.now() * .001;
-    animateCharacterModels(elapsed);
-
-    for (const object of collectibles) {
-        if (object.visible) {
-            object.rotation.y += delta * 1.6;
-            object.position.y =
-                object.userData.originalY
-                + Math.sin(elapsed * 2.5 + collectibles.indexOf(object)) * .08;
-        }
-    }
-
-    renderer.render(scene, camera);
-}
-
-updateInventory();
-updateLives();
-animate();
-
-/* RIDIMENSIONAMENTO */
-
-addEventListener('resize', () => {
-    camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-});
-
-</script>
-
-</body>
-</html>
+    const speed = running ? player
