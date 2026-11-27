@@ -74,41 +74,83 @@ canvas{display:block;width:100%;height:100%}
 }
 #endScreen{display:none}
 .panel{
-    width:min(700px,96vw);
-    padding:22px 26px;
+    width:min(720px,96vw);
+    padding:20px 24px;
     background:rgba(10,14,23,.97);
     border:1px solid #334155;
     border-radius:18px;
     text-align:center;
     box-shadow:0 24px 70px rgba(0,0,0,.9);
 }
-.panel h1{margin-bottom:8px;color:#fbbf24;font-size:30px;letter-spacing:3px}
-.panel p{color:#cbd5e1;line-height:1.45;font-size:13px}
+.panel h1{margin-bottom:6px;color:#fbbf24;font-size:28px;letter-spacing:3px}
+.panel p{color:#cbd5e1;line-height:1.42;font-size:12.5px}
+
+/* SELETTORE PERSONAGGI */
+.char-section-title{
+    margin-top:12px;
+    margin-bottom:8px;
+    color:#fbbf24;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+}
+.char-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+    margin-bottom:10px;
+}
+.char-btn{
+    padding:9px 7px;
+    background:#0d1320;
+    color:#e2e8f0;
+    border:1px solid #334155;
+    border-radius:10px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    transition:all .15s ease;
+}
+.char-btn:hover{border-color:#94a3b8;background:#141e33}
+.char-btn.active{
+    background:#261f0b;
+    border-color:#fbbf24;
+    color:#fbbf24;
+    box-shadow:0 0 0 1px rgba(251,191,36,.35);
+}
+.char-emoji{font-size:20px;line-height:1.1}
+.char-name{font-size:11.5px;font-weight:900}
+.char-tag{font-size:9.5px;color:#94a3b8;line-height:1.2;text-align:center}
+.char-btn.active .char-tag{color:#fde68a}
+
 .character-info{
-    margin:12px 0;
-    padding:10px;
+    margin:8px 0 12px;
+    padding:8px 12px;
     color:#fbbf24;
     background:#151d2e;
     border:1px solid #334155;
     border-radius:10px;
     font-weight:900;
-    font-size:14px;
+    font-size:13px;
 }
 .instructions{
-    margin:14px 0;
+    margin:10px 0 14px;
     display:grid;
     grid-template-columns:repeat(2,1fr);
-    gap:8px;
+    gap:7px;
     text-align:left;
 }
 .instruction{
-    padding:8px 10px;
+    padding:7px 10px;
     color:#cbd5e1;
     background:#0d1320;
     border:1px solid #1e293b;
     border-radius:8px;
-    font-size:11px;
-    line-height:1.4;
+    font-size:10.5px;
+    line-height:1.35;
 }
 .primary{
     padding:12px 26px;
@@ -120,7 +162,6 @@ canvas{display:block;width:100%;height:100%}
     font-size:14px;
     cursor:pointer;
 }
-.secondary{display:inline-block;margin-top:12px;color:#93c5fd;text-decoration:none;font-size:13px}
 
 /* HUD */
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
@@ -321,10 +362,11 @@ canvas{display:block;width:100%;height:100%}
     #staminaArea{width:110px;top:10px}
     #interaction{display:none!important}
     #message{bottom:24px;font-size:11px}
-    .panel{padding:16px 18px}
-    .panel h1{font-size:24px}
-    .instructions{margin:10px 0;gap:6px}
-    .instruction{font-size:10px;padding:6px 8px}
+    .panel{padding:14px 16px}
+    .panel h1{font-size:22px}
+    .char-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+    .instructions{margin:8px 0 10px;gap:5px}
+    .instruction{font-size:9.5px;padding:5px 8px}
 }
 </style>
 
@@ -350,13 +392,41 @@ canvas{display:block;width:100%;height:100%}
     <div class="panel">
         <h1>FAMILY ESCAPE</h1>
         <p>
-            Una grande villa piena di stanze, mobili e passaggi. Trova tutti i <strong>7 oggetti</strong>
-            nascosti nei 2 piani, evita i personaggi che girano per la casa e non farti mai prendere:
-            se ti catturano perdi subito!
+            Scegli con chi vuoi giocare, poi cerca tutti i <strong>7 oggetti</strong> nella villa a 2 piani
+            e apri la porta d'uscita. Se un nemico ti prende fuori dall'armadio, perdi subito!
         </p>
 
+        <div class="char-section-title">Scegli il tuo personaggio</div>
+        <div class="char-grid" id="characterGrid">
+            <button type="button" class="char-btn active" data-char="Ale">
+                <span class="char-emoji">🧑</span>
+                <span class="char-name">Ale</span>
+                <span class="char-tag">Agile e silenzioso</span>
+            </button>
+            <button type="button" class="char-btn" data-char="Salvina">
+                <span class="char-emoji">🧙‍♀️</span>
+                <span class="char-name">Salvina</span>
+                <span class="char-tag">Passo controllato</span>
+            </button>
+            <button type="button" class="char-btn" data-char="Giovanni">
+                <span class="char-emoji">🧔</span>
+                <span class="char-name">Giovanni</span>
+                <span class="char-tag">Robusto, più rumore</span>
+            </button>
+            <button type="button" class="char-btn" data-char="La sorella">
+                <span class="char-emoji">📣</span>
+                <span class="char-name">La sorella</span>
+                <span class="char-tag">Veloce ma rumorosa</span>
+            </button>
+            <button type="button" class="char-btn" data-char="Luna">
+                <span class="char-emoji">🐕</span>
+                <span class="char-name">Luna</span>
+                <span class="char-tag">Molto veloce e furtiva</span>
+            </button>
+        </div>
+
         <div class="character-info">
-            Personaggio: <span id="characterName">Ale</span>
+            Personaggio selezionato: <span id="characterName">Ale</span>
         </div>
 
         <div class="instructions">
@@ -367,8 +437,6 @@ canvas{display:block;width:100%;height:100%}
         </div>
 
         <button id="startButton" class="primary">ENTRA NELLA VILLA</button>
-        <br>
-        <a href="index.html" class="secondary">← Cambia personaggio</a>
     </div>
 </div>
 
@@ -379,7 +447,6 @@ canvas{display:block;width:100%;height:100%}
         <div style="margin-top:18px">
             <button id="restartButton" class="primary">RICOMINCIA</button>
         </div>
-        <a href="index.html" class="secondary">← Scegli un altro personaggio</a>
     </div>
 </div>
 
@@ -417,7 +484,7 @@ canvas{display:block;width:100%;height:100%}
     <button id="runButton" class="mobileButton" type="button">CORRI</button>
     <button id="useButton" class="mobileButton" type="button">USA</button>
     <button id="fsButton" class="mobileButton" type="button">⛶</button>
-    <button id="quitButton" class="mobileButton" type="button">II</button>
+    <button id="quitButton" class="mobileButton" type="button">MENU</button>
 </div>
 
 <script type="module">
@@ -499,13 +566,7 @@ function playDoorSound() {
     playTone(135, 0.24, 'triangle', 0.08, 72);
 }
 
-/* CONFIGURAZIONE PERSONAGGIO */
-
-const params = new URLSearchParams(location.search);
-const selectedCharacter = params.get('character') || 'Ale';
-document.getElementById('characterName').textContent = selectedCharacter;
-
-const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
+/* CONFIGURAZIONE PERSONAGGI */
 
 const playerConfigurations = {
     Ale: { walk: 5.4, run: 8.8, height: 1.48, staminaUse: 13, recovery: 19, noise: .7 },
@@ -515,7 +576,31 @@ const playerConfigurations = {
     Luna: { walk: 6.1, run: 9.6, height: .86, staminaUse: 10, recovery: 23, noise: .48 }
 };
 
-const playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
+const params = new URLSearchParams(location.search);
+let selectedCharacter = playerConfigurations[params.get('character')] ? params.get('character') : 'Ale';
+
+const charNameEl = document.getElementById('characterName');
+const charButtons = Array.from(document.querySelectorAll('.char-btn'));
+
+function applyCharacterSelection(name) {
+    selectedCharacter = playerConfigurations[name] ? name : 'Ale';
+    charNameEl.textContent = selectedCharacter;
+    charButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.char === selectedCharacter);
+    });
+}
+
+charButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        initAudio();
+        applyCharacterSelection(btn.dataset.char);
+    });
+});
+
+applyCharacterSelection(selectedCharacter);
+
+const isTouch = matchMedia('(pointer:coarse)').matches || innerWidth <= 950;
+let playerConfig = playerConfigurations[selectedCharacter];
 
 /* VILLA GRANDE (80 x 85) A 2 PIANI */
 
@@ -857,7 +942,6 @@ createWardrobe(-38.5, FLOOR2_Y, 0, Math.PI / 2);
 createWardrobe(-9.0, FLOOR2_Y, 40.5, Math.PI);
 createWardrobe(9.0, FLOOR2_Y, 40.5, Math.PI);
 
-/* Arredi densi piano terra */
 createBox(4.4, .58, 1.2, 0, .29, 9.0, fabricMaterial);
 createBox(4.4, .58, .3, 0, .78, 9.5, fabricMaterial);
 createBox(.65, .34, .55, -1.45, .7, 8.95, cushionMaterial);
@@ -880,7 +964,6 @@ createShelf(3.6, 2.3, .8, 22.0, 0, -37.5);
 createBox(1.5, 1.2, 1.5, -35.0, .6, -22.0, darkWoodMaterial);
 createBox(1.5, 1.2, 1.5, 35.0, .6, -22.0, darkWoodMaterial);
 
-/* Arredi densi primo piano */
 createBed(3.4, 3.8, -28.0, FLOOR2_Y, -30.0, fabricMaterial);
 createTableWithLegs(3.8, .86, 1.5, 0, FLOOR2_Y, -30.0);
 createBox(3.6, 2.4, .65, 0, FLOOR2_Y + 1.2, -39.5, darkWoodMaterial);
@@ -892,7 +975,7 @@ createShelf(3.4, 2.2, .75, 22.0, FLOOR2_Y, 22.0);
 createBox(6.4, .03, 5.4, 0, FLOOR2_Y + .015, 26.0, new THREE.MeshStandardMaterial({ color: 0x172554, roughness: .95 }), false);
 createTableWithLegs(2.6, .86, 1.2, 0, FLOOR2_Y, 24.0);
 
-/* 7 OGGETTI SPARSINEL VILLA (PIÙ DIFFICILI DA TROVARE) */
+/* 7 OGGETTI NELLA VILLA */
 
 const collectibles = [];
 const collected = {
@@ -1238,62 +1321,49 @@ function createLuna() {
     return group;
 }
 
+const allEnemyFactories = [
+    { factory: createSalvina, floorY: 0, waypoints: [
+        { x: -34.0, z: -32.0 }, { x: -20.0, z: -32.0 }, { x: -8.0, z: -10.0 },
+        { x: -8.0, z: 24.0 }, { x: -22.0, z: 34.0 }, { x: -34.0, z: 10.0 }
+    ]},
+    { factory: createGiovanni, floorY: 0, waypoints: [
+        { x: 34.0, z: 32.0 }, { x: 20.0, z: 32.0 }, { x: 8.0, z: 12.0 },
+        { x: 8.0, z: -22.0 }, { x: 22.0, z: -34.0 }, { x: 34.0, z: -10.0 }
+    ]},
+    { factory: createSister, floorY: FLOOR2_Y, waypoints: [
+        { x: -8.0, z: -32.0 }, { x: 8.0, z: -32.0 }, { x: 8.0, z: 0.0 },
+        { x: 8.0, z: 32.0 }, { x: -8.0, z: 32.0 }, { x: -8.0, z: 0.0 }
+    ]},
+    { factory: createLuna, floorY: FLOOR2_Y, waypoints: [
+        { x: 34.0, z: 30.0 }, { x: 19.0, z: 30.0 }, { x: 19.0, z: 0.0 },
+        { x: 19.0, z: -30.0 }, { x: 34.0, z: -30.0 }, { x: 34.0, z: 0.0 }
+    ]}
+];
+
 const enemies = [];
 
-function addEnemy(enemy, floorY, waypoints) {
-    if (enemy.userData.name === selectedCharacter) {
-        return;
-    }
+function spawnEnemiesForSelection() {
+    enemies.forEach(e => scene.remove(e));
+    enemies.length = 0;
 
-    const start = waypoints[0];
-    enemy.position.set(start.x, floorY, start.z);
-    enemy.userData.floorY = floorY;
-    enemy.userData.waypoints = waypoints.map(p => new THREE.Vector3(p.x, floorY, p.z));
-    enemy.userData.wpIndex = 1 % waypoints.length;
-    enemy.userData.lastSeen = new THREE.Vector3(start.x, floorY, start.z);
-    enemy.userData.state = 'patrol';
-    enemy.userData.alerted = false;
-    enemy.userData.stuckTimer = 0;
+    allEnemyFactories.forEach(cfg => {
+        const enemy = cfg.factory();
+        if (enemy.userData.name === selectedCharacter) return;
 
-    scene.add(enemy);
-    enemies.push(enemy);
+        const start = cfg.waypoints[0];
+        enemy.position.set(start.x, cfg.floorY, start.z);
+        enemy.userData.floorY = cfg.floorY;
+        enemy.userData.waypoints = cfg.waypoints.map(p => new THREE.Vector3(p.x, cfg.floorY, p.z));
+        enemy.userData.wpIndex = 1 % cfg.waypoints.length;
+        enemy.userData.lastSeen = new THREE.Vector3(start.x, cfg.floorY, start.z);
+        enemy.userData.state = 'patrol';
+        enemy.userData.alerted = false;
+        enemy.userData.stuckTimer = 0;
+
+        scene.add(enemy);
+        enemies.push(enemy);
+    });
 }
-
-addEnemy(createSalvina(), 0, [
-    { x: -34.0, z: -32.0 },
-    { x: -20.0, z: -32.0 },
-    { x: -8.0, z: -10.0 },
-    { x: -8.0, z: 24.0 },
-    { x: -22.0, z: 34.0 },
-    { x: -34.0, z: 10.0 }
-]);
-
-addEnemy(createGiovanni(), 0, [
-    { x: 34.0, z: 32.0 },
-    { x: 20.0, z: 32.0 },
-    { x: 8.0, z: 12.0 },
-    { x: 8.0, z: -22.0 },
-    { x: 22.0, z: -34.0 },
-    { x: 34.0, z: -10.0 }
-]);
-
-addEnemy(createSister(), FLOOR2_Y, [
-    { x: -8.0, z: -32.0 },
-    { x: 8.0, z: -32.0 },
-    { x: 8.0, z: 0.0 },
-    { x: 8.0, z: 32.0 },
-    { x: -8.0, z: 32.0 },
-    { x: -8.0, z: 0.0 }
-]);
-
-addEnemy(createLuna(), FLOOR2_Y, [
-    { x: 34.0, z: 30.0 },
-    { x: 19.0, z: 30.0 },
-    { x: 19.0, z: 0.0 },
-    { x: 19.0, z: -30.0 },
-    { x: 34.0, z: -30.0 },
-    { x: 34.0, z: 0.0 }
-]);
 
 /* STATO PARTITA */
 
@@ -1413,6 +1483,12 @@ function updateInventory() {
 
 document.getElementById('startButton').addEventListener('click', () => {
     initAudio();
+    playerConfig = playerConfigurations[selectedCharacter] || playerConfigurations.Ale;
+    yawObject.position.set(0, playerConfig.height, 36.0);
+    yawAngle = 0;
+    pitchAngle = 0;
+    spawnEnemiesForSelection();
+
     if (isTouch) {
         tryFullscreenLandscape();
     }
@@ -1446,7 +1522,7 @@ document.addEventListener('keydown', event => {
         interact();
     }
     if (event.code === 'Escape') {
-        location.href = 'index.html';
+        location.reload();
     }
 });
 
@@ -1559,7 +1635,7 @@ useButton.addEventListener('touchstart', e => {
 
 document.getElementById('quitButton').addEventListener('touchstart', e => {
     e.preventDefault();
-    location.href = 'index.html';
+    location.reload();
 }, { passive: false });
 
 /* INTERAZIONE */
@@ -1969,6 +2045,7 @@ function animate() {
     renderer.render(scene, camera);
 }
 
+spawnEnemiesForSelection();
 updateInventory();
 animate();
 
